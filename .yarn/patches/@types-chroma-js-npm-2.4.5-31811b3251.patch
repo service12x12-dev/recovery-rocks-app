@@ -1,5 +1,5 @@
 diff --git a/index.d.ts b/index.d.ts
-index 0d936cf7ca70043f218170bbc446ae2e91816f46..4a60f5068307d85ee2cd2093b80f25c51d43e6c4 100644
+index b5179575cba7d8bb428cc1a7118e0c3aee1fd570..6e2a5af31390ccb947ebd7e8a58e9480ce5560ec 100644
 --- a/index.d.ts
 +++ b/index.d.ts
 @@ -468,7 +468,8 @@ declare namespace chroma {

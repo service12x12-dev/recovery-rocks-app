@@ -1,2 +1,2 @@
 require('ts-node/register');
-module.exports = require('./babel.config.ts').default;
+module.exports = require('./babel-config.ts').default;

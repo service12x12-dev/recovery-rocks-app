@@ -1,5 +1,5 @@
 diff --git a/src/configs/main.js b/src/configs/main.js
-index e921b1b15eab13eb50d1c39f910b440ce5cdf5d9..ce052bea86f7cfef2ae23466c32096bb052e4a50 100644
+index e921b1b15eab13eb50d1c39f910b440ce5cdf5d9..b2d53a6a328cca6aa48ef55cbf2a9efbdcb9c270 100644
 --- a/src/configs/main.js
 +++ b/src/configs/main.js
 @@ -21,16 +21,14 @@ function isTSXSource(fileName) {
@@ -17,9 +17,33 @@ index e921b1b15eab13eb50d1c39f910b440ce5cdf5d9..ce052bea86f7cfef2ae23466c32096bb
 -  [require('@babel/plugin-transform-private-methods'), {loose}],
 -  [require('@babel/plugin-transform-private-property-in-object'), {loose}],
 +  [require('@babel/plugin-transform-class-static-block')],
-+  [require('@babel/plugin-transform-class-properties')],
++  [require('@babel/plugin-proposal-class-properties')],
 +  [require('@babel/plugin-transform-private-methods')],
 +  [require('@babel/plugin-transform-private-property-in-object')],
    [require('@babel/plugin-syntax-dynamic-import')],
    [require('@babel/plugin-syntax-export-default-from')],
    ...passthroughSyntaxPlugins,
+@@ -117,8 +115,7 @@ const getPreset = (src, options) => {
+       [require('@babel/plugin-transform-spread')],
+       [
+         require('@babel/plugin-proposal-object-rest-spread'),
+-        // Assume no dependence on getters or evaluation order. See https://github.com/babel/babel/pull/11520
+-        {loose: true, useBuiltIns: true},
++        {useBuiltIns: true},
+       ],
+     );
+   }
+@@ -138,13 +135,11 @@ const getPreset = (src, options) => {
+   if (!isHermes && (isNull || src.indexOf('?.') !== -1)) {
+     extraPlugins.push([
+       require('@babel/plugin-proposal-optional-chaining'),
+-      {loose: true},
+     ]);
+   }
+   if (!isHermes && (isNull || src.indexOf('??') !== -1)) {
+     extraPlugins.push([
+       require('@babel/plugin-proposal-nullish-coalescing-operator'),
+-      {loose: true},
+     ]);
+   }
+ 
