@@ -1,0 +1,49 @@
+diff --git a/build/index.js b/build/index.js
+index 3fd1c1f0ef28bb304d679caa37d47f5967195eb0..8ad8567520fd36eb845cfc7bb7d8627941481619 100644
+--- a/build/index.js
++++ b/build/index.js
+@@ -84,13 +84,10 @@ function babelPresetExpo(api, options = {}) {
+         ]);
+     }
+     if (engine !== 'hermes') {
+-        // `@react-native/babel-preset` configures this plugin with `{ loose: true }`, which breaks all
+-        // getters and setters in spread objects. We need to add this plugin ourself without that option.
+-        // @see https://github.com/expo/expo/pull/11960#issuecomment-887796455
+         extraPlugins.push([
+             require('@babel/plugin-transform-object-rest-spread'),
+             // Assume no dependence on getters or evaluation order. See https://github.com/babel/babel/pull/11520
+-            { loose: true, useBuiltIns: true },
++            { useBuiltIns: true },
+         ]);
+     }
+     else if (!isServerEnv) {
+@@ -233,8 +230,6 @@ function babelPresetExpo(api, options = {}) {
+         ],
+         plugins: [
+             ...extraPlugins,
+-            // TODO: Remove
+-            [require('@babel/plugin-proposal-decorators'), { legacy: true }],
+             require('@babel/plugin-transform-export-namespace-from'),
+             // Automatically add `react-native-reanimated/plugin` when the package is installed.
+             // TODO: Move to be a customTransformOption.
+diff --git a/build/web-preset.js b/build/web-preset.js
+index 12a56daaa6a5d710cfa9bcbda62f2f03445fd05d..6ecaef6cca796344cda18b446935b2c1524f8116 100644
+--- a/build/web-preset.js
++++ b/build/web-preset.js
+@@ -10,13 +10,12 @@
+  * https://github.com/facebook/react-native/blob/2af1da42ff517232f1309efed7565fe9ddbbac77/packages/react-native-babel-preset/src/configs/main.js#L1
+  */
+ Object.defineProperty(exports, "__esModule", { value: true });
+-// use `this.foo = bar` instead of `this.defineProperty('foo', ...)`
+-const loose = true;
+ const defaultPlugins = [
+     [require('@babel/plugin-syntax-flow')],
+     [require('babel-plugin-transform-flow-enums')],
+-    [require('@babel/plugin-transform-private-methods'), { loose }],
+-    [require('@babel/plugin-transform-private-property-in-object'), { loose }],
++    [require('@babel/plugin-transform-class-static-block')],
++    [require('@babel/plugin-transform-private-methods')],
++    [require('@babel/plugin-transform-private-property-in-object')],
+     // [require('@babel/plugin-syntax-dynamic-import')],
+     [require('@babel/plugin-syntax-export-default-from')],
+     // [require('@babel/plugin-syntax-nullish-coalescing-operator')],

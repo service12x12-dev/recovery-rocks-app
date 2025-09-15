@@ -1,5 +1,5 @@
 diff --git a/src/configs/main.js b/src/configs/main.js
-index e921b1b15eab13eb50d1c39f910b440ce5cdf5d9..b2d53a6a328cca6aa48ef55cbf2a9efbdcb9c270 100644
+index 4a483730e8ab6dfc63f1238047c60ba5885347d9..1c8f6ffc8d56cc4ecadc7251c2105913acd95810 100644
 --- a/src/configs/main.js
 +++ b/src/configs/main.js
 @@ -21,16 +21,14 @@ function isTSXSource(fileName) {
@@ -23,17 +23,16 @@ index e921b1b15eab13eb50d1c39f910b440ce5cdf5d9..b2d53a6a328cca6aa48ef55cbf2a9efb
    [require('@babel/plugin-syntax-dynamic-import')],
    [require('@babel/plugin-syntax-export-default-from')],
    ...passthroughSyntaxPlugins,
-@@ -117,8 +115,7 @@ const getPreset = (src, options) => {
-       [require('@babel/plugin-transform-spread')],
+@@ -118,7 +116,7 @@ const getPreset = (src, options) => {
        [
          require('@babel/plugin-proposal-object-rest-spread'),
--        // Assume no dependence on getters or evaluation order. See https://github.com/babel/babel/pull/11520
+         // Assume no dependence on getters or evaluation order. See https://github.com/babel/babel/pull/11520
 -        {loose: true, useBuiltIns: true},
 +        {useBuiltIns: true},
        ],
      );
    }
-@@ -138,13 +135,11 @@ const getPreset = (src, options) => {
+@@ -138,13 +136,11 @@ const getPreset = (src, options) => {
    if (!isHermes && (isNull || src.indexOf('?.') !== -1)) {
      extraPlugins.push([
        require('@babel/plugin-proposal-optional-chaining'),
@@ -43,6 +42,14 @@ index e921b1b15eab13eb50d1c39f910b440ce5cdf5d9..b2d53a6a328cca6aa48ef55cbf2a9efb
    if (!isHermes && (isNull || src.indexOf('??') !== -1)) {
      extraPlugins.push([
        require('@babel/plugin-proposal-nullish-coalescing-operator'),
+-      {loose: true},
+     ]);
+   }
+   if (
+@@ -156,7 +152,6 @@ const getPreset = (src, options) => {
+   ) {
+     extraPlugins.push([
+       require('@babel/plugin-proposal-logical-assignment-operators'),
 -      {loose: true},
      ]);
    }
