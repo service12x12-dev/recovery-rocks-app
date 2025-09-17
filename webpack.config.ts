@@ -1,8 +1,19 @@
 import createExpoWebpackConfigAsync from '@expo/webpack-config/webpack';
 import type {Arguments, Environment} from '@expo/webpack-config/webpack/types';
+import Dotenv from 'dotenv-webpack';
 
 export default async function getConfig(env: Environment, argv: Arguments) {
   const config = await createExpoWebpackConfigAsync(env, argv);
+
+  const dotenvPath = env.mode === 'production' ? '.env.production' : '.env';
+  config.plugins?.push(
+    new Dotenv({
+      path: dotenvPath,
+      systemvars: false,
+      safe: true,
+      ignoreStub: true,
+    }),
+  );
 
   config.module?.rules?.forEach(rule => {
     if (typeof rule === 'object' && rule?.oneOf) {
