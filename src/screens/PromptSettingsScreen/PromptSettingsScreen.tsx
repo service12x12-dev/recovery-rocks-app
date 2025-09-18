@@ -25,7 +25,7 @@ export type PromptSettingsScreenProps = {
   onThemeItemPress?: (_: ThemeId) => void;
   onSetupPress?: () => void;
   getCards: OptionalGetter<_Array<MeetingCard> | null | undefined>;
-  onCardPress?: (id: string) => void;
+  onCardPress?: (id: number) => void;
   platformName: string;
   appVersion: string;
   compensateHeaderHeight?: number;

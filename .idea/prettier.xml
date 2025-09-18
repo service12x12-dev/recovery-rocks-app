@@ -4,5 +4,6 @@
     <option name="myConfigurationMode" value="MANUAL" />
     <option name="myRunOnReformat" value="true" />
     <option name="myFilesPattern" value="**/*.{js,ts,jsx,tsx,json,html,css}" />
+    <option name="formatFilesOutsideDependencyScope" value="false" />
   </component>
 </project>

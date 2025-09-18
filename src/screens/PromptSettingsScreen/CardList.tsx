@@ -17,7 +17,7 @@ import type {MeetingCard} from './MeetingCard';
 
 export type CardListProps = ViewProps & {
   getCards: OptionalGetter<_Array<MeetingCard> | null | undefined>;
-  onCardPress?: (id: string) => void;
+  onCardPress?: (id: number) => void;
 };
 
 export default observer(function CardList(props: CardListProps) {
@@ -111,7 +111,7 @@ const CardsContainer = variance(View)(
 
 type CardListItemProps = ViewProps & {
   item: MeetingCard;
-  onCardPress?: (id: string) => void;
+  onCardPress?: (id: number) => void;
 };
 
 const CardListItem = observer(function CardListItem(props: CardListItemProps) {

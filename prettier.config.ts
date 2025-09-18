@@ -17,6 +17,7 @@ export default {
     'decorators',
   ],
   importOrderSeparation: true,
+  importOrderSideEffects: false,
   importOrderSortSpecifiers: true,
   importOrderGroupNamespaceSpecifiers: true,
   importOrderCaseInsensitive: true,

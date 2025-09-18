@@ -1,3 +1,4 @@
+import {ApolloClientProviderImpl} from '../ApolloClientProvider';
 import {AppearanceImpl} from '../Appearance';
 import {AppearanceStateImpl} from '../AppearanceState';
 import {AppVisibilityImpl} from '../AppVisibility';
@@ -8,8 +9,8 @@ import JsonStringifierImpl from '../Json/JsonStringifierImpl';
 import type {JsonKeyValueMap} from '../JsonKeyValueMap';
 import {JsonKeyValueStorageImpl} from '../JsonKeyValueStorage';
 import KeyValueStorageImpl from '../KeyValueStorage/KeyValueStorageImpl';
-import {MeetingCardStorageImpl} from '../MeetingCardStorage';
 import {ProfileStorageImpl} from '../ProfileStorage';
+import {StaticConfigurationProviderImpl} from '../StaticConfigurationProvider';
 import ThemeStateImpl from '../ThemeState/ThemeStateImpl';
 import {ThemeStorageImpl} from '../ThemeStorage';
 import {TimeImpl} from '../Time';
@@ -35,7 +36,8 @@ export default class RootImpl implements Root, Disposable {
   readonly appearanceState = new AppearanceStateImpl(this);
   readonly themeStorage = new ThemeStorageImpl(this, 'theme');
   readonly themeState = new ThemeStateImpl(this);
-  readonly meetingCardStorage = new MeetingCardStorageImpl();
+  readonly staticConfigurationProvider = new StaticConfigurationProviderImpl();
+  readonly apolloClientProvider = new ApolloClientProviderImpl(this);
 
   [Symbol.dispose]() {
     for (const prop in this) {

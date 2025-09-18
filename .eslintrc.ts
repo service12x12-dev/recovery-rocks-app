@@ -121,5 +121,12 @@ export default {
       },
     },
   ],
-  ignorePatterns: ['**/*.json', '**/.expo', '**/node_modules', '/*.js'],
+  ignorePatterns: [
+    '**/*.json',
+    '**/.expo',
+    '**/node_modules',
+    '/*.js',
+    '**/*.generated.*',
+    '**/__generated__/**',
+  ],
 } satisfies Linter.Config;

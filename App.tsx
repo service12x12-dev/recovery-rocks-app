@@ -1,3 +1,7 @@
+import 'disposablestack/auto';
+import 'react-native-gesture-handler';
+import './global.css';
+
 import {Inter_400Regular, Inter_800ExtraBold} from '@expo-google-fonts/inter';
 import {
   SourceSerifPro_400Regular,
@@ -16,8 +20,10 @@ import type {
 } from '@react-navigation/native/lib/typescript/src/types';
 import chroma from 'chroma-js';
 import dayjs from 'dayjs';
+
 import 'dayjs/locale/ru';
-import 'disposablestack/auto';
+
+import {ApolloProvider} from '@apollo/client/react';
 import {useFonts} from 'expo-font';
 import {createURL} from 'expo-linking';
 import {
@@ -32,14 +38,12 @@ import {StatusBar} from 'expo-status-bar';
 import {observer} from 'mobx-react-lite';
 import {useEffect, useMemo} from 'react';
 import {Platform} from 'react-native';
-import 'react-native-gesture-handler';
 import {
   initialWindowMetrics,
   SafeAreaProvider,
 } from 'react-native-safe-area-context';
 
 import app from './app.config';
-import './global.css';
 import {useRoot} from './src/Root';
 import RootProvider from './src/Root/RootProvider';
 import RootStack from './src/RootStack/RootStack';
@@ -78,12 +82,14 @@ const AppRoot = observer(function AppRoot() {
     return null;
   }
   return (
-    <SafeAreaProvider initialMetrics={initialWindowMetrics}>
-      <ThemeProvider theme={root.themeState.theme}>
-        <GlobalStatusBar />
-        <NavigationRoot />
-      </ThemeProvider>
-    </SafeAreaProvider>
+    <ApolloProvider client={root.apolloClientProvider.client}>
+      <SafeAreaProvider initialMetrics={initialWindowMetrics}>
+        <ThemeProvider theme={root.themeState.theme}>
+          <GlobalStatusBar />
+          <NavigationRoot />
+        </ThemeProvider>
+      </SafeAreaProvider>
+    </ApolloProvider>
   );
 });
 

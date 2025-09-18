@@ -1,3 +1,5 @@
+import {gql, type TypedDocumentNode} from '@apollo/client';
+import {useQuery} from '@apollo/client/react';
 import {useHeaderHeight} from '@react-navigation/elements';
 import type {StackScreenProps} from '@react-navigation/stack';
 import {observer} from 'mobx-react-lite';
@@ -6,7 +8,6 @@ import {Platform} from 'react-native';
 
 import rootPackage from '../../../package.json';
 import {expr} from '../../mobx-toolbox';
-import type {MeetingCardId} from '../../RecoveryRocks/TheWholeDump';
 import {useRoot} from '../../Root';
 import type {RootStackParamList} from '../../RootStack/RootStackParamList';
 import type {ThemeId, ThemeItems} from '../../screens/PromptSettingsScreen';
@@ -19,7 +20,10 @@ import {
   isLightThemeKind,
   ThemeKind,
 } from '../../ThemeRecord';
-import useCards from './useCards';
+import type {
+  GetCardsQuery,
+  GetCardsQueryVariables,
+} from './PromptSettingsBinding.generated';
 
 export type PromptSettingsBindingProps = StackScreenProps<
   RootStackParamList,
@@ -33,10 +37,10 @@ export default observer(function PromptSettingsBinding(
   const onSetupPress = useCallback(() => {
     navigation.navigate('PromptSetup');
   }, [navigation]);
-  const cards = useCards();
+  const {data: cardsData} = useQuery(GET_CARDS);
   const onCardPress = useCallback(
-    (id: string) => {
-      navigation.navigate('ShowMeetingCard', {id: id as MeetingCardId});
+    (id: number) => {
+      navigation.navigate('ShowMeetingCard', {id: `${id}`});
     },
     [navigation],
   );
@@ -112,7 +116,7 @@ export default observer(function PromptSettingsBinding(
       $themeItems={$themeItems}
       onThemeItemPress={onThemeItemPress}
       onSetupPress={onSetupPress}
-      getCards={cards}
+      getCards={cardsData?.Cards?.docs}
       onCardPress={onCardPress}
       platformName={translatePlatformName(Platform.OS)}
       appVersion={rootPackage.version}
@@ -137,3 +141,17 @@ function translatePlatformName(_: typeof Platform.OS) {
       return 'Misc';
   }
 }
+
+const GET_CARDS: TypedDocumentNode<GetCardsQuery, GetCardsQueryVariables> = gql`
+  query GetCards {
+    Cards {
+      docs {
+        id
+        title
+        backgroundColor
+        textColor
+        borderColor
+      }
+    }
+  }
+`;
