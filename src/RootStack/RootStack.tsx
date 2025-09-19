@@ -13,7 +13,7 @@ import {PromptSettingsBinding} from '../bindings/PromptSettingsBinding';
 import PromptSetupBinding from '../bindings/PromptSetupBinding';
 import {ShowMeetingCardBinding} from '../bindings/ShowMeetingCardBinding';
 import {ShowProgressBinding} from '../bindings/ShowProgressBinding';
-import ShowTopicBinding from '../bindings/ShowTopicBinding';
+import {ShowTopicBinding} from '../bindings/ShowTopicBinding';
 import type {RootStackParamList} from './RootStackParamList';
 
 export default function RootStack() {
