@@ -1,11 +1,11 @@
 import {observer} from 'mobx-react-lite';
-import React from 'react';
+import React, {useContext} from 'react';
 import {Pressable, StyleSheet} from 'react-native';
 
 import DailyAchievementView from '../DailyAchievementView';
+import TabsContext from './TabsContext';
 
-export type DailyAchievementBindingProps = DailyAchievementProps &
-  TabsContextProps;
+export type DailyAchievementBindingProps = DailyAchievementProps;
 
 export type DailyAchievementProps = {
   days?: number;
@@ -13,18 +13,12 @@ export type DailyAchievementProps = {
   years?: number;
 };
 
-export type TabsContextProps = {
-  onPress?: () => void;
-  onPressIn?: () => void;
-  onPressOut?: () => void;
-  accretion?: boolean;
-};
-
 export default observer(function DailyAchievementBinding(
   props: DailyAchievementBindingProps,
 ) {
-  const {days, months, years, accretion, onPress, onPressIn, onPressOut} =
-    props;
+  const {days, months, years} = props;
+  const {accretion, onPress, onPressIn, onPressOut} =
+    useContext(TabsContext) ?? {};
   return (
     <Pressable onPressIn={onPressIn} onPressOut={onPressOut} onPress={onPress}>
       <DailyAchievementView

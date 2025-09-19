@@ -6,24 +6,24 @@ export default class ObservableElementImpl implements ObservableElement {
   @observable.ref private accessor _scrollWidth: number;
   private readonly _stack?: DisposableStack;
 
-  constructor(element: HTMLElement) {
-    this._scrollWidth = element.scrollWidth;
+  constructor(private readonly _element: HTMLElement) {
+    this._scrollWidth = _element.scrollWidth;
 
     if ('ResizeObserver' in window) {
       using stack = new DisposableStack();
       const resizeObserver = new ResizeObserver(
         action(() => {
-          this._scrollWidth = element.scrollWidth;
+          this._scrollWidth = _element.scrollWidth;
         }),
       );
       stack.defer(
         onBecomeObserved(this, '_scrollWidth', () => {
-          resizeObserver.observe(element);
+          resizeObserver.observe(_element);
         }),
       );
       stack.defer(
         onBecomeUnobserved(this, '_scrollWidth', () => {
-          resizeObserver.unobserve(element);
+          resizeObserver.unobserve(_element);
         }),
       );
       stack.defer(() => {
@@ -34,7 +34,8 @@ export default class ObservableElementImpl implements ObservableElement {
   }
 
   get scrollWidth() {
-    return this._scrollWidth;
+    Reflect.get(this, '_scrollWidth', this);
+    return this._element.scrollWidth;
   }
 
   [Symbol.dispose]() {

@@ -52,6 +52,8 @@ const useFallbackGetContentWidth = function useFallbackGetContentWidth(
   return [getContentWidth, onContentSizeChange];
 } satisfies UseGetContentWidth;
 
-export default 'ResizeObserver' in window
+const isResizeObserverSupported = 'ResizeObserver' in window;
+
+export default isResizeObserverSupported
   ? useGetContentWidth
   : useFallbackGetContentWidth;

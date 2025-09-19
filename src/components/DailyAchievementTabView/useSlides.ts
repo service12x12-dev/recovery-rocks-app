@@ -6,22 +6,17 @@ import type {DailyAchievement} from '../../RecoveryRocks/computeDailyAchievement
 import type {DailyAchievementProps} from './DailyAchievementBinding';
 import type {ProgressTabKey} from './DailyAchievementTabViewProps';
 
-export type Slide = {
-  key: ProgressTabKey;
-  props: DailyAchievementProps;
-};
-
 export default function useSlides(
   da: DailyAchievement,
   getTabKey?: OptionalGetter<ProgressTabKey>,
   setTabKey?: (_: ProgressTabKey) => void,
 ): readonly [
-  slides: readonly Slide[],
+  slides: readonly {key: ProgressTabKey; props: DailyAchievementProps}[],
   getIndex: () => number,
   setIndex: (_: number) => void,
 ] {
-  const slides = useMemo<Slide[]>(() => {
-    const result: Slide[] = [
+  const slides = useMemo(() => {
+    const result: {key: ProgressTabKey; props: DailyAchievementProps}[] = [
       {
         key: 'accumulative',
         props: {
