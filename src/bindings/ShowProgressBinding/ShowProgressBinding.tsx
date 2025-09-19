@@ -12,6 +12,7 @@ import type {RootStackParamList} from '../../RootStack/RootStackParamList';
 import ShowProgressScreen from '../../screens/ShowProgressScreen';
 import Announcement from './Announcement';
 import ShowProgressBindingStateImpl from './ShowProgressBindingStateImpl';
+import useQuoteOfTheDay from './useQuoteOfTheDay';
 import useTabKey from './useTabKey';
 
 export type ShowProgressBindingProps = StackScreenProps<
@@ -60,6 +61,8 @@ function _ShowProgressStableBinding(props: ShowProgressStableBindingProps) {
     [promptSetup],
   );
 
+  const {isLoading, body} = useQuoteOfTheDay();
+
   return (
     <ShowProgressScreen
       today={state.today}
@@ -71,7 +74,7 @@ function _ShowProgressStableBinding(props: ShowProgressStableBindingProps) {
       dailyAchievement={state.dailyAchievement}
       anniversaryAchievement={state.anniversaryAchievement}
       congratulation="Сегодня юбилей!"
-      quote="Освободившись от погруженности в себя, мы начинаем понимать, что значит быть счастливым, радостным и свободным."
+      quote={isLoading ? undefined : body}
       onQuotePress={showTopic}
       compensateHeaderHeight={headerHeight}
     />

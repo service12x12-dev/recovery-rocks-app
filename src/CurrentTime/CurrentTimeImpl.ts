@@ -12,8 +12,12 @@ export default class CurrentTimeImpl implements CurrentTime {
     },
   ) {}
 
+  get period() {
+    return 10000 as Millisecond; // 10 seconds
+  }
+
   get raw() {
-    return this._root.timeState.getNow(10000 as Millisecond); // 10 seconds
+    return this._root.timeState.getNow(this.period);
   }
 
   @computed({keepAlive: true}) get wrapped() {

@@ -5,4 +5,5 @@ import type {Millisecond} from '../Time';
 export interface CurrentTime {
   readonly raw: Millisecond;
   readonly wrapped: Dayjs;
+  readonly period: Millisecond;
 }
