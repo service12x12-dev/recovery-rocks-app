@@ -7,12 +7,8 @@ import {useRoot} from '../../Root';
 import staticFallbackQuote from '../../StaticMaterials/fallbackQuote';
 import first from '../../util/first';
 import type {
-  GetFallbackQuoteQuery,
-  GetFallbackQuoteQueryVariables,
-  GetQuoteByAnnualDateQuery,
-  GetQuoteByAnnualDateQueryVariables,
-  GetQuoteByDaysReachedQuery,
-  GetQuoteByDaysReachedQueryVariables,
+  GetQuotesOfTheDayQuery,
+  GetQuotesOfTheDayQueryVariables,
 } from './useQuoteOfTheDay.generated';
 
 export type QuoteOfTheDay<Mut extends boolean = false> = _Object<
@@ -36,45 +32,32 @@ export default function useQuoteOfTheDay(): QuoteOfTheDay {
   ).startOf('day');
 
   const daysReached = $target.diff($start, 'days', false);
-  const byDaysReachedResult = useQuery(GET_QUOTE_BY_DAYS_REACHED, {
-    skip: !startDate,
-    variables: {daysReached},
-    pollInterval: currentTime.period,
-  });
-  const byDaysReached = startDate
-    ? first(byDaysReachedResult.data?.Quotes?.docs)
-    : undefined;
-
   const day = $target.date();
   const month = $target.month();
-  const byAnnualDateResult = useQuery(GET_QUOTE_BY_ANNUAL_DATE, {
-    variables: {day, month},
+
+  const result = useQuery(GET_QUOTES_OF_THE_DAY, {
+    variables: {daysReached, day, month},
     pollInterval: currentTime.period,
   });
-  const byAnnualDate = first(byAnnualDateResult.data?.Quotes?.docs);
 
-  const fallbackQuoteResult = useQuery(GET_FALLBACK_QUOTE, {
-    pollInterval: currentTime.period,
-  });
-  const fallbackQuote = fallbackQuoteResult.data?.FallbackPublication?.quote;
-
-  const isLoading =
-    byDaysReachedResult.networkStatus === NetworkStatus.loading ||
-    byAnnualDateResult.networkStatus === NetworkStatus.loading ||
-    fallbackQuoteResult.networkStatus === NetworkStatus.loading;
+  const byDaysReached = startDate
+    ? first(result.data?.ByDaysReached?.docs)
+    : undefined;
+  const byAnnualDate = first(result.data?.ByAnnualDate?.docs);
+  const fallbackQuote = result.data?.FallbackPublication?.quote;
 
   return {
     ...(byDaysReached ?? byAnnualDate ?? fallbackQuote ?? staticFallbackQuote),
-    isLoading,
+    isLoading: result.networkStatus === NetworkStatus.loading,
   };
 }
 
-const GET_QUOTE_BY_DAYS_REACHED: TypedDocumentNode<
-  GetQuoteByDaysReachedQuery,
-  GetQuoteByDaysReachedQueryVariables
+const GET_QUOTES_OF_THE_DAY: TypedDocumentNode<
+  GetQuotesOfTheDayQuery,
+  GetQuotesOfTheDayQueryVariables
 > = gql`
-  query GetQuoteByDaysReached($daysReached: Float!) {
-    Quotes(
+  query GetQuotesOfTheDay($daysReached: Float!, $day: Float!, $month: Float!) {
+    ByDaysReached: Quotes(
       limit: 1
       pagination: false
       where: {daysReached: {equals: $daysReached}}
@@ -84,15 +67,8 @@ const GET_QUOTE_BY_DAYS_REACHED: TypedDocumentNode<
         body
       }
     }
-  }
-`;
 
-const GET_QUOTE_BY_ANNUAL_DATE: TypedDocumentNode<
-  GetQuoteByAnnualDateQuery,
-  GetQuoteByAnnualDateQueryVariables
-> = gql`
-  query GetQuoteByAnnualDate($day: Float!, $month: Float!) {
-    Quotes(
+    ByAnnualDate: Quotes(
       limit: 1
       pagination: false
       where: {
@@ -105,14 +81,7 @@ const GET_QUOTE_BY_ANNUAL_DATE: TypedDocumentNode<
         body
       }
     }
-  }
-`;
 
-const GET_FALLBACK_QUOTE: TypedDocumentNode<
-  GetFallbackQuoteQuery,
-  GetFallbackQuoteQueryVariables
-> = gql`
-  query GetFallbackQuote {
     FallbackPublication {
       quote {
         id
