@@ -10,6 +10,7 @@ import {
 import {useRoot} from '../../Root';
 import type {RootStackParamList} from '../../RootStack/RootStackParamList';
 import ShowProgressScreen from '../../screens/ShowProgressScreen';
+import type {Millisecond} from '../../Time';
 import Announcement from './Announcement';
 import ShowProgressBindingStateImpl from './ShowProgressBindingStateImpl';
 import useQuoteOfTheDay from './useQuoteOfTheDay';
@@ -27,8 +28,6 @@ export default function ShowProgressBinding(props: ShowProgressBindingProps) {
   );
 }
 
-const ShowProgressStableBinding = observer(_ShowProgressStableBinding);
-
 type ShowProgressStableBindingProps = Pick<
   ShowProgressBindingProps,
   'navigation'
@@ -36,7 +35,9 @@ type ShowProgressStableBindingProps = Pick<
   routeKey: string;
 };
 
-function _ShowProgressStableBinding(props: ShowProgressStableBindingProps) {
+const ShowProgressStableBinding = observer(function ShowProgressStableBinding(
+  props: ShowProgressStableBindingProps,
+) {
   const {navigation, routeKey} = props;
   const provider = useStackNavigationState(navigation);
   const getIsFocused = useNavigationGetIsFocused(routeKey, provider);
@@ -61,7 +62,11 @@ function _ShowProgressStableBinding(props: ShowProgressStableBindingProps) {
     [promptSetup],
   );
 
-  const {isLoading, body} = useQuoteOfTheDay();
+  const now = root.currentTime.wrapped.startOf('day').valueOf() as Millisecond;
+  const {body} = useQuoteOfTheDay(now, {
+    period: root.currentTime.period,
+    skip: !getIsFocused(),
+  });
 
   return (
     <ShowProgressScreen
@@ -74,9 +79,9 @@ function _ShowProgressStableBinding(props: ShowProgressStableBindingProps) {
       dailyAchievement={state.dailyAchievement}
       anniversaryAchievement={state.anniversaryAchievement}
       congratulation="Сегодня юбилей!"
-      quote={isLoading ? undefined : body}
+      quote={body}
       onQuotePress={showTopic}
       compensateHeaderHeight={headerHeight}
     />
   );
-}
+});

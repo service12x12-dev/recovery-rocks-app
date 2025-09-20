@@ -10,15 +10,16 @@ export type ProgressVariables<Mut extends boolean = false> = _Object<
     daysReached?: number;
     day: number;
     month: number;
-    period: Millisecond;
   },
   Mut
 >;
 
-export default function useProgressVariables(): ProgressVariables {
-  const {currentTime, profileStorage} = useRoot();
+export default function useProgressVariables(
+  now: Millisecond,
+): ProgressVariables {
+  const {profileStorage} = useRoot();
 
-  const $target = currentTime.wrapped.startOf('day');
+  const $target = dayjs(now).startOf('day');
 
   const {start: startDate} = profileStorage.current ?? {};
   const $start = startDate
@@ -27,18 +28,25 @@ export default function useProgressVariables(): ProgressVariables {
       )
     : undefined;
 
-  const daysReached = $start ? $target.diff($start, 'days', false) : undefined;
+  const daysReached = $start
+    ? stubNegativeValues($target.diff($start, 'days', false))
+    : undefined;
   const day = $target.date();
   const month = $target.month();
-  const {period} = currentTime;
 
   return useMemo(
     () => ({
       daysReached,
       day,
       month,
-      period,
     }),
-    [daysReached, day, month, period],
+    [daysReached, day, month],
   );
+}
+
+function stubNegativeValues(_: number): number | undefined {
+  if (_ < 0) {
+    return undefined;
+  }
+  return _;
 }

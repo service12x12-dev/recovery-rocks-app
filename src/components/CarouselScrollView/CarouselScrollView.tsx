@@ -1,7 +1,7 @@
 import {reaction} from 'mobx';
-import type {ComponentType, ForwardedRef, Ref} from 'react';
+import {observer} from 'mobx-react-lite';
+import type {ComponentType, Ref} from 'react';
 import React, {
-  forwardRef,
   useCallback,
   useImperativeHandle,
   useLayoutEffect,
@@ -26,10 +26,11 @@ import useScrollEndEffect from './useScrollEndEffect';
 
 export type CarouselScrollViewProps<T extends object> = {
   slides: readonly SlideMeta<T>[];
-  SlideComponent: ComponentType<Partial<T>>;
+  SlideComponent: ComponentType<T>;
   getIndex: () => number;
   setIndex: (index: number) => void;
   getIsFocused?: OptionalGetter<boolean> | undefined;
+  scrollViewRef?: Ref<ScrollView | null>;
 } & ScrollViewProps;
 
 export type SlideMeta<T extends object> = {
@@ -37,19 +38,23 @@ export type SlideMeta<T extends object> = {
   props: T;
 };
 
-export default forwardRef(function CarouselScrollView<T extends object>(
+export default observer(function CarouselScrollView<T extends object>(
   props: CarouselScrollViewProps<T>,
-  ref: ForwardedRef<ScrollView>,
 ) {
-  const {slides, SlideComponent, getIndex, setIndex, getIsFocused, ...rest} =
-    props;
+  const {
+    slides,
+    SlideComponent,
+    getIndex,
+    setIndex,
+    getIsFocused,
+    scrollViewRef,
+    ...rest
+  } = props;
 
   const slideCount = slides.length;
 
   const scrollRef = useObservableRef<ScrollView>(null);
-  useImperativeHandle(ref as Ref<ScrollView | null>, () => scrollRef.current, [
-    scrollRef,
-  ]);
+  useImperativeHandle(scrollViewRef, () => scrollRef.current, [scrollRef]);
 
   const [getOffset, setOffset] = useGetOffset(scrollRef);
   const [getContentWidth, onContentSizeChange] = useGetContentWidth(scrollRef);

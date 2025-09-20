@@ -1,9 +1,11 @@
+import type {Day} from '../Time';
+
 export type RootStackParamList = {
   PromptSetup: undefined;
   ShowProgress: {tab?: ProgressTab} | undefined;
   PromptSettings: undefined;
-  ShowTopic: undefined;
-  ShowMeetingCard: {id: `${number}`};
+  ShowTopic: {shift?: `${Day}`} | undefined;
+  ShowMeetingCard: {id?: `${number}`} | undefined;
 };
 
 export enum ProgressTab {

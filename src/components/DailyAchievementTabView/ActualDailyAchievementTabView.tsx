@@ -7,7 +7,7 @@ import {CarouselScrollView} from '../CarouselScrollView';
 import DailyAchievementBinding from './DailyAchievementBinding';
 import type {DailyAchievementTabViewProps} from './DailyAchievementTabViewProps';
 import TabsContext from './TabsContext';
-import useSlides from './useSlides';
+import useDailyAchievementSlides from './useDailyAchievementSlides';
 
 export default observer(function ActualDailyAchievementTabView(
   props: DailyAchievementTabViewProps,
@@ -21,7 +21,7 @@ export default observer(function ActualDailyAchievementTabView(
     ...rest
   } = props;
 
-  const [slides, getIndex, setIndex] = useSlides(
+  const [slides, getIndex, setIndex] = useDailyAchievementSlides(
     dailyAchievement,
     getTabKey,
     setTabKey,

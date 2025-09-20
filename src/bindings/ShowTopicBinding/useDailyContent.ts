@@ -5,26 +5,36 @@ import useProgressVariables from '../../hooks/useProgressVariables';
 import type {_Object} from '../../Paramut';
 import staticFallbackQuote from '../../StaticMaterials/fallbackQuote';
 import staticFallbackTopic from '../../StaticMaterials/fallbackTopic';
+import type {Millisecond} from '../../Time';
 import first from '../../util/first';
 import type {
   GetDailyContentQuery,
   GetDailyContentQueryVariables,
 } from './useDailyContent.generated';
 
+export type UseDailyContentOptions = {
+  period?: Millisecond;
+  skip?: boolean;
+};
+
 export type DailyContent<Mut extends boolean = false> = _Object<
   {
-    quoteBody?: string;
-    quoteSource?: string;
-    topicBody?: string;
-    isLoading: boolean;
+    quoteBody?: string | null;
+    quoteSource?: string | null;
+    topicBody?: string | null;
   },
   Mut
 >;
 
-export default function useDailyContent(): DailyContent {
-  const {daysReached, day, month, period} = useProgressVariables();
+export default function useDailyContent(
+  now: Millisecond,
+  options?: UseDailyContentOptions,
+): DailyContent {
+  const {period, skip} = options ?? {};
+  const {daysReached, day, month} = useProgressVariables(now);
 
   const result = useQuery(GET_DAILY_CONTENT, {
+    skip,
     variables: {daysReached: daysReached ?? 0, day, month},
     returnPartialData: true,
     fetchPolicy: 'cache-and-network',
@@ -45,22 +55,27 @@ export default function useDailyContent(): DailyContent {
   const topicByAnnualDate = first(result.data?.TopicsByAnnualDate?.docs);
   const fallbackTopic = result.data?.FallbackPublication?.topic;
 
+  const remoteQuote = quoteByDaysReached ?? quoteByAnnualDate ?? fallbackQuote;
+  const remoteTopic = topicByDaysReached ?? topicByAnnualDate ?? fallbackTopic;
+
   const quote =
-    quoteByDaysReached ??
-    quoteByAnnualDate ??
-    fallbackQuote ??
-    staticFallbackQuote;
+    !remoteQuote &&
+    result.networkStatus !== NetworkStatus.loading &&
+    result.networkStatus !== NetworkStatus.setVariables
+      ? staticFallbackQuote
+      : remoteQuote;
+
   const topic =
-    topicByDaysReached ??
-    topicByAnnualDate ??
-    fallbackTopic ??
-    staticFallbackTopic;
+    !remoteTopic &&
+    result.networkStatus !== NetworkStatus.loading &&
+    result.networkStatus !== NetworkStatus.setVariables
+      ? staticFallbackTopic
+      : remoteTopic;
 
   return {
-    quoteBody: quote.body,
-    quoteSource: quote.source,
-    topicBody: topic.body,
-    isLoading: result.networkStatus === NetworkStatus.loading,
+    quoteBody: quote?.body,
+    quoteSource: quote?.source,
+    topicBody: topic?.body,
   };
 }
 

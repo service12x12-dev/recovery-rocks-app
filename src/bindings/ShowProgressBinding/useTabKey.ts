@@ -22,7 +22,7 @@ export default function useTabKey(
   );
   const getTabKey = useCallback(
     () =>
-      expr(() => tabMap[getRoute().params?.tab ?? ProgressTab.Accumulative]),
+      expr(() => tabMap[getRoute()?.params?.tab ?? ProgressTab.Accumulative]),
     [getRoute],
   );
   const setTabKey = useCallback(

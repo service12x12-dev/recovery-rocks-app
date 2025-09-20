@@ -21,8 +21,8 @@ export default observer(function ShowMeetingCardBinding(
   props: ShowMeetingCardBindingProps,
 ) {
   const {route} = props;
-  const {id: _id} = route.params;
-  const id = parseInt(_id, 10);
+  const {id: _id} = route.params ?? {};
+  const id = parseInt(_id ?? '', 10);
   const {data: cardData} = useQuery(GET_CARD_BY_ID, {variables: {id}});
   const card = cardData?.Card;
   const theme = useTheme();

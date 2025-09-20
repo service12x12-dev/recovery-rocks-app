@@ -22,14 +22,16 @@ export default function useNavigationRoute<
 >(
   routeKey: string,
   provider: StackNavigationStateProvider<ParamList>,
-): () => NavigationRoute<ParamList, RouteName> {
+): () => NavigationRoute<ParamList, RouteName> | undefined {
   return useCallback(
     () =>
       expr(() => {
         const currentRoute = provider.state.routes.find(
           _ => _.key === routeKey,
         );
-        return currentRoute as NavigationRoute<ParamList, RouteName>;
+        return currentRoute as
+          | NavigationRoute<ParamList, RouteName>
+          | undefined;
       }),
     [provider, routeKey],
   );

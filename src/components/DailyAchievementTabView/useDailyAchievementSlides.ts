@@ -3,10 +3,11 @@ import {useCallback, useMemo} from 'react';
 import type {OptionalGetter} from '../../mobx-toolbox';
 import {expr, use} from '../../mobx-toolbox';
 import type {DailyAchievement} from '../../RecoveryRocks/computeDailyAchievement';
+import clamp from '../../util/clamp';
 import type {DailyAchievementProps} from './DailyAchievementBinding';
 import type {ProgressTabKey} from './DailyAchievementTabViewProps';
 
-export default function useSlides(
+export default function useDailyAchievementSlides(
   da: DailyAchievement,
   getTabKey?: OptionalGetter<ProgressTabKey>,
   setTabKey?: (_: ProgressTabKey) => void,
@@ -56,20 +57,11 @@ export default function useSlides(
 
   const setIndex = useCallback(
     (_: number) => {
-      setTabKey?.(slides[normalizeIndex(_, slides.length - 1)].key);
+      const normalized = Math.round(clamp(_, slides.length - 1));
+      setTabKey?.(slides[normalized].key);
     },
     [setTabKey, slides],
   );
 
   return [slides, getIndex, setIndex];
-}
-
-function normalizeIndex(_: number, max: number) {
-  if (_ < 0) {
-    return 0;
-  }
-  if (_ > max) {
-    return max;
-  }
-  return Math.round(_);
 }
