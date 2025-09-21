@@ -2471,13 +2471,10 @@ export type Quote_Id_Operator = {
 };
 
 export type Quote_Source_Operator = {
-  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   contains?: InputMaybe<Scalars['String']['input']>;
   equals?: InputMaybe<Scalars['String']['input']>;
-  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   like?: InputMaybe<Scalars['String']['input']>;
   not_equals?: InputMaybe<Scalars['String']['input']>;
-  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
 export type Quote_UpdatedAt_Operator = {
@@ -3082,7 +3079,6 @@ export type Topic = {
   createdAt?: Maybe<Scalars['DateTime']['output']>;
   daysReached?: Maybe<Scalars['Float']['output']>;
   id: Scalars['Int']['output'];
-  title: Scalars['String']['output'];
   updatedAt?: Maybe<Scalars['DateTime']['output']>;
 };
 
@@ -3144,16 +3140,6 @@ export type Topic_Id_Operator = {
   not_equals?: InputMaybe<Scalars['Int']['input']>;
 };
 
-export type Topic_Title_Operator = {
-  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-  contains?: InputMaybe<Scalars['String']['input']>;
-  equals?: InputMaybe<Scalars['String']['input']>;
-  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-  like?: InputMaybe<Scalars['String']['input']>;
-  not_equals?: InputMaybe<Scalars['String']['input']>;
-  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
 export type Topic_UpdatedAt_Operator = {
   equals?: InputMaybe<Scalars['DateTime']['input']>;
   exists?: InputMaybe<Scalars['Boolean']['input']>;
@@ -3174,7 +3160,6 @@ export type Topic_Where = {
   createdAt?: InputMaybe<Topic_CreatedAt_Operator>;
   daysReached?: InputMaybe<Topic_DaysReached_Operator>;
   id?: InputMaybe<Topic_Id_Operator>;
-  title?: InputMaybe<Topic_Title_Operator>;
   updatedAt?: InputMaybe<Topic_UpdatedAt_Operator>;
 };
 
@@ -3187,7 +3172,6 @@ export type Topic_Where_And = {
   createdAt?: InputMaybe<Topic_CreatedAt_Operator>;
   daysReached?: InputMaybe<Topic_DaysReached_Operator>;
   id?: InputMaybe<Topic_Id_Operator>;
-  title?: InputMaybe<Topic_Title_Operator>;
   updatedAt?: InputMaybe<Topic_UpdatedAt_Operator>;
 };
 
@@ -3200,7 +3184,6 @@ export type Topic_Where_Or = {
   createdAt?: InputMaybe<Topic_CreatedAt_Operator>;
   daysReached?: InputMaybe<Topic_DaysReached_Operator>;
   id?: InputMaybe<Topic_Id_Operator>;
-  title?: InputMaybe<Topic_Title_Operator>;
   updatedAt?: InputMaybe<Topic_UpdatedAt_Operator>;
 };
 
@@ -3249,7 +3232,6 @@ export type TopicsDocAccessFields = {
   body?: Maybe<TopicsDocAccessFields_Body>;
   createdAt?: Maybe<TopicsDocAccessFields_CreatedAt>;
   daysReached?: Maybe<TopicsDocAccessFields_DaysReached>;
-  title?: Maybe<TopicsDocAccessFields_Title>;
   updatedAt?: Maybe<TopicsDocAccessFields_UpdatedAt>;
 };
 
@@ -3428,34 +3410,6 @@ export type TopicsDocAccessFields_DaysReached_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
-export type TopicsDocAccessFields_Title = {
-  __typename?: 'TopicsDocAccessFields_title';
-  create?: Maybe<TopicsDocAccessFields_Title_Create>;
-  delete?: Maybe<TopicsDocAccessFields_Title_Delete>;
-  read?: Maybe<TopicsDocAccessFields_Title_Read>;
-  update?: Maybe<TopicsDocAccessFields_Title_Update>;
-};
-
-export type TopicsDocAccessFields_Title_Create = {
-  __typename?: 'TopicsDocAccessFields_title_Create';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type TopicsDocAccessFields_Title_Delete = {
-  __typename?: 'TopicsDocAccessFields_title_Delete';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type TopicsDocAccessFields_Title_Read = {
-  __typename?: 'TopicsDocAccessFields_title_Read';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type TopicsDocAccessFields_Title_Update = {
-  __typename?: 'TopicsDocAccessFields_title_Update';
-  permission: Scalars['Boolean']['output'];
-};
-
 export type TopicsDocAccessFields_UpdatedAt = {
   __typename?: 'TopicsDocAccessFields_updatedAt';
   create?: Maybe<TopicsDocAccessFields_UpdatedAt_Create>;
@@ -3490,7 +3444,6 @@ export type TopicsFields = {
   body?: Maybe<TopicsFields_Body>;
   createdAt?: Maybe<TopicsFields_CreatedAt>;
   daysReached?: Maybe<TopicsFields_DaysReached>;
-  title?: Maybe<TopicsFields_Title>;
   updatedAt?: Maybe<TopicsFields_UpdatedAt>;
 };
 
@@ -3666,34 +3619,6 @@ export type TopicsFields_DaysReached_Read = {
 
 export type TopicsFields_DaysReached_Update = {
   __typename?: 'TopicsFields_daysReached_Update';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type TopicsFields_Title = {
-  __typename?: 'TopicsFields_title';
-  create?: Maybe<TopicsFields_Title_Create>;
-  delete?: Maybe<TopicsFields_Title_Delete>;
-  read?: Maybe<TopicsFields_Title_Read>;
-  update?: Maybe<TopicsFields_Title_Update>;
-};
-
-export type TopicsFields_Title_Create = {
-  __typename?: 'TopicsFields_title_Create';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type TopicsFields_Title_Delete = {
-  __typename?: 'TopicsFields_title_Delete';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type TopicsFields_Title_Read = {
-  __typename?: 'TopicsFields_title_Read';
-  permission: Scalars['Boolean']['output'];
-};
-
-export type TopicsFields_Title_Update = {
-  __typename?: 'TopicsFields_title_Update';
   permission: Scalars['Boolean']['output'];
 };
 
@@ -4533,7 +4458,6 @@ export type MutationTopicInput = {
   body: Scalars['String']['input'];
   createdAt?: InputMaybe<Scalars['String']['input']>;
   daysReached?: InputMaybe<Scalars['Float']['input']>;
-  title: Scalars['String']['input'];
   updatedAt?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -4542,7 +4466,6 @@ export type MutationTopicUpdateInput = {
   body?: InputMaybe<Scalars['String']['input']>;
   createdAt?: InputMaybe<Scalars['String']['input']>;
   daysReached?: InputMaybe<Scalars['Float']['input']>;
-  title?: InputMaybe<Scalars['String']['input']>;
   updatedAt?: InputMaybe<Scalars['String']['input']>;
 };
 
