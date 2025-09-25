@@ -1,4 +1,4 @@
-import type {Anniversary, AnniversaryId} from './TheWholeDump';
+import type {Anniversary, AnniversaryId} from './Anniversary';
 
 export const thirtiethDay = {
   id: '1' as AnniversaryId,

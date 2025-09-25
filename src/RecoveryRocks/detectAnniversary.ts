@@ -2,7 +2,7 @@ import type {Dayjs} from 'dayjs';
 import dayjs from 'dayjs';
 
 import type {Millisecond} from '../Time';
-import type {Anniversary, TimeUnit} from './TheWholeDump';
+import type {Anniversary, TimeUnit} from './Anniversary';
 
 export type AnniversaryDetectionResult = {
   previous?: MemorableDate;
