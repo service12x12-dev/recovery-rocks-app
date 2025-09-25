@@ -116,7 +116,7 @@ export default observer(function PromptSettingsBinding(
       $themeItems={$themeItems}
       onThemeItemPress={onThemeItemPress}
       onSetupPress={onSetupPress}
-      getCards={cardsData?.Cards?.docs}
+      getCards={cardsData?.CardSet?.cards}
       onCardPress={onCardPress}
       platformName={translatePlatformName(Platform.OS)}
       appVersion={rootPackage.version}
@@ -144,8 +144,8 @@ function translatePlatformName(_: typeof Platform.OS) {
 
 const GET_CARDS: TypedDocumentNode<GetCardsQuery, GetCardsQueryVariables> = gql`
   query GetCards {
-    Cards {
-      docs {
+    CardSet {
+      cards {
         id
         title
         backgroundColor

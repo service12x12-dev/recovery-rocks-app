@@ -25,6 +25,7 @@ export type Scalars = {
 export type Access = {
   __typename?: 'Access';
   canAccessAdmin: Scalars['Boolean']['output'];
+  cardSet?: Maybe<CardSetAccess>;
   cards?: Maybe<CardsAccess>;
   fallbackPublications?: Maybe<FallbackPublicationsAccess>;
   payload_locked_documents?: Maybe<Payload_Locked_DocumentsAccess>;
@@ -44,6 +45,219 @@ export type Card = {
   textColor: Scalars['String']['output'];
   title: Scalars['String']['output'];
   updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+export type CardSet = {
+  __typename?: 'CardSet';
+  cards?: Maybe<Array<Card>>;
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+export type CardSetDocAccessFields = {
+  __typename?: 'CardSetDocAccessFields';
+  cards?: Maybe<CardSetDocAccessFields_Cards>;
+  createdAt?: Maybe<CardSetDocAccessFields_CreatedAt>;
+  updatedAt?: Maybe<CardSetDocAccessFields_UpdatedAt>;
+};
+
+export type CardSetDocAccessFields_Cards = {
+  __typename?: 'CardSetDocAccessFields_cards';
+  create?: Maybe<CardSetDocAccessFields_Cards_Create>;
+  delete?: Maybe<CardSetDocAccessFields_Cards_Delete>;
+  read?: Maybe<CardSetDocAccessFields_Cards_Read>;
+  update?: Maybe<CardSetDocAccessFields_Cards_Update>;
+};
+
+export type CardSetDocAccessFields_Cards_Create = {
+  __typename?: 'CardSetDocAccessFields_cards_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CardSetDocAccessFields_Cards_Delete = {
+  __typename?: 'CardSetDocAccessFields_cards_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CardSetDocAccessFields_Cards_Read = {
+  __typename?: 'CardSetDocAccessFields_cards_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CardSetDocAccessFields_Cards_Update = {
+  __typename?: 'CardSetDocAccessFields_cards_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CardSetDocAccessFields_CreatedAt = {
+  __typename?: 'CardSetDocAccessFields_createdAt';
+  create?: Maybe<CardSetDocAccessFields_CreatedAt_Create>;
+  delete?: Maybe<CardSetDocAccessFields_CreatedAt_Delete>;
+  read?: Maybe<CardSetDocAccessFields_CreatedAt_Read>;
+  update?: Maybe<CardSetDocAccessFields_CreatedAt_Update>;
+};
+
+export type CardSetDocAccessFields_CreatedAt_Create = {
+  __typename?: 'CardSetDocAccessFields_createdAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CardSetDocAccessFields_CreatedAt_Delete = {
+  __typename?: 'CardSetDocAccessFields_createdAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CardSetDocAccessFields_CreatedAt_Read = {
+  __typename?: 'CardSetDocAccessFields_createdAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CardSetDocAccessFields_CreatedAt_Update = {
+  __typename?: 'CardSetDocAccessFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CardSetDocAccessFields_UpdatedAt = {
+  __typename?: 'CardSetDocAccessFields_updatedAt';
+  create?: Maybe<CardSetDocAccessFields_UpdatedAt_Create>;
+  delete?: Maybe<CardSetDocAccessFields_UpdatedAt_Delete>;
+  read?: Maybe<CardSetDocAccessFields_UpdatedAt_Read>;
+  update?: Maybe<CardSetDocAccessFields_UpdatedAt_Update>;
+};
+
+export type CardSetDocAccessFields_UpdatedAt_Create = {
+  __typename?: 'CardSetDocAccessFields_updatedAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CardSetDocAccessFields_UpdatedAt_Delete = {
+  __typename?: 'CardSetDocAccessFields_updatedAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CardSetDocAccessFields_UpdatedAt_Read = {
+  __typename?: 'CardSetDocAccessFields_updatedAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CardSetDocAccessFields_UpdatedAt_Update = {
+  __typename?: 'CardSetDocAccessFields_updatedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CardSetFields = {
+  __typename?: 'CardSetFields';
+  cards?: Maybe<CardSetFields_Cards>;
+  createdAt?: Maybe<CardSetFields_CreatedAt>;
+  updatedAt?: Maybe<CardSetFields_UpdatedAt>;
+};
+
+export type CardSetFields_Cards = {
+  __typename?: 'CardSetFields_cards';
+  create?: Maybe<CardSetFields_Cards_Create>;
+  delete?: Maybe<CardSetFields_Cards_Delete>;
+  read?: Maybe<CardSetFields_Cards_Read>;
+  update?: Maybe<CardSetFields_Cards_Update>;
+};
+
+export type CardSetFields_Cards_Create = {
+  __typename?: 'CardSetFields_cards_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CardSetFields_Cards_Delete = {
+  __typename?: 'CardSetFields_cards_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CardSetFields_Cards_Read = {
+  __typename?: 'CardSetFields_cards_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CardSetFields_Cards_Update = {
+  __typename?: 'CardSetFields_cards_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CardSetFields_CreatedAt = {
+  __typename?: 'CardSetFields_createdAt';
+  create?: Maybe<CardSetFields_CreatedAt_Create>;
+  delete?: Maybe<CardSetFields_CreatedAt_Delete>;
+  read?: Maybe<CardSetFields_CreatedAt_Read>;
+  update?: Maybe<CardSetFields_CreatedAt_Update>;
+};
+
+export type CardSetFields_CreatedAt_Create = {
+  __typename?: 'CardSetFields_createdAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CardSetFields_CreatedAt_Delete = {
+  __typename?: 'CardSetFields_createdAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CardSetFields_CreatedAt_Read = {
+  __typename?: 'CardSetFields_createdAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CardSetFields_CreatedAt_Update = {
+  __typename?: 'CardSetFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CardSetFields_UpdatedAt = {
+  __typename?: 'CardSetFields_updatedAt';
+  create?: Maybe<CardSetFields_UpdatedAt_Create>;
+  delete?: Maybe<CardSetFields_UpdatedAt_Delete>;
+  read?: Maybe<CardSetFields_UpdatedAt_Read>;
+  update?: Maybe<CardSetFields_UpdatedAt_Update>;
+};
+
+export type CardSetFields_UpdatedAt_Create = {
+  __typename?: 'CardSetFields_updatedAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CardSetFields_UpdatedAt_Delete = {
+  __typename?: 'CardSetFields_updatedAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CardSetFields_UpdatedAt_Read = {
+  __typename?: 'CardSetFields_updatedAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CardSetFields_UpdatedAt_Update = {
+  __typename?: 'CardSetFields_updatedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CardSetReadAccess = {
+  __typename?: 'CardSetReadAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type CardSetReadDocAccess = {
+  __typename?: 'CardSetReadDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type CardSetUpdateAccess = {
+  __typename?: 'CardSetUpdateAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type CardSetUpdateDocAccess = {
+  __typename?: 'CardSetUpdateDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
 };
 
 export type Card_BackgroundColor_Operator = {
@@ -945,6 +1159,7 @@ export type Mutation = {
   resetPasswordUser?: Maybe<UsersResetPassword>;
   unlockUser: Scalars['Boolean']['output'];
   updateCard?: Maybe<Card>;
+  updateCardSet?: Maybe<CardSet>;
   updateFallbackPublication?: Maybe<FallbackPublication>;
   updatePayloadLockedDocument?: Maybe<PayloadLockedDocument>;
   updatePayloadPreference?: Maybe<PayloadPreference>;
@@ -1092,6 +1307,12 @@ export type MutationUpdateCardArgs = {
   draft?: InputMaybe<Scalars['Boolean']['input']>;
   id: Scalars['Int']['input'];
   trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationUpdateCardSetArgs = {
+  data: MutationCardSetInput;
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 
@@ -2187,6 +2408,7 @@ export type Query = {
   __typename?: 'Query';
   Access?: Maybe<Access>;
   Card?: Maybe<Card>;
+  CardSet?: Maybe<CardSet>;
   Cards?: Maybe<Cards>;
   FallbackPublication?: Maybe<FallbackPublication>;
   PayloadLockedDocument?: Maybe<PayloadLockedDocument>;
@@ -2206,6 +2428,7 @@ export type Query = {
   countTopics?: Maybe<CountTopics>;
   countUsers?: Maybe<CountUsers>;
   docAccessCard?: Maybe<CardsDocAccess>;
+  docAccessCardSet?: Maybe<CardSetDocAccess>;
   docAccessFallbackPublication?: Maybe<FallbackPublicationsDocAccess>;
   docAccessPayloadLockedDocument?: Maybe<Payload_Locked_DocumentsDocAccess>;
   docAccessPayloadPreference?: Maybe<Payload_PreferencesDocAccess>;
@@ -2221,6 +2444,11 @@ export type QueryCardArgs = {
   draft?: InputMaybe<Scalars['Boolean']['input']>;
   id: Scalars['Int']['input'];
   trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type QueryCardSetArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 
@@ -4304,6 +4532,20 @@ export type UsersUpdateDocAccess = {
   where?: Maybe<Scalars['JSONObject']['output']>;
 };
 
+export type CardSetAccess = {
+  __typename?: 'cardSetAccess';
+  fields?: Maybe<CardSetFields>;
+  read?: Maybe<CardSetReadAccess>;
+  update?: Maybe<CardSetUpdateAccess>;
+};
+
+export type CardSetDocAccess = {
+  __typename?: 'cardSetDocAccess';
+  fields?: Maybe<CardSetDocAccessFields>;
+  read?: Maybe<CardSetReadDocAccess>;
+  update?: Maybe<CardSetUpdateDocAccess>;
+};
+
 export type CardsAccess = {
   __typename?: 'cardsAccess';
   create?: Maybe<CardsCreateAccess>;
@@ -4373,6 +4615,12 @@ export type MutationCardInput = {
   createdAt?: InputMaybe<Scalars['String']['input']>;
   textColor: Scalars['String']['input'];
   title: Scalars['String']['input'];
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type MutationCardSetInput = {
+  cards?: InputMaybe<Array<InputMaybe<Scalars['Int']['input']>>>;
+  createdAt?: InputMaybe<Scalars['String']['input']>;
   updatedAt?: InputMaybe<Scalars['String']['input']>;
 };
 
