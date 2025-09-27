@@ -7,4 +7,5 @@ export default new ThemeImpl(true, classicPalette, {
   base: 'SourceSerifPro_400Regular',
   time: 'Inter_800ExtraBold',
   quoteBody: 'SourceSerifPro_400Regular_Italic',
+  cityName: 'SourceSerifPro_600SemiBold',
 });

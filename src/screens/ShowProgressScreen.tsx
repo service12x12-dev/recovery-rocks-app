@@ -4,9 +4,11 @@ import {useCallback, useMemo} from 'react';
 import type {TextProps, TextStyle, ViewStyle} from 'react-native';
 import {Platform, StyleSheet, Text, View} from 'react-native';
 
+import PinSvg from '../../assets/pin.svg';
 import AnniversaryAchievementView from '../components/AnniversaryAchievementView';
 import AnnouncementText from '../components/AnnouncementText';
 import BackgroundView from '../components/BackgroundView';
+import ButtonView from '../components/ButtonView';
 import ContentScrollView from '../components/ContentScrollView';
 import type {ProgressTabKey} from '../components/DailyAchievementTabView';
 import {DailyAchievementTabView} from '../components/DailyAchievementTabView';
@@ -18,7 +20,7 @@ import type {OptionalGetter} from '../mobx-toolbox';
 import {expr, use} from '../mobx-toolbox';
 import type {DailyAchievement} from '../RecoveryRocks/computeDailyAchievement';
 import {fillSpace, textSkeleton} from '../styles';
-import {variance} from '../styling';
+import {useTheme, variance} from '../styling';
 
 export type {ProgressTabKey} from '../components/DailyAchievementTabView';
 
@@ -34,6 +36,7 @@ export type ShowProgressScreenProps = {
   congratulation?: string;
   quote?: string | null;
   onQuotePress?: () => void;
+  onGroupsPress?: () => void;
   accretion?: boolean;
   compensateHeaderHeight?: number;
 };
@@ -62,6 +65,7 @@ export default observer(function ShowProgressScreen(
     congratulation,
     quote,
     onQuotePress,
+    onGroupsPress,
     accretion,
     compensateHeaderHeight,
   } = props;
@@ -148,9 +152,16 @@ export default observer(function ShowProgressScreen(
           )}
         </View>
       )}
-      <View style={layoutStyles.grow3} />
+      <View style={layoutStyles.grow1} />
       <LogoView size={56} style={[layoutStyles.logo, layoutStyles.indent]} />
       <View style={layoutStyles.grow2} />
+      <ButtonView
+        Icon={PinIcon}
+        style={layoutStyles.center}
+        label="Адреса собраний АН"
+        onPress={onGroupsPress}
+      />
+      <View style={layoutStyles.grow1} />
     </ContentScrollView>
   );
 });
@@ -234,3 +245,8 @@ const Quote = variance(Text)(
     ellipsizeMode: 'tail',
   }),
 );
+
+const PinIcon = observer(function PinIcon() {
+  const theme = useTheme();
+  return <PinSvg color={theme.palette.textPrimary} />;
+});

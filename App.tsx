@@ -2,10 +2,15 @@ import 'disposablestack/auto';
 import 'react-native-gesture-handler';
 import './global.css';
 
-import {Inter_400Regular, Inter_800ExtraBold} from '@expo-google-fonts/inter';
+import {
+  Inter_400Regular,
+  Inter_500Medium,
+  Inter_800ExtraBold,
+} from '@expo-google-fonts/inter';
 import {
   SourceSerifPro_400Regular,
   SourceSerifPro_400Regular_Italic,
+  SourceSerifPro_600SemiBold,
 } from '@expo-google-fonts/source-serif-pro';
 import {Ionicons} from '@expo/vector-icons';
 import type {Theme} from '@react-navigation/native';
@@ -63,8 +68,10 @@ export default function App() {
 const AppRoot = observer(function AppRoot() {
   const [isLoaded] = useFonts({
     Inter_400Regular,
+    Inter_500Medium,
     Inter_800ExtraBold,
     SourceSerifPro_400Regular,
+    SourceSerifPro_600SemiBold,
     SourceSerifPro_400Regular_Italic,
     ...Ionicons.font,
   });
@@ -136,6 +143,7 @@ const linking: LinkingOptions<RootStackParamList> = {
       PromptSettings: 'settings',
       ShowTopic: 'topic',
       ShowMeetingCard: 'card/:id',
+      PromptCity: 'cities',
     },
   },
 };

@@ -6,9 +6,10 @@ export interface Typography {
    * @param weight
    */
   fontByWeight(weight?: FontWeight): TextStyle;
+
   text(name?: FontName): TextStyle;
 }
 
-export type FontName = 'base' | 'time' | 'quoteBody';
+export type FontName = 'base' | 'time' | 'quoteBody' | 'cityName';
 
 export type FontWeight = NonNullable<TextStyle['fontWeight']>;

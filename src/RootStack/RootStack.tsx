@@ -9,6 +9,7 @@ import {createStackNavigator, TransitionPresets} from '@react-navigation/stack';
 import {useCallback, useMemo} from 'react';
 import {Platform, StyleSheet} from 'react-native';
 
+import PromptCityBinding from '../bindings/PromptCityBinding/PromptCityBinding';
 import {PromptSettingsBinding} from '../bindings/PromptSettingsBinding';
 import PromptSetupBinding from '../bindings/PromptSetupBinding';
 import {ShowMeetingCardBinding} from '../bindings/ShowMeetingCardBinding';
@@ -65,6 +66,7 @@ export default function RootStack() {
         component={ShowMeetingCardBinding}
         options={showMeetingCardOptions}
       />
+      <Screen name="PromptCity" component={PromptCityBinding} />
     </Navigator>
   );
 }
