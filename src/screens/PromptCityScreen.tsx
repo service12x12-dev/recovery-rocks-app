@@ -4,20 +4,26 @@ import type {TextInputProps, ViewStyle} from 'react-native';
 import {Platform, StyleSheet, Text, TextInput, View} from 'react-native';
 
 import ContentScrollView from '../components/ContentScrollView';
+import type {_Array, _Object} from '../Paramut';
 import {variance} from '../styling';
 
 export type PromptCityScreenProps = {
   cityName?: string;
   onCityNameChange?: (_: string) => void;
   placeholder?: string;
-  cities?: City[] | null;
+  cities?: Cities | null;
   compensateHeaderHeight?: number;
 };
 
-export type City = {
-  id: number;
-  name: string;
-};
+export type Cities<Mut extends boolean = false> = _Array<City<Mut>>;
+
+export type City<Mut extends boolean = false> = _Object<
+  {
+    id: number;
+    name: string;
+  },
+  Mut
+>;
 
 export default observer(function PromptCityScreen(
   props: PromptCityScreenProps,

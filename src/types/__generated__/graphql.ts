@@ -27,6 +27,7 @@ export type Access = {
   canAccessAdmin: Scalars['Boolean']['output'];
   cardSet?: Maybe<CardSetAccess>;
   cards?: Maybe<CardsAccess>;
+  cities?: Maybe<CitiesAccess>;
   fallbackPublications?: Maybe<FallbackPublicationsAccess>;
   payload_locked_documents?: Maybe<Payload_Locked_DocumentsAccess>;
   payload_preferences?: Maybe<Payload_PreferencesAccess>;
@@ -855,6 +856,472 @@ export type CardsUpdateDocAccess = {
   where?: Maybe<Scalars['JSONObject']['output']>;
 };
 
+export type Cities = {
+  __typename?: 'Cities';
+  docs: Array<City>;
+  hasNextPage: Scalars['Boolean']['output'];
+  hasPrevPage: Scalars['Boolean']['output'];
+  limit: Scalars['Int']['output'];
+  nextPage?: Maybe<Scalars['Int']['output']>;
+  offset?: Maybe<Scalars['Int']['output']>;
+  page: Scalars['Int']['output'];
+  pagingCounter: Scalars['Int']['output'];
+  prevPage?: Maybe<Scalars['Int']['output']>;
+  totalDocs: Scalars['Int']['output'];
+  totalPages: Scalars['Int']['output'];
+};
+
+export type CitiesCreateAccess = {
+  __typename?: 'CitiesCreateAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type CitiesCreateDocAccess = {
+  __typename?: 'CitiesCreateDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type CitiesDeleteAccess = {
+  __typename?: 'CitiesDeleteAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type CitiesDeleteDocAccess = {
+  __typename?: 'CitiesDeleteDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type CitiesDocAccessFields = {
+  __typename?: 'CitiesDocAccessFields';
+  createdAt?: Maybe<CitiesDocAccessFields_CreatedAt>;
+  name?: Maybe<CitiesDocAccessFields_Name>;
+  phoneNumber?: Maybe<CitiesDocAccessFields_PhoneNumber>;
+  phoneNumberDescription?: Maybe<CitiesDocAccessFields_PhoneNumberDescription>;
+  updatedAt?: Maybe<CitiesDocAccessFields_UpdatedAt>;
+};
+
+export type CitiesDocAccessFields_CreatedAt = {
+  __typename?: 'CitiesDocAccessFields_createdAt';
+  create?: Maybe<CitiesDocAccessFields_CreatedAt_Create>;
+  delete?: Maybe<CitiesDocAccessFields_CreatedAt_Delete>;
+  read?: Maybe<CitiesDocAccessFields_CreatedAt_Read>;
+  update?: Maybe<CitiesDocAccessFields_CreatedAt_Update>;
+};
+
+export type CitiesDocAccessFields_CreatedAt_Create = {
+  __typename?: 'CitiesDocAccessFields_createdAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesDocAccessFields_CreatedAt_Delete = {
+  __typename?: 'CitiesDocAccessFields_createdAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesDocAccessFields_CreatedAt_Read = {
+  __typename?: 'CitiesDocAccessFields_createdAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesDocAccessFields_CreatedAt_Update = {
+  __typename?: 'CitiesDocAccessFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesDocAccessFields_Name = {
+  __typename?: 'CitiesDocAccessFields_name';
+  create?: Maybe<CitiesDocAccessFields_Name_Create>;
+  delete?: Maybe<CitiesDocAccessFields_Name_Delete>;
+  read?: Maybe<CitiesDocAccessFields_Name_Read>;
+  update?: Maybe<CitiesDocAccessFields_Name_Update>;
+};
+
+export type CitiesDocAccessFields_Name_Create = {
+  __typename?: 'CitiesDocAccessFields_name_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesDocAccessFields_Name_Delete = {
+  __typename?: 'CitiesDocAccessFields_name_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesDocAccessFields_Name_Read = {
+  __typename?: 'CitiesDocAccessFields_name_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesDocAccessFields_Name_Update = {
+  __typename?: 'CitiesDocAccessFields_name_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesDocAccessFields_PhoneNumber = {
+  __typename?: 'CitiesDocAccessFields_phoneNumber';
+  create?: Maybe<CitiesDocAccessFields_PhoneNumber_Create>;
+  delete?: Maybe<CitiesDocAccessFields_PhoneNumber_Delete>;
+  read?: Maybe<CitiesDocAccessFields_PhoneNumber_Read>;
+  update?: Maybe<CitiesDocAccessFields_PhoneNumber_Update>;
+};
+
+export type CitiesDocAccessFields_PhoneNumberDescription = {
+  __typename?: 'CitiesDocAccessFields_phoneNumberDescription';
+  create?: Maybe<CitiesDocAccessFields_PhoneNumberDescription_Create>;
+  delete?: Maybe<CitiesDocAccessFields_PhoneNumberDescription_Delete>;
+  read?: Maybe<CitiesDocAccessFields_PhoneNumberDescription_Read>;
+  update?: Maybe<CitiesDocAccessFields_PhoneNumberDescription_Update>;
+};
+
+export type CitiesDocAccessFields_PhoneNumberDescription_Create = {
+  __typename?: 'CitiesDocAccessFields_phoneNumberDescription_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesDocAccessFields_PhoneNumberDescription_Delete = {
+  __typename?: 'CitiesDocAccessFields_phoneNumberDescription_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesDocAccessFields_PhoneNumberDescription_Read = {
+  __typename?: 'CitiesDocAccessFields_phoneNumberDescription_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesDocAccessFields_PhoneNumberDescription_Update = {
+  __typename?: 'CitiesDocAccessFields_phoneNumberDescription_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesDocAccessFields_PhoneNumber_Create = {
+  __typename?: 'CitiesDocAccessFields_phoneNumber_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesDocAccessFields_PhoneNumber_Delete = {
+  __typename?: 'CitiesDocAccessFields_phoneNumber_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesDocAccessFields_PhoneNumber_Read = {
+  __typename?: 'CitiesDocAccessFields_phoneNumber_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesDocAccessFields_PhoneNumber_Update = {
+  __typename?: 'CitiesDocAccessFields_phoneNumber_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesDocAccessFields_UpdatedAt = {
+  __typename?: 'CitiesDocAccessFields_updatedAt';
+  create?: Maybe<CitiesDocAccessFields_UpdatedAt_Create>;
+  delete?: Maybe<CitiesDocAccessFields_UpdatedAt_Delete>;
+  read?: Maybe<CitiesDocAccessFields_UpdatedAt_Read>;
+  update?: Maybe<CitiesDocAccessFields_UpdatedAt_Update>;
+};
+
+export type CitiesDocAccessFields_UpdatedAt_Create = {
+  __typename?: 'CitiesDocAccessFields_updatedAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesDocAccessFields_UpdatedAt_Delete = {
+  __typename?: 'CitiesDocAccessFields_updatedAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesDocAccessFields_UpdatedAt_Read = {
+  __typename?: 'CitiesDocAccessFields_updatedAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesDocAccessFields_UpdatedAt_Update = {
+  __typename?: 'CitiesDocAccessFields_updatedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesFields = {
+  __typename?: 'CitiesFields';
+  createdAt?: Maybe<CitiesFields_CreatedAt>;
+  name?: Maybe<CitiesFields_Name>;
+  phoneNumber?: Maybe<CitiesFields_PhoneNumber>;
+  phoneNumberDescription?: Maybe<CitiesFields_PhoneNumberDescription>;
+  updatedAt?: Maybe<CitiesFields_UpdatedAt>;
+};
+
+export type CitiesFields_CreatedAt = {
+  __typename?: 'CitiesFields_createdAt';
+  create?: Maybe<CitiesFields_CreatedAt_Create>;
+  delete?: Maybe<CitiesFields_CreatedAt_Delete>;
+  read?: Maybe<CitiesFields_CreatedAt_Read>;
+  update?: Maybe<CitiesFields_CreatedAt_Update>;
+};
+
+export type CitiesFields_CreatedAt_Create = {
+  __typename?: 'CitiesFields_createdAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesFields_CreatedAt_Delete = {
+  __typename?: 'CitiesFields_createdAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesFields_CreatedAt_Read = {
+  __typename?: 'CitiesFields_createdAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesFields_CreatedAt_Update = {
+  __typename?: 'CitiesFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesFields_Name = {
+  __typename?: 'CitiesFields_name';
+  create?: Maybe<CitiesFields_Name_Create>;
+  delete?: Maybe<CitiesFields_Name_Delete>;
+  read?: Maybe<CitiesFields_Name_Read>;
+  update?: Maybe<CitiesFields_Name_Update>;
+};
+
+export type CitiesFields_Name_Create = {
+  __typename?: 'CitiesFields_name_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesFields_Name_Delete = {
+  __typename?: 'CitiesFields_name_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesFields_Name_Read = {
+  __typename?: 'CitiesFields_name_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesFields_Name_Update = {
+  __typename?: 'CitiesFields_name_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesFields_PhoneNumber = {
+  __typename?: 'CitiesFields_phoneNumber';
+  create?: Maybe<CitiesFields_PhoneNumber_Create>;
+  delete?: Maybe<CitiesFields_PhoneNumber_Delete>;
+  read?: Maybe<CitiesFields_PhoneNumber_Read>;
+  update?: Maybe<CitiesFields_PhoneNumber_Update>;
+};
+
+export type CitiesFields_PhoneNumberDescription = {
+  __typename?: 'CitiesFields_phoneNumberDescription';
+  create?: Maybe<CitiesFields_PhoneNumberDescription_Create>;
+  delete?: Maybe<CitiesFields_PhoneNumberDescription_Delete>;
+  read?: Maybe<CitiesFields_PhoneNumberDescription_Read>;
+  update?: Maybe<CitiesFields_PhoneNumberDescription_Update>;
+};
+
+export type CitiesFields_PhoneNumberDescription_Create = {
+  __typename?: 'CitiesFields_phoneNumberDescription_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesFields_PhoneNumberDescription_Delete = {
+  __typename?: 'CitiesFields_phoneNumberDescription_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesFields_PhoneNumberDescription_Read = {
+  __typename?: 'CitiesFields_phoneNumberDescription_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesFields_PhoneNumberDescription_Update = {
+  __typename?: 'CitiesFields_phoneNumberDescription_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesFields_PhoneNumber_Create = {
+  __typename?: 'CitiesFields_phoneNumber_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesFields_PhoneNumber_Delete = {
+  __typename?: 'CitiesFields_phoneNumber_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesFields_PhoneNumber_Read = {
+  __typename?: 'CitiesFields_phoneNumber_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesFields_PhoneNumber_Update = {
+  __typename?: 'CitiesFields_phoneNumber_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesFields_UpdatedAt = {
+  __typename?: 'CitiesFields_updatedAt';
+  create?: Maybe<CitiesFields_UpdatedAt_Create>;
+  delete?: Maybe<CitiesFields_UpdatedAt_Delete>;
+  read?: Maybe<CitiesFields_UpdatedAt_Read>;
+  update?: Maybe<CitiesFields_UpdatedAt_Update>;
+};
+
+export type CitiesFields_UpdatedAt_Create = {
+  __typename?: 'CitiesFields_updatedAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesFields_UpdatedAt_Delete = {
+  __typename?: 'CitiesFields_updatedAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesFields_UpdatedAt_Read = {
+  __typename?: 'CitiesFields_updatedAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesFields_UpdatedAt_Update = {
+  __typename?: 'CitiesFields_updatedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesReadAccess = {
+  __typename?: 'CitiesReadAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type CitiesReadDocAccess = {
+  __typename?: 'CitiesReadDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type CitiesUpdateAccess = {
+  __typename?: 'CitiesUpdateAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type CitiesUpdateDocAccess = {
+  __typename?: 'CitiesUpdateDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type City = {
+  __typename?: 'City';
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  id: Scalars['Int']['output'];
+  name: Scalars['String']['output'];
+  phoneNumber: Scalars['String']['output'];
+  phoneNumberDescription: Scalars['String']['output'];
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+export type City_CreatedAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type City_Id_Operator = {
+  equals?: InputMaybe<Scalars['Int']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['Int']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['Int']['input']>;
+  less_than?: InputMaybe<Scalars['Int']['input']>;
+  less_than_equal?: InputMaybe<Scalars['Int']['input']>;
+  not_equals?: InputMaybe<Scalars['Int']['input']>;
+};
+
+export type City_Name_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type City_PhoneNumberDescription_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type City_PhoneNumber_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type City_UpdatedAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type City_Where = {
+  AND?: InputMaybe<Array<InputMaybe<City_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<City_Where_Or>>>;
+  createdAt?: InputMaybe<City_CreatedAt_Operator>;
+  id?: InputMaybe<City_Id_Operator>;
+  name?: InputMaybe<City_Name_Operator>;
+  phoneNumber?: InputMaybe<City_PhoneNumber_Operator>;
+  phoneNumberDescription?: InputMaybe<City_PhoneNumberDescription_Operator>;
+  updatedAt?: InputMaybe<City_UpdatedAt_Operator>;
+};
+
+export type City_Where_And = {
+  AND?: InputMaybe<Array<InputMaybe<City_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<City_Where_Or>>>;
+  createdAt?: InputMaybe<City_CreatedAt_Operator>;
+  id?: InputMaybe<City_Id_Operator>;
+  name?: InputMaybe<City_Name_Operator>;
+  phoneNumber?: InputMaybe<City_PhoneNumber_Operator>;
+  phoneNumberDescription?: InputMaybe<City_PhoneNumberDescription_Operator>;
+  updatedAt?: InputMaybe<City_UpdatedAt_Operator>;
+};
+
+export type City_Where_Or = {
+  AND?: InputMaybe<Array<InputMaybe<City_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<City_Where_Or>>>;
+  createdAt?: InputMaybe<City_CreatedAt_Operator>;
+  id?: InputMaybe<City_Id_Operator>;
+  name?: InputMaybe<City_Name_Operator>;
+  phoneNumber?: InputMaybe<City_PhoneNumber_Operator>;
+  phoneNumberDescription?: InputMaybe<City_PhoneNumberDescription_Operator>;
+  updatedAt?: InputMaybe<City_UpdatedAt_Operator>;
+};
+
 export type DateStruct = {
   __typename?: 'DateStruct';
   day?: Maybe<Scalars['Float']['output']>;
@@ -1136,18 +1603,21 @@ export type FallbackPublicationsUpdateDocAccess = {
 export type Mutation = {
   __typename?: 'Mutation';
   createCard?: Maybe<Card>;
+  createCity?: Maybe<City>;
   createPayloadLockedDocument?: Maybe<PayloadLockedDocument>;
   createPayloadPreference?: Maybe<PayloadPreference>;
   createQuote?: Maybe<Quote>;
   createTopic?: Maybe<Topic>;
   createUser?: Maybe<User>;
   deleteCard?: Maybe<Card>;
+  deleteCity?: Maybe<City>;
   deletePayloadLockedDocument?: Maybe<PayloadLockedDocument>;
   deletePayloadPreference?: Maybe<PayloadPreference>;
   deleteQuote?: Maybe<Quote>;
   deleteTopic?: Maybe<Topic>;
   deleteUser?: Maybe<User>;
   duplicateCard?: Maybe<Card>;
+  duplicateCity?: Maybe<City>;
   duplicatePayloadLockedDocument?: Maybe<PayloadLockedDocument>;
   duplicatePayloadPreference?: Maybe<PayloadPreference>;
   duplicateQuote?: Maybe<Quote>;
@@ -1160,6 +1630,7 @@ export type Mutation = {
   unlockUser: Scalars['Boolean']['output'];
   updateCard?: Maybe<Card>;
   updateCardSet?: Maybe<CardSet>;
+  updateCity?: Maybe<City>;
   updateFallbackPublication?: Maybe<FallbackPublication>;
   updatePayloadLockedDocument?: Maybe<PayloadLockedDocument>;
   updatePayloadPreference?: Maybe<PayloadPreference>;
@@ -1172,6 +1643,12 @@ export type Mutation = {
 
 export type MutationCreateCardArgs = {
   data: MutationCardInput;
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateCityArgs = {
+  data: MutationCityInput;
   draft?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
@@ -1212,6 +1689,12 @@ export type MutationDeleteCardArgs = {
 };
 
 
+export type MutationDeleteCityArgs = {
+  id: Scalars['Int']['input'];
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
 export type MutationDeletePayloadLockedDocumentArgs = {
   id: Scalars['Int']['input'];
   trash?: InputMaybe<Scalars['Boolean']['input']>;
@@ -1244,6 +1727,12 @@ export type MutationDeleteUserArgs = {
 
 export type MutationDuplicateCardArgs = {
   data: MutationCardInput;
+  id: Scalars['Int']['input'];
+};
+
+
+export type MutationDuplicateCityArgs = {
+  data: MutationCityInput;
   id: Scalars['Int']['input'];
 };
 
@@ -1313,6 +1802,15 @@ export type MutationUpdateCardArgs = {
 export type MutationUpdateCardSetArgs = {
   data: MutationCardSetInput;
   draft?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationUpdateCityArgs = {
+  autosave?: InputMaybe<Scalars['Boolean']['input']>;
+  data: MutationCityUpdateInput;
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  id: Scalars['Int']['input'];
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 
@@ -1388,6 +1886,7 @@ export type PayloadLockedDocumentUpdate_DocumentRelationshipInput = {
 
 export enum PayloadLockedDocumentUpdate_DocumentRelationshipInputRelationTo {
   Cards = 'cards',
+  Cities = 'cities',
   Quotes = 'quotes',
   Topics = 'topics',
   Users = 'users'
@@ -1402,7 +1901,7 @@ export enum PayloadLockedDocumentUpdate_UserRelationshipInputRelationTo {
   Users = 'users'
 }
 
-export type PayloadLockedDocument_Document = Card | Quote | Topic | User;
+export type PayloadLockedDocument_Document = Card | City | Quote | Topic | User;
 
 export type PayloadLockedDocument_DocumentRelationshipInput = {
   relationTo?: InputMaybe<PayloadLockedDocument_DocumentRelationshipInputRelationTo>;
@@ -1411,6 +1910,7 @@ export type PayloadLockedDocument_DocumentRelationshipInput = {
 
 export enum PayloadLockedDocument_DocumentRelationshipInputRelationTo {
   Cards = 'cards',
+  Cities = 'cities',
   Quotes = 'quotes',
   Topics = 'topics',
   Users = 'users'
@@ -1418,6 +1918,7 @@ export enum PayloadLockedDocument_DocumentRelationshipInputRelationTo {
 
 export enum PayloadLockedDocument_Document_RelationTo {
   Cards = 'cards',
+  Cities = 'cities',
   Quotes = 'quotes',
   Topics = 'topics',
   Users = 'users'
@@ -1468,6 +1969,7 @@ export type PayloadLockedDocument_Document_Relation = {
 
 export enum PayloadLockedDocument_Document_Relation_RelationTo {
   Cards = 'cards',
+  Cities = 'cities',
   Quotes = 'quotes',
   Topics = 'topics',
   Users = 'users'
@@ -2410,6 +2912,8 @@ export type Query = {
   Card?: Maybe<Card>;
   CardSet?: Maybe<CardSet>;
   Cards?: Maybe<Cards>;
+  Cities?: Maybe<Cities>;
+  City?: Maybe<City>;
   FallbackPublication?: Maybe<FallbackPublication>;
   PayloadLockedDocument?: Maybe<PayloadLockedDocument>;
   PayloadLockedDocuments?: Maybe<PayloadLockedDocuments>;
@@ -2422,6 +2926,7 @@ export type Query = {
   User?: Maybe<User>;
   Users?: Maybe<Users>;
   countCards?: Maybe<CountCards>;
+  countCities?: Maybe<CountCities>;
   countPayloadLockedDocuments?: Maybe<CountPayloadLockedDocuments>;
   countPayloadPreferences?: Maybe<CountPayloadPreferences>;
   countQuotes?: Maybe<CountQuotes>;
@@ -2429,6 +2934,7 @@ export type Query = {
   countUsers?: Maybe<CountUsers>;
   docAccessCard?: Maybe<CardsDocAccess>;
   docAccessCardSet?: Maybe<CardSetDocAccess>;
+  docAccessCity?: Maybe<CitiesDocAccess>;
   docAccessFallbackPublication?: Maybe<FallbackPublicationsDocAccess>;
   docAccessPayloadLockedDocument?: Maybe<Payload_Locked_DocumentsDocAccess>;
   docAccessPayloadPreference?: Maybe<Payload_PreferencesDocAccess>;
@@ -2460,6 +2966,24 @@ export type QueryCardsArgs = {
   sort?: InputMaybe<Scalars['String']['input']>;
   trash?: InputMaybe<Scalars['Boolean']['input']>;
   where?: InputMaybe<Card_Where>;
+};
+
+
+export type QueryCitiesArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  pagination?: InputMaybe<Scalars['Boolean']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+  where?: InputMaybe<City_Where>;
+};
+
+
+export type QueryCityArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  id: Scalars['Int']['input'];
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 
@@ -2565,6 +3089,13 @@ export type QueryCountCardsArgs = {
 };
 
 
+export type QueryCountCitiesArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+  where?: InputMaybe<City_Where>;
+};
+
+
 export type QueryCountPayloadLockedDocumentsArgs = {
   draft?: InputMaybe<Scalars['Boolean']['input']>;
   trash?: InputMaybe<Scalars['Boolean']['input']>;
@@ -2601,6 +3132,11 @@ export type QueryCountUsersArgs = {
 
 
 export type QueryDocAccessCardArgs = {
+  id: Scalars['Int']['input'];
+};
+
+
+export type QueryDocAccessCityArgs = {
   id: Scalars['Int']['input'];
 };
 
@@ -4564,8 +5100,31 @@ export type CardsDocAccess = {
   update?: Maybe<CardsUpdateDocAccess>;
 };
 
+export type CitiesAccess = {
+  __typename?: 'citiesAccess';
+  create?: Maybe<CitiesCreateAccess>;
+  delete?: Maybe<CitiesDeleteAccess>;
+  fields?: Maybe<CitiesFields>;
+  read?: Maybe<CitiesReadAccess>;
+  update?: Maybe<CitiesUpdateAccess>;
+};
+
+export type CitiesDocAccess = {
+  __typename?: 'citiesDocAccess';
+  create?: Maybe<CitiesCreateDocAccess>;
+  delete?: Maybe<CitiesDeleteDocAccess>;
+  fields?: Maybe<CitiesDocAccessFields>;
+  read?: Maybe<CitiesReadDocAccess>;
+  update?: Maybe<CitiesUpdateDocAccess>;
+};
+
 export type CountCards = {
   __typename?: 'countCards';
+  totalDocs?: Maybe<Scalars['Int']['output']>;
+};
+
+export type CountCities = {
+  __typename?: 'countCities';
   totalDocs?: Maybe<Scalars['Int']['output']>;
 };
 
@@ -4631,6 +5190,22 @@ export type MutationCardUpdateInput = {
   createdAt?: InputMaybe<Scalars['String']['input']>;
   textColor?: InputMaybe<Scalars['String']['input']>;
   title?: InputMaybe<Scalars['String']['input']>;
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type MutationCityInput = {
+  createdAt?: InputMaybe<Scalars['String']['input']>;
+  name: Scalars['String']['input'];
+  phoneNumber: Scalars['String']['input'];
+  phoneNumberDescription: Scalars['String']['input'];
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type MutationCityUpdateInput = {
+  createdAt?: InputMaybe<Scalars['String']['input']>;
+  name?: InputMaybe<Scalars['String']['input']>;
+  phoneNumber?: InputMaybe<Scalars['String']['input']>;
+  phoneNumberDescription?: InputMaybe<Scalars['String']['input']>;
   updatedAt?: InputMaybe<Scalars['String']['input']>;
 };
 
