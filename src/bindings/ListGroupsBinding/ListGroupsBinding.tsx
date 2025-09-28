@@ -1,0 +1,115 @@
+import {useHeaderHeight} from '@react-navigation/elements';
+import type {StackScreenProps} from '@react-navigation/stack';
+import {parsePhoneNumberWithError} from 'libphonenumber-js/max';
+import {observer} from 'mobx-react-lite';
+import {useCallback, useLayoutEffect, useMemo} from 'react';
+import {Linking} from 'react-native';
+
+import type {RootStackParamList} from '../../RootStack/RootStackParamList';
+import ListGroupsScreen from '../../screens/ListGroupsScreen/ListGroupsScreen';
+import type {Groups} from '../../screens/ListGroupsScreen/ListGroupsScreen';
+import {useStyles} from '../../styling';
+import useCityGroups from './useCityGroups';
+
+export type ListGroupsBindingProps = StackScreenProps<
+  RootStackParamList,
+  'ListGroups'
+>;
+
+export default observer(function ListGroupsBinding(
+  props: ListGroupsBindingProps,
+) {
+  const {route, navigation} = props;
+  const {cityId: _cityId} = route.params ?? {};
+  const cityId = parseInt(_cityId ?? '');
+
+  const {city} = useCityGroups({cityId});
+
+  const openTelLink = useCallback(async () => {
+    const {phoneNumber} = city ?? {};
+    if (!phoneNumber) {
+      return;
+    }
+    try {
+      const parsed = parsePhoneNumberWithError(phoneNumber, 'RU');
+      await Linking.openURL(parsed.getURI());
+    } catch {
+      /* empty */
+    }
+  }, [city]);
+
+  const headerHeight = useHeaderHeight();
+
+  const _phoneNumber = city?.phoneNumber;
+  const phoneNumber = useMemo(
+    () => formatPhoneNumber(_phoneNumber),
+    [_phoneNumber],
+  );
+
+  const styles = useStyles(theme => ({
+    headerTitle: {
+      ...theme.text('header5'),
+      color: theme.palette.textPrimary,
+      fontSize: 20,
+      lineHeight: 35,
+    },
+  }));
+
+  useLayoutEffect(() => {
+    if (!city) {
+      return;
+    }
+    navigation.setOptions({
+      headerTitle: city.name ?? '',
+      headerShown: true,
+      headerTitleStyle: styles.headerTitle,
+      headerTitleAlign: 'center',
+    });
+  }, [city, navigation, styles]);
+
+  return (
+    <ListGroupsScreen
+      phoneNumber={phoneNumber}
+      phoneNumberDescription={city?.phoneNumberDescription}
+      onPhoneNumberPress={openTelLink}
+      groups={GROUPS}
+      compensateHeaderHeight={headerHeight}
+    />
+  );
+});
+
+const GROUPS = [
+  {
+    id: 1,
+    name: 'Виктория',
+    address: '14-й комплекс, 12а / Шамиля Усманова, 42а',
+    closestDayOfTheWeek: 'Ежедневно',
+    closestTimeOfTheStart: '19:30',
+  },
+  {
+    id: 2,
+    name: 'Куба',
+    address: 'ГЭС, 8/7а , Наб.челнинский 10, 8 этаж, 805 кабинет',
+    closestDayOfTheWeek: 'Понедельник',
+    closestTimeOfTheStart: '20:00',
+  },
+  {
+    id: 3,
+    name: 'Ночная',
+    address: '48/06 Б улица Ш.усманова, подвальное помещение',
+    closestDayOfTheWeek: 'Среда',
+    closestTimeOfTheStart: '21:00',
+  },
+] satisfies Groups;
+
+function formatPhoneNumber(_: string | undefined | null) {
+  if (typeof _ !== 'string') {
+    return _;
+  }
+  try {
+    const parsed = parsePhoneNumberWithError(_, 'RU');
+    return parsed.formatNational();
+  } catch {
+    return '';
+  }
+}

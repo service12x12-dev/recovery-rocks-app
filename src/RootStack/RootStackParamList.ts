@@ -6,7 +6,8 @@ export type RootStackParamList = {
   PromptSettings: undefined;
   ShowTopic: {shift?: `${Day}`} | undefined;
   ShowMeetingCard: {id?: `${number}`} | undefined;
-  PromptCity: {name?: string} | undefined;
+  ListCities: {name?: string} | undefined;
+  ListGroups: {cityId?: `${number}`} | undefined;
 };
 
 export enum ProgressTab {

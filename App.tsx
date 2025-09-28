@@ -5,6 +5,7 @@ import './global.css';
 import {
   Inter_400Regular,
   Inter_500Medium,
+  Inter_600SemiBold,
   Inter_800ExtraBold,
 } from '@expo-google-fonts/inter';
 import {
@@ -69,6 +70,7 @@ const AppRoot = observer(function AppRoot() {
   const [isLoaded] = useFonts({
     Inter_400Regular,
     Inter_500Medium,
+    Inter_600SemiBold,
     Inter_800ExtraBold,
     SourceSerifPro_400Regular,
     SourceSerifPro_600SemiBold,
@@ -143,7 +145,8 @@ const linking: LinkingOptions<RootStackParamList> = {
       PromptSettings: 'settings',
       ShowTopic: 'topic',
       ShowMeetingCard: 'card/:id',
-      PromptCity: 'cities',
+      ListCities: 'cities',
+      ListGroups: 'groups',
     },
   },
 };

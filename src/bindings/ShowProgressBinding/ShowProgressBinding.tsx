@@ -52,8 +52,8 @@ const ShowProgressStableBinding = observer(function ShowProgressStableBinding(
     navigation.navigate('PromptSetup');
   }, [navigation]);
 
-  const promptCity = useCallback(() => {
-    navigation.navigate('PromptCity');
+  const listCities = useCallback(() => {
+    navigation.navigate('ListCities');
   }, [navigation]);
 
   const headerHeight = useHeaderHeight();
@@ -85,7 +85,7 @@ const ShowProgressStableBinding = observer(function ShowProgressStableBinding(
       congratulation="Сегодня юбилей!"
       quote={body}
       onQuotePress={showTopic}
-      onGroupsPress={promptCity}
+      onGroupsPress={listCities}
       compensateHeaderHeight={headerHeight}
     />
   );

@@ -1,17 +1,18 @@
 import {observer} from 'mobx-react-lite';
-import {useMemo} from 'react';
-import type {TextInputProps, ViewStyle} from 'react-native';
+import {useCallback, useMemo} from 'react';
+import type {TextInputProps, TextProps, ViewStyle} from 'react-native';
 import {Platform, StyleSheet, Text, TextInput, View} from 'react-native';
 
 import ContentScrollView from '../components/ContentScrollView';
 import type {_Array, _Object} from '../Paramut';
 import {variance} from '../styling';
 
-export type PromptCityScreenProps = {
+export type ListCitiesScreenProps = {
   cityName?: string;
   onCityNameChange?: (_: string) => void;
   placeholder?: string;
   cities?: Cities | null;
+  onCityPress?: (id: number) => void;
   compensateHeaderHeight?: number;
 };
 
@@ -25,14 +26,15 @@ export type City<Mut extends boolean = false> = _Object<
   Mut
 >;
 
-export default observer(function PromptCityScreen(
-  props: PromptCityScreenProps,
+export default observer(function ListCitiesScreen(
+  props: ListCitiesScreenProps,
 ) {
   const {
     placeholder,
     cityName,
     onCityNameChange,
     cities,
+    onCityPress,
     compensateHeaderHeight,
   } = props;
   const contentContainerStyle: ViewStyle = useMemo(
@@ -64,9 +66,12 @@ export default observer(function PromptCityScreen(
             </QueryMetaText>
           ) : (
             cities.map(_ => (
-              <CityNameText style={layoutStyles.gutter} key={_.id}>
-                {_.name}
-              </CityNameText>
+              <CityItem
+                key={_.id}
+                id={_.id}
+                name={_.name}
+                onCityPress={onCityPress}
+              />
             ))
           )}
         </View>
@@ -126,15 +131,6 @@ const PADDING_VERTICAL = 4;
 
 const hitSlop = {left: 16, top: 8, right: 16, bottom: 8} as const;
 
-const CityNameText = variance(Text)(theme => ({
-  root: {
-    ...theme.text('cityName'),
-    fontSize: 19,
-    lineHeight: 27,
-    color: theme.palette.textPrimary,
-  },
-}));
-
 const QueryMetaText = variance(Text)(theme => ({
   root: {
     ...theme.text('base'),
@@ -143,3 +139,37 @@ const QueryMetaText = variance(Text)(theme => ({
     color: theme.palette.textPrimary,
   },
 }));
+
+export type CityItemProps = {
+  id: number;
+  name: string;
+  onCityPress?: (id: number) => void;
+};
+
+const CityItem = observer(function (props: CityItemProps) {
+  const {id, name, onCityPress} = props;
+  const onPress = useCallback(() => {
+    onCityPress?.(id);
+  }, [id, onCityPress]);
+  return (
+    <CityNameText style={layoutStyles.gutter} onPress={onPress}>
+      {name}
+    </CityNameText>
+  );
+});
+
+const CityNameText = variance(Text)(
+  theme => ({
+    root: {
+      ...theme.text('header6'),
+      fontSize: 19,
+      lineHeight: 27,
+      color: theme.palette.textPrimary,
+    },
+  }),
+  (): TextProps => ({
+    numberOfLines: 1,
+    ellipsizeMode: 'tail',
+    role: 'link',
+  }),
+);

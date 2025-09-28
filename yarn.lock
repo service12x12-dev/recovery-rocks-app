@@ -13075,6 +13075,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"libphonenumber-js@npm:^1.12.23":
+  version: 1.12.23
+  resolution: "libphonenumber-js@npm:1.12.23"
+  checksum: 10c0/56ebabdcae6cb4a4da536788c52c231858532e9cc729a0d5dd24d7cd0610f8baf09ed240b9f60fd108d73e54ea1d094f6e90f2a887c0c2c08af2bc53039753fc
+  languageName: node
+  linkType: hard
+
 "lighthouse-logger@npm:^1.0.0":
   version: 1.4.2
   resolution: "lighthouse-logger@npm:1.4.2"
@@ -16423,6 +16430,7 @@ __metadata:
     husky: "npm:^9.0.11"
     jest: "npm:^29.2.1"
     jest-expo: "npm:~51.0.4"
+    libphonenumber-js: "npm:^1.12.23"
     lint-staged: "npm:^15.2.7"
     metro: "npm:^0.80.9"
     mobx: "npm:^6.12.1"

@@ -10,6 +10,6 @@ export interface Typography {
   text(name?: FontName): TextStyle;
 }
 
-export type FontName = 'base' | 'time' | 'quoteBody' | 'cityName';
+export type FontName = 'base' | 'time' | 'quoteBody' | 'header6' | 'header5';
 
 export type FontWeight = NonNullable<TextStyle['fontWeight']>;

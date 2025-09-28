@@ -4,16 +4,16 @@ import {observer} from 'mobx-react-lite';
 import {useCallback} from 'react';
 
 import type {RootStackParamList} from '../../RootStack/RootStackParamList';
-import PromptCityScreen from '../../screens/PromptCityScreen';
+import ListCitiesScreen from '../../screens/ListCitiesScreen';
 import useCitiesByName from './useCitiesByName';
 
-export type PromptCityBindingProps = StackScreenProps<
+export type ListCitiesBindingProps = StackScreenProps<
   RootStackParamList,
-  'PromptCity'
+  'ListCities'
 >;
 
-export default observer(function PromptCityBinding(
-  props: PromptCityBindingProps,
+export default observer(function ListCitiesBinding(
+  props: ListCitiesBindingProps,
 ) {
   const {route, navigation} = props;
   const {name} = route.params ?? {};
@@ -26,14 +26,22 @@ export default observer(function PromptCityBinding(
     [navigation],
   );
 
+  const listGroups = useCallback(
+    (id: number) => {
+      navigation.navigate('ListGroups', {cityId: `${id}`});
+    },
+    [navigation],
+  );
+
   const {cities} = useCitiesByName({name});
 
   return (
-    <PromptCityScreen
+    <ListCitiesScreen
       cityName={name}
       onCityNameChange={onCityNameChange}
       placeholder="Начните вводить город"
       cities={cities}
+      onCityPress={listGroups}
       compensateHeaderHeight={headerHeight}
     />
   );

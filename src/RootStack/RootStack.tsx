@@ -9,7 +9,8 @@ import {createStackNavigator, TransitionPresets} from '@react-navigation/stack';
 import {useCallback, useMemo} from 'react';
 import {Platform, StyleSheet} from 'react-native';
 
-import PromptCityBinding from '../bindings/PromptCityBinding/PromptCityBinding';
+import ListCitiesBinding from '../bindings/ListCitiesBinding/ListCitiesBinding';
+import ListGroupsBinding from '../bindings/ListGroupsBinding/ListGroupsBinding';
 import {PromptSettingsBinding} from '../bindings/PromptSettingsBinding';
 import PromptSetupBinding from '../bindings/PromptSetupBinding';
 import {ShowMeetingCardBinding} from '../bindings/ShowMeetingCardBinding';
@@ -66,7 +67,8 @@ export default function RootStack() {
         component={ShowMeetingCardBinding}
         options={showMeetingCardOptions}
       />
-      <Screen name="PromptCity" component={PromptCityBinding} />
+      <Screen name="ListCities" component={ListCitiesBinding} />
+      <Screen name="ListGroups" component={ListGroupsBinding} />
     </Navigator>
   );
 }

@@ -26,6 +26,10 @@ export default {
   rules: {
     'no-warning-comments': 'warn',
     'class-methods-use-this': 'off',
+    '@typescript-eslint/no-misused-promises': [
+      'error',
+      {checksVoidReturn: {attributes: false}},
+    ],
     '@typescript-eslint/no-this-alias': ['error', {allowedNames: ['that']}],
     '@typescript-eslint/restrict-template-expressions': [
       'error',
