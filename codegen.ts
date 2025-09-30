@@ -1,4 +1,5 @@
 import type {CodegenConfig} from '@graphql-codegen/cli';
+import type {TypeScriptPluginConfig} from '@graphql-codegen/typescript';
 import type {TypeScriptDocumentsPluginConfig} from '@graphql-codegen/typescript-operations';
 
 const config = {
@@ -8,6 +9,7 @@ const config = {
   generates: {
     './src/types/__generated__/graphql.ts': {
       plugins: ['typescript'],
+      config: {} satisfies TypeScriptPluginConfig,
     },
     './src/': {
       preset: 'near-operation-file',

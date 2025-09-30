@@ -9,14 +9,13 @@ import {useTheme, variance} from '../../styling';
 export type GroupListItemViewProps = {
   name: string;
   address: string;
-  closestDayOfTheWeek: string;
-  closestTimeOfTheStart: string;
+  upcomingEvent: {day: string; start: string} | null;
 };
 
 export default observer(function GroupListItemView(
   props: GroupListItemViewProps,
 ) {
-  const {name, address, closestDayOfTheWeek, closestTimeOfTheStart} = props;
+  const {name, address, upcomingEvent} = props;
   const theme = useTheme();
   return (
     <GroupRootView>
@@ -27,16 +26,24 @@ export default observer(function GroupListItemView(
           style={layoutStyles.noShrink}
           color={theme.palette.textPrimary}
         />
-        <GroupTimeText style={layoutStyles.shrink}>
-          {closestDayOfTheWeek}
-        </GroupTimeText>
-        <ClockSvg
-          style={layoutStyles.noShrink}
-          color={theme.palette.textPrimary}
-        />
-        <GroupTimeText style={layoutStyles.noShrink}>
-          {closestTimeOfTheStart}
-        </GroupTimeText>
+        {upcomingEvent ? (
+          <>
+            <GroupTimeText style={layoutStyles.shrink}>
+              {upcomingEvent.day}
+            </GroupTimeText>
+            <ClockSvg
+              style={layoutStyles.noShrink}
+              color={theme.palette.textPrimary}
+            />
+            <GroupTimeText style={layoutStyles.noShrink}>
+              {upcomingEvent.start}
+            </GroupTimeText>
+          </>
+        ) : (
+          <GroupTimeText style={layoutStyles.shrink}>
+            Нет собраний
+          </GroupTimeText>
+        )}
       </View>
     </GroupRootView>
   );

@@ -25,8 +25,7 @@ export type Group<Mut extends boolean = false> = _Object<
     id: number;
     name: string;
     address: string;
-    closestDayOfTheWeek: string;
-    closestTimeOfTheStart: string;
+    upcomingEvent: {day: string; start: string} | null;
   },
   Mut
 >;
@@ -145,8 +144,7 @@ const GroupItem = observer(function GroupItem(props: GroupItemProps) {
       <GroupListItemView
         name={item.name}
         address={item.address}
-        closestDayOfTheWeek={item.closestDayOfTheWeek}
-        closestTimeOfTheStart={item.closestTimeOfTheStart}
+        upcomingEvent={item.upcomingEvent}
       />
     </Pressable>
   );

@@ -29,9 +29,12 @@ export type Access = {
   cards?: Maybe<CardsAccess>;
   cities?: Maybe<CitiesAccess>;
   fallbackPublications?: Maybe<FallbackPublicationsAccess>;
+  locations?: Maybe<LocationsAccess>;
   payload_locked_documents?: Maybe<Payload_Locked_DocumentsAccess>;
   payload_preferences?: Maybe<Payload_PreferencesAccess>;
   quotes?: Maybe<QuotesAccess>;
+  supportGroupEvents?: Maybe<SupportGroupEventsAccess>;
+  supportGroups?: Maybe<SupportGroupsAccess>;
   topics?: Maybe<TopicsAccess>;
   users?: Maybe<UsersAccess>;
 };
@@ -901,6 +904,7 @@ export type CitiesDocAccessFields = {
   name?: Maybe<CitiesDocAccessFields_Name>;
   phoneNumber?: Maybe<CitiesDocAccessFields_PhoneNumber>;
   phoneNumberDescription?: Maybe<CitiesDocAccessFields_PhoneNumberDescription>;
+  supportGroups?: Maybe<CitiesDocAccessFields_SupportGroups>;
   updatedAt?: Maybe<CitiesDocAccessFields_UpdatedAt>;
 };
 
@@ -1016,6 +1020,34 @@ export type CitiesDocAccessFields_PhoneNumber_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
+export type CitiesDocAccessFields_SupportGroups = {
+  __typename?: 'CitiesDocAccessFields_supportGroups';
+  create?: Maybe<CitiesDocAccessFields_SupportGroups_Create>;
+  delete?: Maybe<CitiesDocAccessFields_SupportGroups_Delete>;
+  read?: Maybe<CitiesDocAccessFields_SupportGroups_Read>;
+  update?: Maybe<CitiesDocAccessFields_SupportGroups_Update>;
+};
+
+export type CitiesDocAccessFields_SupportGroups_Create = {
+  __typename?: 'CitiesDocAccessFields_supportGroups_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesDocAccessFields_SupportGroups_Delete = {
+  __typename?: 'CitiesDocAccessFields_supportGroups_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesDocAccessFields_SupportGroups_Read = {
+  __typename?: 'CitiesDocAccessFields_supportGroups_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesDocAccessFields_SupportGroups_Update = {
+  __typename?: 'CitiesDocAccessFields_supportGroups_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
 export type CitiesDocAccessFields_UpdatedAt = {
   __typename?: 'CitiesDocAccessFields_updatedAt';
   create?: Maybe<CitiesDocAccessFields_UpdatedAt_Create>;
@@ -1050,6 +1082,7 @@ export type CitiesFields = {
   name?: Maybe<CitiesFields_Name>;
   phoneNumber?: Maybe<CitiesFields_PhoneNumber>;
   phoneNumberDescription?: Maybe<CitiesFields_PhoneNumberDescription>;
+  supportGroups?: Maybe<CitiesFields_SupportGroups>;
   updatedAt?: Maybe<CitiesFields_UpdatedAt>;
 };
 
@@ -1165,6 +1198,34 @@ export type CitiesFields_PhoneNumber_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
+export type CitiesFields_SupportGroups = {
+  __typename?: 'CitiesFields_supportGroups';
+  create?: Maybe<CitiesFields_SupportGroups_Create>;
+  delete?: Maybe<CitiesFields_SupportGroups_Delete>;
+  read?: Maybe<CitiesFields_SupportGroups_Read>;
+  update?: Maybe<CitiesFields_SupportGroups_Update>;
+};
+
+export type CitiesFields_SupportGroups_Create = {
+  __typename?: 'CitiesFields_supportGroups_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesFields_SupportGroups_Delete = {
+  __typename?: 'CitiesFields_supportGroups_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesFields_SupportGroups_Read = {
+  __typename?: 'CitiesFields_supportGroups_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesFields_SupportGroups_Update = {
+  __typename?: 'CitiesFields_supportGroups_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
 export type CitiesFields_UpdatedAt = {
   __typename?: 'CitiesFields_updatedAt';
   create?: Maybe<CitiesFields_UpdatedAt_Create>;
@@ -1224,7 +1285,24 @@ export type City = {
   name: Scalars['String']['output'];
   phoneNumber: Scalars['String']['output'];
   phoneNumberDescription: Scalars['String']['output'];
+  supportGroups?: Maybe<City_SupportGroups>;
   updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+
+export type CitySupportGroupsArgs = {
+  count?: InputMaybe<Scalars['Boolean']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  where?: InputMaybe<SupportGroup_Where>;
+};
+
+export type City_SupportGroups = {
+  __typename?: 'City_SupportGroups';
+  docs: Array<SupportGroup>;
+  hasNextPage: Scalars['Boolean']['output'];
+  totalDocs?: Maybe<Scalars['Int']['output']>;
 };
 
 export type City_CreatedAt_Operator = {
@@ -1600,27 +1678,940 @@ export type FallbackPublicationsUpdateDocAccess = {
   where?: Maybe<Scalars['JSONObject']['output']>;
 };
 
+export type Location = {
+  __typename?: 'Location';
+  apartmentOrOffice?: Maybe<Scalars['String']['output']>;
+  city: City;
+  comment?: Maybe<Scalars['String']['output']>;
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  entrance?: Maybe<Scalars['String']['output']>;
+  floor?: Maybe<Scalars['String']['output']>;
+  house: Scalars['String']['output'];
+  id: Scalars['Int']['output'];
+  intercomCode?: Maybe<Scalars['String']['output']>;
+  street: Scalars['String']['output'];
+  supportGroups?: Maybe<Location_SupportGroups>;
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+
+export type LocationSupportGroupsArgs = {
+  count?: InputMaybe<Scalars['Boolean']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  where?: InputMaybe<SupportGroup_Where>;
+};
+
+export type Location_SupportGroups = {
+  __typename?: 'Location_SupportGroups';
+  docs: Array<SupportGroup>;
+  hasNextPage: Scalars['Boolean']['output'];
+  totalDocs?: Maybe<Scalars['Int']['output']>;
+};
+
+export type Location_ApartmentOrOffice_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type Location_City_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  equals?: InputMaybe<Scalars['JSON']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  not_equals?: InputMaybe<Scalars['JSON']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+};
+
+export type Location_Comment_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type Location_CreatedAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type Location_Entrance_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type Location_Floor_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type Location_House_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type Location_Id_Operator = {
+  equals?: InputMaybe<Scalars['Int']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['Int']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['Int']['input']>;
+  less_than?: InputMaybe<Scalars['Int']['input']>;
+  less_than_equal?: InputMaybe<Scalars['Int']['input']>;
+  not_equals?: InputMaybe<Scalars['Int']['input']>;
+};
+
+export type Location_IntercomCode_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type Location_Street_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type Location_UpdatedAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type Location_Where = {
+  AND?: InputMaybe<Array<InputMaybe<Location_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<Location_Where_Or>>>;
+  apartmentOrOffice?: InputMaybe<Location_ApartmentOrOffice_Operator>;
+  city?: InputMaybe<Location_City_Operator>;
+  comment?: InputMaybe<Location_Comment_Operator>;
+  createdAt?: InputMaybe<Location_CreatedAt_Operator>;
+  entrance?: InputMaybe<Location_Entrance_Operator>;
+  floor?: InputMaybe<Location_Floor_Operator>;
+  house?: InputMaybe<Location_House_Operator>;
+  id?: InputMaybe<Location_Id_Operator>;
+  intercomCode?: InputMaybe<Location_IntercomCode_Operator>;
+  street?: InputMaybe<Location_Street_Operator>;
+  updatedAt?: InputMaybe<Location_UpdatedAt_Operator>;
+};
+
+export type Location_Where_And = {
+  AND?: InputMaybe<Array<InputMaybe<Location_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<Location_Where_Or>>>;
+  apartmentOrOffice?: InputMaybe<Location_ApartmentOrOffice_Operator>;
+  city?: InputMaybe<Location_City_Operator>;
+  comment?: InputMaybe<Location_Comment_Operator>;
+  createdAt?: InputMaybe<Location_CreatedAt_Operator>;
+  entrance?: InputMaybe<Location_Entrance_Operator>;
+  floor?: InputMaybe<Location_Floor_Operator>;
+  house?: InputMaybe<Location_House_Operator>;
+  id?: InputMaybe<Location_Id_Operator>;
+  intercomCode?: InputMaybe<Location_IntercomCode_Operator>;
+  street?: InputMaybe<Location_Street_Operator>;
+  updatedAt?: InputMaybe<Location_UpdatedAt_Operator>;
+};
+
+export type Location_Where_Or = {
+  AND?: InputMaybe<Array<InputMaybe<Location_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<Location_Where_Or>>>;
+  apartmentOrOffice?: InputMaybe<Location_ApartmentOrOffice_Operator>;
+  city?: InputMaybe<Location_City_Operator>;
+  comment?: InputMaybe<Location_Comment_Operator>;
+  createdAt?: InputMaybe<Location_CreatedAt_Operator>;
+  entrance?: InputMaybe<Location_Entrance_Operator>;
+  floor?: InputMaybe<Location_Floor_Operator>;
+  house?: InputMaybe<Location_House_Operator>;
+  id?: InputMaybe<Location_Id_Operator>;
+  intercomCode?: InputMaybe<Location_IntercomCode_Operator>;
+  street?: InputMaybe<Location_Street_Operator>;
+  updatedAt?: InputMaybe<Location_UpdatedAt_Operator>;
+};
+
+export type Locations = {
+  __typename?: 'Locations';
+  docs: Array<Location>;
+  hasNextPage: Scalars['Boolean']['output'];
+  hasPrevPage: Scalars['Boolean']['output'];
+  limit: Scalars['Int']['output'];
+  nextPage?: Maybe<Scalars['Int']['output']>;
+  offset?: Maybe<Scalars['Int']['output']>;
+  page: Scalars['Int']['output'];
+  pagingCounter: Scalars['Int']['output'];
+  prevPage?: Maybe<Scalars['Int']['output']>;
+  totalDocs: Scalars['Int']['output'];
+  totalPages: Scalars['Int']['output'];
+};
+
+export type LocationsCreateAccess = {
+  __typename?: 'LocationsCreateAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type LocationsCreateDocAccess = {
+  __typename?: 'LocationsCreateDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type LocationsDeleteAccess = {
+  __typename?: 'LocationsDeleteAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type LocationsDeleteDocAccess = {
+  __typename?: 'LocationsDeleteDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type LocationsDocAccessFields = {
+  __typename?: 'LocationsDocAccessFields';
+  apartmentOrOffice?: Maybe<LocationsDocAccessFields_ApartmentOrOffice>;
+  city?: Maybe<LocationsDocAccessFields_City>;
+  comment?: Maybe<LocationsDocAccessFields_Comment>;
+  createdAt?: Maybe<LocationsDocAccessFields_CreatedAt>;
+  entrance?: Maybe<LocationsDocAccessFields_Entrance>;
+  floor?: Maybe<LocationsDocAccessFields_Floor>;
+  house?: Maybe<LocationsDocAccessFields_House>;
+  intercomCode?: Maybe<LocationsDocAccessFields_IntercomCode>;
+  street?: Maybe<LocationsDocAccessFields_Street>;
+  supportGroups?: Maybe<LocationsDocAccessFields_SupportGroups>;
+  updatedAt?: Maybe<LocationsDocAccessFields_UpdatedAt>;
+};
+
+export type LocationsDocAccessFields_ApartmentOrOffice = {
+  __typename?: 'LocationsDocAccessFields_apartmentOrOffice';
+  create?: Maybe<LocationsDocAccessFields_ApartmentOrOffice_Create>;
+  delete?: Maybe<LocationsDocAccessFields_ApartmentOrOffice_Delete>;
+  read?: Maybe<LocationsDocAccessFields_ApartmentOrOffice_Read>;
+  update?: Maybe<LocationsDocAccessFields_ApartmentOrOffice_Update>;
+};
+
+export type LocationsDocAccessFields_ApartmentOrOffice_Create = {
+  __typename?: 'LocationsDocAccessFields_apartmentOrOffice_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_ApartmentOrOffice_Delete = {
+  __typename?: 'LocationsDocAccessFields_apartmentOrOffice_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_ApartmentOrOffice_Read = {
+  __typename?: 'LocationsDocAccessFields_apartmentOrOffice_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_ApartmentOrOffice_Update = {
+  __typename?: 'LocationsDocAccessFields_apartmentOrOffice_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_City = {
+  __typename?: 'LocationsDocAccessFields_city';
+  create?: Maybe<LocationsDocAccessFields_City_Create>;
+  delete?: Maybe<LocationsDocAccessFields_City_Delete>;
+  read?: Maybe<LocationsDocAccessFields_City_Read>;
+  update?: Maybe<LocationsDocAccessFields_City_Update>;
+};
+
+export type LocationsDocAccessFields_City_Create = {
+  __typename?: 'LocationsDocAccessFields_city_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_City_Delete = {
+  __typename?: 'LocationsDocAccessFields_city_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_City_Read = {
+  __typename?: 'LocationsDocAccessFields_city_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_City_Update = {
+  __typename?: 'LocationsDocAccessFields_city_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_Comment = {
+  __typename?: 'LocationsDocAccessFields_comment';
+  create?: Maybe<LocationsDocAccessFields_Comment_Create>;
+  delete?: Maybe<LocationsDocAccessFields_Comment_Delete>;
+  read?: Maybe<LocationsDocAccessFields_Comment_Read>;
+  update?: Maybe<LocationsDocAccessFields_Comment_Update>;
+};
+
+export type LocationsDocAccessFields_Comment_Create = {
+  __typename?: 'LocationsDocAccessFields_comment_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_Comment_Delete = {
+  __typename?: 'LocationsDocAccessFields_comment_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_Comment_Read = {
+  __typename?: 'LocationsDocAccessFields_comment_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_Comment_Update = {
+  __typename?: 'LocationsDocAccessFields_comment_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_CreatedAt = {
+  __typename?: 'LocationsDocAccessFields_createdAt';
+  create?: Maybe<LocationsDocAccessFields_CreatedAt_Create>;
+  delete?: Maybe<LocationsDocAccessFields_CreatedAt_Delete>;
+  read?: Maybe<LocationsDocAccessFields_CreatedAt_Read>;
+  update?: Maybe<LocationsDocAccessFields_CreatedAt_Update>;
+};
+
+export type LocationsDocAccessFields_CreatedAt_Create = {
+  __typename?: 'LocationsDocAccessFields_createdAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_CreatedAt_Delete = {
+  __typename?: 'LocationsDocAccessFields_createdAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_CreatedAt_Read = {
+  __typename?: 'LocationsDocAccessFields_createdAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_CreatedAt_Update = {
+  __typename?: 'LocationsDocAccessFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_Entrance = {
+  __typename?: 'LocationsDocAccessFields_entrance';
+  create?: Maybe<LocationsDocAccessFields_Entrance_Create>;
+  delete?: Maybe<LocationsDocAccessFields_Entrance_Delete>;
+  read?: Maybe<LocationsDocAccessFields_Entrance_Read>;
+  update?: Maybe<LocationsDocAccessFields_Entrance_Update>;
+};
+
+export type LocationsDocAccessFields_Entrance_Create = {
+  __typename?: 'LocationsDocAccessFields_entrance_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_Entrance_Delete = {
+  __typename?: 'LocationsDocAccessFields_entrance_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_Entrance_Read = {
+  __typename?: 'LocationsDocAccessFields_entrance_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_Entrance_Update = {
+  __typename?: 'LocationsDocAccessFields_entrance_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_Floor = {
+  __typename?: 'LocationsDocAccessFields_floor';
+  create?: Maybe<LocationsDocAccessFields_Floor_Create>;
+  delete?: Maybe<LocationsDocAccessFields_Floor_Delete>;
+  read?: Maybe<LocationsDocAccessFields_Floor_Read>;
+  update?: Maybe<LocationsDocAccessFields_Floor_Update>;
+};
+
+export type LocationsDocAccessFields_Floor_Create = {
+  __typename?: 'LocationsDocAccessFields_floor_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_Floor_Delete = {
+  __typename?: 'LocationsDocAccessFields_floor_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_Floor_Read = {
+  __typename?: 'LocationsDocAccessFields_floor_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_Floor_Update = {
+  __typename?: 'LocationsDocAccessFields_floor_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_House = {
+  __typename?: 'LocationsDocAccessFields_house';
+  create?: Maybe<LocationsDocAccessFields_House_Create>;
+  delete?: Maybe<LocationsDocAccessFields_House_Delete>;
+  read?: Maybe<LocationsDocAccessFields_House_Read>;
+  update?: Maybe<LocationsDocAccessFields_House_Update>;
+};
+
+export type LocationsDocAccessFields_House_Create = {
+  __typename?: 'LocationsDocAccessFields_house_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_House_Delete = {
+  __typename?: 'LocationsDocAccessFields_house_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_House_Read = {
+  __typename?: 'LocationsDocAccessFields_house_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_House_Update = {
+  __typename?: 'LocationsDocAccessFields_house_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_IntercomCode = {
+  __typename?: 'LocationsDocAccessFields_intercomCode';
+  create?: Maybe<LocationsDocAccessFields_IntercomCode_Create>;
+  delete?: Maybe<LocationsDocAccessFields_IntercomCode_Delete>;
+  read?: Maybe<LocationsDocAccessFields_IntercomCode_Read>;
+  update?: Maybe<LocationsDocAccessFields_IntercomCode_Update>;
+};
+
+export type LocationsDocAccessFields_IntercomCode_Create = {
+  __typename?: 'LocationsDocAccessFields_intercomCode_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_IntercomCode_Delete = {
+  __typename?: 'LocationsDocAccessFields_intercomCode_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_IntercomCode_Read = {
+  __typename?: 'LocationsDocAccessFields_intercomCode_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_IntercomCode_Update = {
+  __typename?: 'LocationsDocAccessFields_intercomCode_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_Street = {
+  __typename?: 'LocationsDocAccessFields_street';
+  create?: Maybe<LocationsDocAccessFields_Street_Create>;
+  delete?: Maybe<LocationsDocAccessFields_Street_Delete>;
+  read?: Maybe<LocationsDocAccessFields_Street_Read>;
+  update?: Maybe<LocationsDocAccessFields_Street_Update>;
+};
+
+export type LocationsDocAccessFields_Street_Create = {
+  __typename?: 'LocationsDocAccessFields_street_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_Street_Delete = {
+  __typename?: 'LocationsDocAccessFields_street_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_Street_Read = {
+  __typename?: 'LocationsDocAccessFields_street_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_Street_Update = {
+  __typename?: 'LocationsDocAccessFields_street_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_SupportGroups = {
+  __typename?: 'LocationsDocAccessFields_supportGroups';
+  create?: Maybe<LocationsDocAccessFields_SupportGroups_Create>;
+  delete?: Maybe<LocationsDocAccessFields_SupportGroups_Delete>;
+  read?: Maybe<LocationsDocAccessFields_SupportGroups_Read>;
+  update?: Maybe<LocationsDocAccessFields_SupportGroups_Update>;
+};
+
+export type LocationsDocAccessFields_SupportGroups_Create = {
+  __typename?: 'LocationsDocAccessFields_supportGroups_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_SupportGroups_Delete = {
+  __typename?: 'LocationsDocAccessFields_supportGroups_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_SupportGroups_Read = {
+  __typename?: 'LocationsDocAccessFields_supportGroups_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_SupportGroups_Update = {
+  __typename?: 'LocationsDocAccessFields_supportGroups_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_UpdatedAt = {
+  __typename?: 'LocationsDocAccessFields_updatedAt';
+  create?: Maybe<LocationsDocAccessFields_UpdatedAt_Create>;
+  delete?: Maybe<LocationsDocAccessFields_UpdatedAt_Delete>;
+  read?: Maybe<LocationsDocAccessFields_UpdatedAt_Read>;
+  update?: Maybe<LocationsDocAccessFields_UpdatedAt_Update>;
+};
+
+export type LocationsDocAccessFields_UpdatedAt_Create = {
+  __typename?: 'LocationsDocAccessFields_updatedAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_UpdatedAt_Delete = {
+  __typename?: 'LocationsDocAccessFields_updatedAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_UpdatedAt_Read = {
+  __typename?: 'LocationsDocAccessFields_updatedAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsDocAccessFields_UpdatedAt_Update = {
+  __typename?: 'LocationsDocAccessFields_updatedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields = {
+  __typename?: 'LocationsFields';
+  apartmentOrOffice?: Maybe<LocationsFields_ApartmentOrOffice>;
+  city?: Maybe<LocationsFields_City>;
+  comment?: Maybe<LocationsFields_Comment>;
+  createdAt?: Maybe<LocationsFields_CreatedAt>;
+  entrance?: Maybe<LocationsFields_Entrance>;
+  floor?: Maybe<LocationsFields_Floor>;
+  house?: Maybe<LocationsFields_House>;
+  intercomCode?: Maybe<LocationsFields_IntercomCode>;
+  street?: Maybe<LocationsFields_Street>;
+  supportGroups?: Maybe<LocationsFields_SupportGroups>;
+  updatedAt?: Maybe<LocationsFields_UpdatedAt>;
+};
+
+export type LocationsFields_ApartmentOrOffice = {
+  __typename?: 'LocationsFields_apartmentOrOffice';
+  create?: Maybe<LocationsFields_ApartmentOrOffice_Create>;
+  delete?: Maybe<LocationsFields_ApartmentOrOffice_Delete>;
+  read?: Maybe<LocationsFields_ApartmentOrOffice_Read>;
+  update?: Maybe<LocationsFields_ApartmentOrOffice_Update>;
+};
+
+export type LocationsFields_ApartmentOrOffice_Create = {
+  __typename?: 'LocationsFields_apartmentOrOffice_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_ApartmentOrOffice_Delete = {
+  __typename?: 'LocationsFields_apartmentOrOffice_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_ApartmentOrOffice_Read = {
+  __typename?: 'LocationsFields_apartmentOrOffice_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_ApartmentOrOffice_Update = {
+  __typename?: 'LocationsFields_apartmentOrOffice_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_City = {
+  __typename?: 'LocationsFields_city';
+  create?: Maybe<LocationsFields_City_Create>;
+  delete?: Maybe<LocationsFields_City_Delete>;
+  read?: Maybe<LocationsFields_City_Read>;
+  update?: Maybe<LocationsFields_City_Update>;
+};
+
+export type LocationsFields_City_Create = {
+  __typename?: 'LocationsFields_city_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_City_Delete = {
+  __typename?: 'LocationsFields_city_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_City_Read = {
+  __typename?: 'LocationsFields_city_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_City_Update = {
+  __typename?: 'LocationsFields_city_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_Comment = {
+  __typename?: 'LocationsFields_comment';
+  create?: Maybe<LocationsFields_Comment_Create>;
+  delete?: Maybe<LocationsFields_Comment_Delete>;
+  read?: Maybe<LocationsFields_Comment_Read>;
+  update?: Maybe<LocationsFields_Comment_Update>;
+};
+
+export type LocationsFields_Comment_Create = {
+  __typename?: 'LocationsFields_comment_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_Comment_Delete = {
+  __typename?: 'LocationsFields_comment_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_Comment_Read = {
+  __typename?: 'LocationsFields_comment_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_Comment_Update = {
+  __typename?: 'LocationsFields_comment_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_CreatedAt = {
+  __typename?: 'LocationsFields_createdAt';
+  create?: Maybe<LocationsFields_CreatedAt_Create>;
+  delete?: Maybe<LocationsFields_CreatedAt_Delete>;
+  read?: Maybe<LocationsFields_CreatedAt_Read>;
+  update?: Maybe<LocationsFields_CreatedAt_Update>;
+};
+
+export type LocationsFields_CreatedAt_Create = {
+  __typename?: 'LocationsFields_createdAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_CreatedAt_Delete = {
+  __typename?: 'LocationsFields_createdAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_CreatedAt_Read = {
+  __typename?: 'LocationsFields_createdAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_CreatedAt_Update = {
+  __typename?: 'LocationsFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_Entrance = {
+  __typename?: 'LocationsFields_entrance';
+  create?: Maybe<LocationsFields_Entrance_Create>;
+  delete?: Maybe<LocationsFields_Entrance_Delete>;
+  read?: Maybe<LocationsFields_Entrance_Read>;
+  update?: Maybe<LocationsFields_Entrance_Update>;
+};
+
+export type LocationsFields_Entrance_Create = {
+  __typename?: 'LocationsFields_entrance_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_Entrance_Delete = {
+  __typename?: 'LocationsFields_entrance_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_Entrance_Read = {
+  __typename?: 'LocationsFields_entrance_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_Entrance_Update = {
+  __typename?: 'LocationsFields_entrance_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_Floor = {
+  __typename?: 'LocationsFields_floor';
+  create?: Maybe<LocationsFields_Floor_Create>;
+  delete?: Maybe<LocationsFields_Floor_Delete>;
+  read?: Maybe<LocationsFields_Floor_Read>;
+  update?: Maybe<LocationsFields_Floor_Update>;
+};
+
+export type LocationsFields_Floor_Create = {
+  __typename?: 'LocationsFields_floor_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_Floor_Delete = {
+  __typename?: 'LocationsFields_floor_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_Floor_Read = {
+  __typename?: 'LocationsFields_floor_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_Floor_Update = {
+  __typename?: 'LocationsFields_floor_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_House = {
+  __typename?: 'LocationsFields_house';
+  create?: Maybe<LocationsFields_House_Create>;
+  delete?: Maybe<LocationsFields_House_Delete>;
+  read?: Maybe<LocationsFields_House_Read>;
+  update?: Maybe<LocationsFields_House_Update>;
+};
+
+export type LocationsFields_House_Create = {
+  __typename?: 'LocationsFields_house_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_House_Delete = {
+  __typename?: 'LocationsFields_house_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_House_Read = {
+  __typename?: 'LocationsFields_house_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_House_Update = {
+  __typename?: 'LocationsFields_house_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_IntercomCode = {
+  __typename?: 'LocationsFields_intercomCode';
+  create?: Maybe<LocationsFields_IntercomCode_Create>;
+  delete?: Maybe<LocationsFields_IntercomCode_Delete>;
+  read?: Maybe<LocationsFields_IntercomCode_Read>;
+  update?: Maybe<LocationsFields_IntercomCode_Update>;
+};
+
+export type LocationsFields_IntercomCode_Create = {
+  __typename?: 'LocationsFields_intercomCode_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_IntercomCode_Delete = {
+  __typename?: 'LocationsFields_intercomCode_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_IntercomCode_Read = {
+  __typename?: 'LocationsFields_intercomCode_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_IntercomCode_Update = {
+  __typename?: 'LocationsFields_intercomCode_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_Street = {
+  __typename?: 'LocationsFields_street';
+  create?: Maybe<LocationsFields_Street_Create>;
+  delete?: Maybe<LocationsFields_Street_Delete>;
+  read?: Maybe<LocationsFields_Street_Read>;
+  update?: Maybe<LocationsFields_Street_Update>;
+};
+
+export type LocationsFields_Street_Create = {
+  __typename?: 'LocationsFields_street_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_Street_Delete = {
+  __typename?: 'LocationsFields_street_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_Street_Read = {
+  __typename?: 'LocationsFields_street_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_Street_Update = {
+  __typename?: 'LocationsFields_street_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_SupportGroups = {
+  __typename?: 'LocationsFields_supportGroups';
+  create?: Maybe<LocationsFields_SupportGroups_Create>;
+  delete?: Maybe<LocationsFields_SupportGroups_Delete>;
+  read?: Maybe<LocationsFields_SupportGroups_Read>;
+  update?: Maybe<LocationsFields_SupportGroups_Update>;
+};
+
+export type LocationsFields_SupportGroups_Create = {
+  __typename?: 'LocationsFields_supportGroups_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_SupportGroups_Delete = {
+  __typename?: 'LocationsFields_supportGroups_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_SupportGroups_Read = {
+  __typename?: 'LocationsFields_supportGroups_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_SupportGroups_Update = {
+  __typename?: 'LocationsFields_supportGroups_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_UpdatedAt = {
+  __typename?: 'LocationsFields_updatedAt';
+  create?: Maybe<LocationsFields_UpdatedAt_Create>;
+  delete?: Maybe<LocationsFields_UpdatedAt_Delete>;
+  read?: Maybe<LocationsFields_UpdatedAt_Read>;
+  update?: Maybe<LocationsFields_UpdatedAt_Update>;
+};
+
+export type LocationsFields_UpdatedAt_Create = {
+  __typename?: 'LocationsFields_updatedAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_UpdatedAt_Delete = {
+  __typename?: 'LocationsFields_updatedAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_UpdatedAt_Read = {
+  __typename?: 'LocationsFields_updatedAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsFields_UpdatedAt_Update = {
+  __typename?: 'LocationsFields_updatedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type LocationsReadAccess = {
+  __typename?: 'LocationsReadAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type LocationsReadDocAccess = {
+  __typename?: 'LocationsReadDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type LocationsUpdateAccess = {
+  __typename?: 'LocationsUpdateAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type LocationsUpdateDocAccess = {
+  __typename?: 'LocationsUpdateDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
 export type Mutation = {
   __typename?: 'Mutation';
   createCard?: Maybe<Card>;
   createCity?: Maybe<City>;
+  createLocation?: Maybe<Location>;
   createPayloadLockedDocument?: Maybe<PayloadLockedDocument>;
   createPayloadPreference?: Maybe<PayloadPreference>;
   createQuote?: Maybe<Quote>;
+  createSupportGroup?: Maybe<SupportGroup>;
+  createSupportGroupEvent?: Maybe<SupportGroupEvent>;
   createTopic?: Maybe<Topic>;
   createUser?: Maybe<User>;
   deleteCard?: Maybe<Card>;
   deleteCity?: Maybe<City>;
+  deleteLocation?: Maybe<Location>;
   deletePayloadLockedDocument?: Maybe<PayloadLockedDocument>;
   deletePayloadPreference?: Maybe<PayloadPreference>;
   deleteQuote?: Maybe<Quote>;
+  deleteSupportGroup?: Maybe<SupportGroup>;
+  deleteSupportGroupEvent?: Maybe<SupportGroupEvent>;
   deleteTopic?: Maybe<Topic>;
   deleteUser?: Maybe<User>;
   duplicateCard?: Maybe<Card>;
   duplicateCity?: Maybe<City>;
+  duplicateLocation?: Maybe<Location>;
   duplicatePayloadLockedDocument?: Maybe<PayloadLockedDocument>;
   duplicatePayloadPreference?: Maybe<PayloadPreference>;
   duplicateQuote?: Maybe<Quote>;
+  duplicateSupportGroup?: Maybe<SupportGroup>;
+  duplicateSupportGroupEvent?: Maybe<SupportGroupEvent>;
   duplicateTopic?: Maybe<Topic>;
   forgotPasswordUser: Scalars['Boolean']['output'];
   loginUser?: Maybe<UsersLoginResult>;
@@ -1632,9 +2623,12 @@ export type Mutation = {
   updateCardSet?: Maybe<CardSet>;
   updateCity?: Maybe<City>;
   updateFallbackPublication?: Maybe<FallbackPublication>;
+  updateLocation?: Maybe<Location>;
   updatePayloadLockedDocument?: Maybe<PayloadLockedDocument>;
   updatePayloadPreference?: Maybe<PayloadPreference>;
   updateQuote?: Maybe<Quote>;
+  updateSupportGroup?: Maybe<SupportGroup>;
+  updateSupportGroupEvent?: Maybe<SupportGroupEvent>;
   updateTopic?: Maybe<Topic>;
   updateUser?: Maybe<User>;
   verifyEmailUser?: Maybe<Scalars['Boolean']['output']>;
@@ -1653,6 +2647,12 @@ export type MutationCreateCityArgs = {
 };
 
 
+export type MutationCreateLocationArgs = {
+  data: MutationLocationInput;
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
 export type MutationCreatePayloadLockedDocumentArgs = {
   data: MutationPayloadLockedDocumentInput;
   draft?: InputMaybe<Scalars['Boolean']['input']>;
@@ -1667,6 +2667,18 @@ export type MutationCreatePayloadPreferenceArgs = {
 
 export type MutationCreateQuoteArgs = {
   data: MutationQuoteInput;
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateSupportGroupArgs = {
+  data: MutationSupportGroupInput;
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateSupportGroupEventArgs = {
+  data: MutationSupportGroupEventInput;
   draft?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
@@ -1695,6 +2707,12 @@ export type MutationDeleteCityArgs = {
 };
 
 
+export type MutationDeleteLocationArgs = {
+  id: Scalars['Int']['input'];
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
 export type MutationDeletePayloadLockedDocumentArgs = {
   id: Scalars['Int']['input'];
   trash?: InputMaybe<Scalars['Boolean']['input']>;
@@ -1708,6 +2726,18 @@ export type MutationDeletePayloadPreferenceArgs = {
 
 
 export type MutationDeleteQuoteArgs = {
+  id: Scalars['Int']['input'];
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationDeleteSupportGroupArgs = {
+  id: Scalars['Int']['input'];
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationDeleteSupportGroupEventArgs = {
   id: Scalars['Int']['input'];
   trash?: InputMaybe<Scalars['Boolean']['input']>;
 };
@@ -1737,6 +2767,12 @@ export type MutationDuplicateCityArgs = {
 };
 
 
+export type MutationDuplicateLocationArgs = {
+  data: MutationLocationInput;
+  id: Scalars['Int']['input'];
+};
+
+
 export type MutationDuplicatePayloadLockedDocumentArgs = {
   data: MutationPayloadLockedDocumentInput;
   id: Scalars['Int']['input'];
@@ -1751,6 +2787,18 @@ export type MutationDuplicatePayloadPreferenceArgs = {
 
 export type MutationDuplicateQuoteArgs = {
   data: MutationQuoteInput;
+  id: Scalars['Int']['input'];
+};
+
+
+export type MutationDuplicateSupportGroupArgs = {
+  data: MutationSupportGroupInput;
+  id: Scalars['Int']['input'];
+};
+
+
+export type MutationDuplicateSupportGroupEventArgs = {
+  data: MutationSupportGroupEventInput;
   id: Scalars['Int']['input'];
 };
 
@@ -1820,6 +2868,15 @@ export type MutationUpdateFallbackPublicationArgs = {
 };
 
 
+export type MutationUpdateLocationArgs = {
+  autosave?: InputMaybe<Scalars['Boolean']['input']>;
+  data: MutationLocationUpdateInput;
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  id: Scalars['Int']['input'];
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
 export type MutationUpdatePayloadLockedDocumentArgs = {
   autosave?: InputMaybe<Scalars['Boolean']['input']>;
   data: MutationPayloadLockedDocumentUpdateInput;
@@ -1841,6 +2898,24 @@ export type MutationUpdatePayloadPreferenceArgs = {
 export type MutationUpdateQuoteArgs = {
   autosave?: InputMaybe<Scalars['Boolean']['input']>;
   data: MutationQuoteUpdateInput;
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  id: Scalars['Int']['input'];
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationUpdateSupportGroupArgs = {
+  autosave?: InputMaybe<Scalars['Boolean']['input']>;
+  data: MutationSupportGroupUpdateInput;
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  id: Scalars['Int']['input'];
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationUpdateSupportGroupEventArgs = {
+  autosave?: InputMaybe<Scalars['Boolean']['input']>;
+  data: MutationSupportGroupEventUpdateInput;
   draft?: InputMaybe<Scalars['Boolean']['input']>;
   id: Scalars['Int']['input'];
   trash?: InputMaybe<Scalars['Boolean']['input']>;
@@ -1887,7 +2962,10 @@ export type PayloadLockedDocumentUpdate_DocumentRelationshipInput = {
 export enum PayloadLockedDocumentUpdate_DocumentRelationshipInputRelationTo {
   Cards = 'cards',
   Cities = 'cities',
+  Locations = 'locations',
   Quotes = 'quotes',
+  SupportGroupEvents = 'supportGroupEvents',
+  SupportGroups = 'supportGroups',
   Topics = 'topics',
   Users = 'users'
 }
@@ -1901,7 +2979,7 @@ export enum PayloadLockedDocumentUpdate_UserRelationshipInputRelationTo {
   Users = 'users'
 }
 
-export type PayloadLockedDocument_Document = Card | City | Quote | Topic | User;
+export type PayloadLockedDocument_Document = Card | City | Location | Quote | SupportGroup | SupportGroupEvent | Topic | User;
 
 export type PayloadLockedDocument_DocumentRelationshipInput = {
   relationTo?: InputMaybe<PayloadLockedDocument_DocumentRelationshipInputRelationTo>;
@@ -1911,7 +2989,10 @@ export type PayloadLockedDocument_DocumentRelationshipInput = {
 export enum PayloadLockedDocument_DocumentRelationshipInputRelationTo {
   Cards = 'cards',
   Cities = 'cities',
+  Locations = 'locations',
   Quotes = 'quotes',
+  SupportGroupEvents = 'supportGroupEvents',
+  SupportGroups = 'supportGroups',
   Topics = 'topics',
   Users = 'users'
 }
@@ -1919,7 +3000,10 @@ export enum PayloadLockedDocument_DocumentRelationshipInputRelationTo {
 export enum PayloadLockedDocument_Document_RelationTo {
   Cards = 'cards',
   Cities = 'cities',
+  Locations = 'locations',
   Quotes = 'quotes',
+  SupportGroupEvents = 'supportGroupEvents',
+  SupportGroups = 'supportGroups',
   Topics = 'topics',
   Users = 'users'
 }
@@ -1970,7 +3054,10 @@ export type PayloadLockedDocument_Document_Relation = {
 export enum PayloadLockedDocument_Document_Relation_RelationTo {
   Cards = 'cards',
   Cities = 'cities',
+  Locations = 'locations',
   Quotes = 'quotes',
+  SupportGroupEvents = 'supportGroupEvents',
+  SupportGroups = 'supportGroups',
   Topics = 'topics',
   Users = 'users'
 }
@@ -2915,30 +4002,42 @@ export type Query = {
   Cities?: Maybe<Cities>;
   City?: Maybe<City>;
   FallbackPublication?: Maybe<FallbackPublication>;
+  Location?: Maybe<Location>;
+  Locations?: Maybe<Locations>;
   PayloadLockedDocument?: Maybe<PayloadLockedDocument>;
   PayloadLockedDocuments?: Maybe<PayloadLockedDocuments>;
   PayloadPreference?: Maybe<PayloadPreference>;
   PayloadPreferences?: Maybe<PayloadPreferences>;
   Quote?: Maybe<Quote>;
   Quotes?: Maybe<Quotes>;
+  SupportGroup?: Maybe<SupportGroup>;
+  SupportGroupEvent?: Maybe<SupportGroupEvent>;
+  SupportGroupEvents?: Maybe<SupportGroupEvents>;
+  SupportGroups?: Maybe<SupportGroups>;
   Topic?: Maybe<Topic>;
   Topics?: Maybe<Topics>;
   User?: Maybe<User>;
   Users?: Maybe<Users>;
   countCards?: Maybe<CountCards>;
   countCities?: Maybe<CountCities>;
+  countLocations?: Maybe<CountLocations>;
   countPayloadLockedDocuments?: Maybe<CountPayloadLockedDocuments>;
   countPayloadPreferences?: Maybe<CountPayloadPreferences>;
   countQuotes?: Maybe<CountQuotes>;
+  countSupportGroupEvents?: Maybe<CountSupportGroupEvents>;
+  countSupportGroups?: Maybe<CountSupportGroups>;
   countTopics?: Maybe<CountTopics>;
   countUsers?: Maybe<CountUsers>;
   docAccessCard?: Maybe<CardsDocAccess>;
   docAccessCardSet?: Maybe<CardSetDocAccess>;
   docAccessCity?: Maybe<CitiesDocAccess>;
   docAccessFallbackPublication?: Maybe<FallbackPublicationsDocAccess>;
+  docAccessLocation?: Maybe<LocationsDocAccess>;
   docAccessPayloadLockedDocument?: Maybe<Payload_Locked_DocumentsDocAccess>;
   docAccessPayloadPreference?: Maybe<Payload_PreferencesDocAccess>;
   docAccessQuote?: Maybe<QuotesDocAccess>;
+  docAccessSupportGroup?: Maybe<SupportGroupsDocAccess>;
+  docAccessSupportGroupEvent?: Maybe<SupportGroupEventsDocAccess>;
   docAccessTopic?: Maybe<TopicsDocAccess>;
   docAccessUser?: Maybe<UsersDocAccess>;
   initializedUser?: Maybe<Scalars['Boolean']['output']>;
@@ -2989,6 +4088,24 @@ export type QueryCityArgs = {
 
 export type QueryFallbackPublicationArgs = {
   draft?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type QueryLocationArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  id: Scalars['Int']['input'];
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type QueryLocationsArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  pagination?: InputMaybe<Scalars['Boolean']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+  where?: InputMaybe<Location_Where>;
 };
 
 
@@ -3046,6 +4163,42 @@ export type QueryQuotesArgs = {
 };
 
 
+export type QuerySupportGroupArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  id: Scalars['Int']['input'];
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type QuerySupportGroupEventArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  id: Scalars['Int']['input'];
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type QuerySupportGroupEventsArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  pagination?: InputMaybe<Scalars['Boolean']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+  where?: InputMaybe<SupportGroupEvent_Where>;
+};
+
+
+export type QuerySupportGroupsArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  pagination?: InputMaybe<Scalars['Boolean']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+  where?: InputMaybe<SupportGroup_Where>;
+};
+
+
 export type QueryTopicArgs = {
   draft?: InputMaybe<Scalars['Boolean']['input']>;
   id: Scalars['Int']['input'];
@@ -3096,6 +4249,13 @@ export type QueryCountCitiesArgs = {
 };
 
 
+export type QueryCountLocationsArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+  where?: InputMaybe<Location_Where>;
+};
+
+
 export type QueryCountPayloadLockedDocumentsArgs = {
   draft?: InputMaybe<Scalars['Boolean']['input']>;
   trash?: InputMaybe<Scalars['Boolean']['input']>;
@@ -3114,6 +4274,20 @@ export type QueryCountQuotesArgs = {
   draft?: InputMaybe<Scalars['Boolean']['input']>;
   trash?: InputMaybe<Scalars['Boolean']['input']>;
   where?: InputMaybe<Quote_Where>;
+};
+
+
+export type QueryCountSupportGroupEventsArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+  where?: InputMaybe<SupportGroupEvent_Where>;
+};
+
+
+export type QueryCountSupportGroupsArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+  where?: InputMaybe<SupportGroup_Where>;
 };
 
 
@@ -3141,6 +4315,11 @@ export type QueryDocAccessCityArgs = {
 };
 
 
+export type QueryDocAccessLocationArgs = {
+  id: Scalars['Int']['input'];
+};
+
+
 export type QueryDocAccessPayloadLockedDocumentArgs = {
   id: Scalars['Int']['input'];
 };
@@ -3152,6 +4331,16 @@ export type QueryDocAccessPayloadPreferenceArgs = {
 
 
 export type QueryDocAccessQuoteArgs = {
+  id: Scalars['Int']['input'];
+};
+
+
+export type QueryDocAccessSupportGroupArgs = {
+  id: Scalars['Int']['input'];
+};
+
+
+export type QueryDocAccessSupportGroupEventArgs = {
   id: Scalars['Int']['input'];
 };
 
@@ -3834,6 +5023,1294 @@ export type QuotesUpdateDocAccess = {
   __typename?: 'QuotesUpdateDocAccess';
   permission: Scalars['Boolean']['output'];
   where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type SupportGroup = {
+  __typename?: 'SupportGroup';
+  _supportGroups_supportGroups_order?: Maybe<Scalars['String']['output']>;
+  city?: Maybe<City>;
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  events?: Maybe<SupportGroup_Events>;
+  id: Scalars['Int']['output'];
+  location: Location;
+  name: Scalars['String']['output'];
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+
+export type SupportGroupEventsArgs = {
+  count?: InputMaybe<Scalars['Boolean']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  where?: InputMaybe<SupportGroupEvent_Where>;
+};
+
+export type SupportGroupEvent = {
+  __typename?: 'SupportGroupEvent';
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  day: Scalars['Float']['output'];
+  duration: Scalars['Float']['output'];
+  id: Scalars['Int']['output'];
+  start?: Maybe<TimeStruct>;
+  supportGroup: SupportGroup;
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+export type SupportGroupEvent_CreatedAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type SupportGroupEvent_Day_Operator = {
+  equals?: InputMaybe<Scalars['Float']['input']>;
+  greater_than?: InputMaybe<Scalars['Float']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['Float']['input']>;
+  less_than?: InputMaybe<Scalars['Float']['input']>;
+  less_than_equal?: InputMaybe<Scalars['Float']['input']>;
+  not_equals?: InputMaybe<Scalars['Float']['input']>;
+};
+
+export type SupportGroupEvent_Duration_Operator = {
+  equals?: InputMaybe<Scalars['Float']['input']>;
+  greater_than?: InputMaybe<Scalars['Float']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['Float']['input']>;
+  less_than?: InputMaybe<Scalars['Float']['input']>;
+  less_than_equal?: InputMaybe<Scalars['Float']['input']>;
+  not_equals?: InputMaybe<Scalars['Float']['input']>;
+};
+
+export type SupportGroupEvent_Id_Operator = {
+  equals?: InputMaybe<Scalars['Int']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['Int']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['Int']['input']>;
+  less_than?: InputMaybe<Scalars['Int']['input']>;
+  less_than_equal?: InputMaybe<Scalars['Int']['input']>;
+  not_equals?: InputMaybe<Scalars['Int']['input']>;
+};
+
+export type SupportGroupEvent_Start__Hour_Operator = {
+  equals?: InputMaybe<Scalars['Float']['input']>;
+  greater_than?: InputMaybe<Scalars['Float']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['Float']['input']>;
+  less_than?: InputMaybe<Scalars['Float']['input']>;
+  less_than_equal?: InputMaybe<Scalars['Float']['input']>;
+  not_equals?: InputMaybe<Scalars['Float']['input']>;
+};
+
+export type SupportGroupEvent_Start__Minute_Operator = {
+  equals?: InputMaybe<Scalars['Float']['input']>;
+  greater_than?: InputMaybe<Scalars['Float']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['Float']['input']>;
+  less_than?: InputMaybe<Scalars['Float']['input']>;
+  less_than_equal?: InputMaybe<Scalars['Float']['input']>;
+  not_equals?: InputMaybe<Scalars['Float']['input']>;
+};
+
+export type SupportGroupEvent_SupportGroup_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  equals?: InputMaybe<Scalars['JSON']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  not_equals?: InputMaybe<Scalars['JSON']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+};
+
+export type SupportGroupEvent_UpdatedAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type SupportGroupEvent_Where = {
+  AND?: InputMaybe<Array<InputMaybe<SupportGroupEvent_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<SupportGroupEvent_Where_Or>>>;
+  createdAt?: InputMaybe<SupportGroupEvent_CreatedAt_Operator>;
+  day?: InputMaybe<SupportGroupEvent_Day_Operator>;
+  duration?: InputMaybe<SupportGroupEvent_Duration_Operator>;
+  id?: InputMaybe<SupportGroupEvent_Id_Operator>;
+  start__hour?: InputMaybe<SupportGroupEvent_Start__Hour_Operator>;
+  start__minute?: InputMaybe<SupportGroupEvent_Start__Minute_Operator>;
+  supportGroup?: InputMaybe<SupportGroupEvent_SupportGroup_Operator>;
+  updatedAt?: InputMaybe<SupportGroupEvent_UpdatedAt_Operator>;
+};
+
+export type SupportGroupEvent_Where_And = {
+  AND?: InputMaybe<Array<InputMaybe<SupportGroupEvent_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<SupportGroupEvent_Where_Or>>>;
+  createdAt?: InputMaybe<SupportGroupEvent_CreatedAt_Operator>;
+  day?: InputMaybe<SupportGroupEvent_Day_Operator>;
+  duration?: InputMaybe<SupportGroupEvent_Duration_Operator>;
+  id?: InputMaybe<SupportGroupEvent_Id_Operator>;
+  start__hour?: InputMaybe<SupportGroupEvent_Start__Hour_Operator>;
+  start__minute?: InputMaybe<SupportGroupEvent_Start__Minute_Operator>;
+  supportGroup?: InputMaybe<SupportGroupEvent_SupportGroup_Operator>;
+  updatedAt?: InputMaybe<SupportGroupEvent_UpdatedAt_Operator>;
+};
+
+export type SupportGroupEvent_Where_Or = {
+  AND?: InputMaybe<Array<InputMaybe<SupportGroupEvent_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<SupportGroupEvent_Where_Or>>>;
+  createdAt?: InputMaybe<SupportGroupEvent_CreatedAt_Operator>;
+  day?: InputMaybe<SupportGroupEvent_Day_Operator>;
+  duration?: InputMaybe<SupportGroupEvent_Duration_Operator>;
+  id?: InputMaybe<SupportGroupEvent_Id_Operator>;
+  start__hour?: InputMaybe<SupportGroupEvent_Start__Hour_Operator>;
+  start__minute?: InputMaybe<SupportGroupEvent_Start__Minute_Operator>;
+  supportGroup?: InputMaybe<SupportGroupEvent_SupportGroup_Operator>;
+  updatedAt?: InputMaybe<SupportGroupEvent_UpdatedAt_Operator>;
+};
+
+export type SupportGroupEvents = {
+  __typename?: 'SupportGroupEvents';
+  docs: Array<SupportGroupEvent>;
+  hasNextPage: Scalars['Boolean']['output'];
+  hasPrevPage: Scalars['Boolean']['output'];
+  limit: Scalars['Int']['output'];
+  nextPage?: Maybe<Scalars['Int']['output']>;
+  offset?: Maybe<Scalars['Int']['output']>;
+  page: Scalars['Int']['output'];
+  pagingCounter: Scalars['Int']['output'];
+  prevPage?: Maybe<Scalars['Int']['output']>;
+  totalDocs: Scalars['Int']['output'];
+  totalPages: Scalars['Int']['output'];
+};
+
+export type SupportGroupEventsCreateAccess = {
+  __typename?: 'SupportGroupEventsCreateAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type SupportGroupEventsCreateDocAccess = {
+  __typename?: 'SupportGroupEventsCreateDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type SupportGroupEventsDeleteAccess = {
+  __typename?: 'SupportGroupEventsDeleteAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type SupportGroupEventsDeleteDocAccess = {
+  __typename?: 'SupportGroupEventsDeleteDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type SupportGroupEventsDocAccessFields = {
+  __typename?: 'SupportGroupEventsDocAccessFields';
+  createdAt?: Maybe<SupportGroupEventsDocAccessFields_CreatedAt>;
+  day?: Maybe<SupportGroupEventsDocAccessFields_Day>;
+  duration?: Maybe<SupportGroupEventsDocAccessFields_Duration>;
+  start?: Maybe<SupportGroupEventsDocAccessFields_Start>;
+  supportGroup?: Maybe<SupportGroupEventsDocAccessFields_SupportGroup>;
+  updatedAt?: Maybe<SupportGroupEventsDocAccessFields_UpdatedAt>;
+};
+
+export type SupportGroupEventsDocAccessFields_CreatedAt = {
+  __typename?: 'SupportGroupEventsDocAccessFields_createdAt';
+  create?: Maybe<SupportGroupEventsDocAccessFields_CreatedAt_Create>;
+  delete?: Maybe<SupportGroupEventsDocAccessFields_CreatedAt_Delete>;
+  read?: Maybe<SupportGroupEventsDocAccessFields_CreatedAt_Read>;
+  update?: Maybe<SupportGroupEventsDocAccessFields_CreatedAt_Update>;
+};
+
+export type SupportGroupEventsDocAccessFields_CreatedAt_Create = {
+  __typename?: 'SupportGroupEventsDocAccessFields_createdAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsDocAccessFields_CreatedAt_Delete = {
+  __typename?: 'SupportGroupEventsDocAccessFields_createdAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsDocAccessFields_CreatedAt_Read = {
+  __typename?: 'SupportGroupEventsDocAccessFields_createdAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsDocAccessFields_CreatedAt_Update = {
+  __typename?: 'SupportGroupEventsDocAccessFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsDocAccessFields_Day = {
+  __typename?: 'SupportGroupEventsDocAccessFields_day';
+  create?: Maybe<SupportGroupEventsDocAccessFields_Day_Create>;
+  delete?: Maybe<SupportGroupEventsDocAccessFields_Day_Delete>;
+  read?: Maybe<SupportGroupEventsDocAccessFields_Day_Read>;
+  update?: Maybe<SupportGroupEventsDocAccessFields_Day_Update>;
+};
+
+export type SupportGroupEventsDocAccessFields_Day_Create = {
+  __typename?: 'SupportGroupEventsDocAccessFields_day_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsDocAccessFields_Day_Delete = {
+  __typename?: 'SupportGroupEventsDocAccessFields_day_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsDocAccessFields_Day_Read = {
+  __typename?: 'SupportGroupEventsDocAccessFields_day_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsDocAccessFields_Day_Update = {
+  __typename?: 'SupportGroupEventsDocAccessFields_day_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsDocAccessFields_Duration = {
+  __typename?: 'SupportGroupEventsDocAccessFields_duration';
+  create?: Maybe<SupportGroupEventsDocAccessFields_Duration_Create>;
+  delete?: Maybe<SupportGroupEventsDocAccessFields_Duration_Delete>;
+  read?: Maybe<SupportGroupEventsDocAccessFields_Duration_Read>;
+  update?: Maybe<SupportGroupEventsDocAccessFields_Duration_Update>;
+};
+
+export type SupportGroupEventsDocAccessFields_Duration_Create = {
+  __typename?: 'SupportGroupEventsDocAccessFields_duration_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsDocAccessFields_Duration_Delete = {
+  __typename?: 'SupportGroupEventsDocAccessFields_duration_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsDocAccessFields_Duration_Read = {
+  __typename?: 'SupportGroupEventsDocAccessFields_duration_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsDocAccessFields_Duration_Update = {
+  __typename?: 'SupportGroupEventsDocAccessFields_duration_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsDocAccessFields_Start = {
+  __typename?: 'SupportGroupEventsDocAccessFields_start';
+  create?: Maybe<SupportGroupEventsDocAccessFields_Start_Create>;
+  delete?: Maybe<SupportGroupEventsDocAccessFields_Start_Delete>;
+  fields?: Maybe<SupportGroupEventsDocAccessFields_Start_Fields>;
+  read?: Maybe<SupportGroupEventsDocAccessFields_Start_Read>;
+  update?: Maybe<SupportGroupEventsDocAccessFields_Start_Update>;
+};
+
+export type SupportGroupEventsDocAccessFields_Start_Create = {
+  __typename?: 'SupportGroupEventsDocAccessFields_start_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsDocAccessFields_Start_Delete = {
+  __typename?: 'SupportGroupEventsDocAccessFields_start_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsDocAccessFields_Start_Fields = {
+  __typename?: 'SupportGroupEventsDocAccessFields_start_Fields';
+  hour?: Maybe<SupportGroupEventsDocAccessFields_Start_Hour>;
+  minute?: Maybe<SupportGroupEventsDocAccessFields_Start_Minute>;
+};
+
+export type SupportGroupEventsDocAccessFields_Start_Read = {
+  __typename?: 'SupportGroupEventsDocAccessFields_start_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsDocAccessFields_Start_Update = {
+  __typename?: 'SupportGroupEventsDocAccessFields_start_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsDocAccessFields_Start_Hour = {
+  __typename?: 'SupportGroupEventsDocAccessFields_start_hour';
+  create?: Maybe<SupportGroupEventsDocAccessFields_Start_Hour_Create>;
+  delete?: Maybe<SupportGroupEventsDocAccessFields_Start_Hour_Delete>;
+  read?: Maybe<SupportGroupEventsDocAccessFields_Start_Hour_Read>;
+  update?: Maybe<SupportGroupEventsDocAccessFields_Start_Hour_Update>;
+};
+
+export type SupportGroupEventsDocAccessFields_Start_Hour_Create = {
+  __typename?: 'SupportGroupEventsDocAccessFields_start_hour_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsDocAccessFields_Start_Hour_Delete = {
+  __typename?: 'SupportGroupEventsDocAccessFields_start_hour_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsDocAccessFields_Start_Hour_Read = {
+  __typename?: 'SupportGroupEventsDocAccessFields_start_hour_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsDocAccessFields_Start_Hour_Update = {
+  __typename?: 'SupportGroupEventsDocAccessFields_start_hour_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsDocAccessFields_Start_Minute = {
+  __typename?: 'SupportGroupEventsDocAccessFields_start_minute';
+  create?: Maybe<SupportGroupEventsDocAccessFields_Start_Minute_Create>;
+  delete?: Maybe<SupportGroupEventsDocAccessFields_Start_Minute_Delete>;
+  read?: Maybe<SupportGroupEventsDocAccessFields_Start_Minute_Read>;
+  update?: Maybe<SupportGroupEventsDocAccessFields_Start_Minute_Update>;
+};
+
+export type SupportGroupEventsDocAccessFields_Start_Minute_Create = {
+  __typename?: 'SupportGroupEventsDocAccessFields_start_minute_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsDocAccessFields_Start_Minute_Delete = {
+  __typename?: 'SupportGroupEventsDocAccessFields_start_minute_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsDocAccessFields_Start_Minute_Read = {
+  __typename?: 'SupportGroupEventsDocAccessFields_start_minute_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsDocAccessFields_Start_Minute_Update = {
+  __typename?: 'SupportGroupEventsDocAccessFields_start_minute_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsDocAccessFields_SupportGroup = {
+  __typename?: 'SupportGroupEventsDocAccessFields_supportGroup';
+  create?: Maybe<SupportGroupEventsDocAccessFields_SupportGroup_Create>;
+  delete?: Maybe<SupportGroupEventsDocAccessFields_SupportGroup_Delete>;
+  read?: Maybe<SupportGroupEventsDocAccessFields_SupportGroup_Read>;
+  update?: Maybe<SupportGroupEventsDocAccessFields_SupportGroup_Update>;
+};
+
+export type SupportGroupEventsDocAccessFields_SupportGroup_Create = {
+  __typename?: 'SupportGroupEventsDocAccessFields_supportGroup_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsDocAccessFields_SupportGroup_Delete = {
+  __typename?: 'SupportGroupEventsDocAccessFields_supportGroup_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsDocAccessFields_SupportGroup_Read = {
+  __typename?: 'SupportGroupEventsDocAccessFields_supportGroup_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsDocAccessFields_SupportGroup_Update = {
+  __typename?: 'SupportGroupEventsDocAccessFields_supportGroup_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsDocAccessFields_UpdatedAt = {
+  __typename?: 'SupportGroupEventsDocAccessFields_updatedAt';
+  create?: Maybe<SupportGroupEventsDocAccessFields_UpdatedAt_Create>;
+  delete?: Maybe<SupportGroupEventsDocAccessFields_UpdatedAt_Delete>;
+  read?: Maybe<SupportGroupEventsDocAccessFields_UpdatedAt_Read>;
+  update?: Maybe<SupportGroupEventsDocAccessFields_UpdatedAt_Update>;
+};
+
+export type SupportGroupEventsDocAccessFields_UpdatedAt_Create = {
+  __typename?: 'SupportGroupEventsDocAccessFields_updatedAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsDocAccessFields_UpdatedAt_Delete = {
+  __typename?: 'SupportGroupEventsDocAccessFields_updatedAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsDocAccessFields_UpdatedAt_Read = {
+  __typename?: 'SupportGroupEventsDocAccessFields_updatedAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsDocAccessFields_UpdatedAt_Update = {
+  __typename?: 'SupportGroupEventsDocAccessFields_updatedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields = {
+  __typename?: 'SupportGroupEventsFields';
+  createdAt?: Maybe<SupportGroupEventsFields_CreatedAt>;
+  day?: Maybe<SupportGroupEventsFields_Day>;
+  duration?: Maybe<SupportGroupEventsFields_Duration>;
+  start?: Maybe<SupportGroupEventsFields_Start>;
+  supportGroup?: Maybe<SupportGroupEventsFields_SupportGroup>;
+  updatedAt?: Maybe<SupportGroupEventsFields_UpdatedAt>;
+};
+
+export type SupportGroupEventsFields_CreatedAt = {
+  __typename?: 'SupportGroupEventsFields_createdAt';
+  create?: Maybe<SupportGroupEventsFields_CreatedAt_Create>;
+  delete?: Maybe<SupportGroupEventsFields_CreatedAt_Delete>;
+  read?: Maybe<SupportGroupEventsFields_CreatedAt_Read>;
+  update?: Maybe<SupportGroupEventsFields_CreatedAt_Update>;
+};
+
+export type SupportGroupEventsFields_CreatedAt_Create = {
+  __typename?: 'SupportGroupEventsFields_createdAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields_CreatedAt_Delete = {
+  __typename?: 'SupportGroupEventsFields_createdAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields_CreatedAt_Read = {
+  __typename?: 'SupportGroupEventsFields_createdAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields_CreatedAt_Update = {
+  __typename?: 'SupportGroupEventsFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields_Day = {
+  __typename?: 'SupportGroupEventsFields_day';
+  create?: Maybe<SupportGroupEventsFields_Day_Create>;
+  delete?: Maybe<SupportGroupEventsFields_Day_Delete>;
+  read?: Maybe<SupportGroupEventsFields_Day_Read>;
+  update?: Maybe<SupportGroupEventsFields_Day_Update>;
+};
+
+export type SupportGroupEventsFields_Day_Create = {
+  __typename?: 'SupportGroupEventsFields_day_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields_Day_Delete = {
+  __typename?: 'SupportGroupEventsFields_day_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields_Day_Read = {
+  __typename?: 'SupportGroupEventsFields_day_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields_Day_Update = {
+  __typename?: 'SupportGroupEventsFields_day_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields_Duration = {
+  __typename?: 'SupportGroupEventsFields_duration';
+  create?: Maybe<SupportGroupEventsFields_Duration_Create>;
+  delete?: Maybe<SupportGroupEventsFields_Duration_Delete>;
+  read?: Maybe<SupportGroupEventsFields_Duration_Read>;
+  update?: Maybe<SupportGroupEventsFields_Duration_Update>;
+};
+
+export type SupportGroupEventsFields_Duration_Create = {
+  __typename?: 'SupportGroupEventsFields_duration_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields_Duration_Delete = {
+  __typename?: 'SupportGroupEventsFields_duration_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields_Duration_Read = {
+  __typename?: 'SupportGroupEventsFields_duration_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields_Duration_Update = {
+  __typename?: 'SupportGroupEventsFields_duration_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields_Start = {
+  __typename?: 'SupportGroupEventsFields_start';
+  create?: Maybe<SupportGroupEventsFields_Start_Create>;
+  delete?: Maybe<SupportGroupEventsFields_Start_Delete>;
+  fields?: Maybe<SupportGroupEventsFields_Start_Fields>;
+  read?: Maybe<SupportGroupEventsFields_Start_Read>;
+  update?: Maybe<SupportGroupEventsFields_Start_Update>;
+};
+
+export type SupportGroupEventsFields_Start_Create = {
+  __typename?: 'SupportGroupEventsFields_start_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields_Start_Delete = {
+  __typename?: 'SupportGroupEventsFields_start_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields_Start_Fields = {
+  __typename?: 'SupportGroupEventsFields_start_Fields';
+  hour?: Maybe<SupportGroupEventsFields_Start_Hour>;
+  minute?: Maybe<SupportGroupEventsFields_Start_Minute>;
+};
+
+export type SupportGroupEventsFields_Start_Read = {
+  __typename?: 'SupportGroupEventsFields_start_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields_Start_Update = {
+  __typename?: 'SupportGroupEventsFields_start_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields_Start_Hour = {
+  __typename?: 'SupportGroupEventsFields_start_hour';
+  create?: Maybe<SupportGroupEventsFields_Start_Hour_Create>;
+  delete?: Maybe<SupportGroupEventsFields_Start_Hour_Delete>;
+  read?: Maybe<SupportGroupEventsFields_Start_Hour_Read>;
+  update?: Maybe<SupportGroupEventsFields_Start_Hour_Update>;
+};
+
+export type SupportGroupEventsFields_Start_Hour_Create = {
+  __typename?: 'SupportGroupEventsFields_start_hour_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields_Start_Hour_Delete = {
+  __typename?: 'SupportGroupEventsFields_start_hour_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields_Start_Hour_Read = {
+  __typename?: 'SupportGroupEventsFields_start_hour_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields_Start_Hour_Update = {
+  __typename?: 'SupportGroupEventsFields_start_hour_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields_Start_Minute = {
+  __typename?: 'SupportGroupEventsFields_start_minute';
+  create?: Maybe<SupportGroupEventsFields_Start_Minute_Create>;
+  delete?: Maybe<SupportGroupEventsFields_Start_Minute_Delete>;
+  read?: Maybe<SupportGroupEventsFields_Start_Minute_Read>;
+  update?: Maybe<SupportGroupEventsFields_Start_Minute_Update>;
+};
+
+export type SupportGroupEventsFields_Start_Minute_Create = {
+  __typename?: 'SupportGroupEventsFields_start_minute_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields_Start_Minute_Delete = {
+  __typename?: 'SupportGroupEventsFields_start_minute_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields_Start_Minute_Read = {
+  __typename?: 'SupportGroupEventsFields_start_minute_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields_Start_Minute_Update = {
+  __typename?: 'SupportGroupEventsFields_start_minute_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields_SupportGroup = {
+  __typename?: 'SupportGroupEventsFields_supportGroup';
+  create?: Maybe<SupportGroupEventsFields_SupportGroup_Create>;
+  delete?: Maybe<SupportGroupEventsFields_SupportGroup_Delete>;
+  read?: Maybe<SupportGroupEventsFields_SupportGroup_Read>;
+  update?: Maybe<SupportGroupEventsFields_SupportGroup_Update>;
+};
+
+export type SupportGroupEventsFields_SupportGroup_Create = {
+  __typename?: 'SupportGroupEventsFields_supportGroup_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields_SupportGroup_Delete = {
+  __typename?: 'SupportGroupEventsFields_supportGroup_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields_SupportGroup_Read = {
+  __typename?: 'SupportGroupEventsFields_supportGroup_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields_SupportGroup_Update = {
+  __typename?: 'SupportGroupEventsFields_supportGroup_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields_UpdatedAt = {
+  __typename?: 'SupportGroupEventsFields_updatedAt';
+  create?: Maybe<SupportGroupEventsFields_UpdatedAt_Create>;
+  delete?: Maybe<SupportGroupEventsFields_UpdatedAt_Delete>;
+  read?: Maybe<SupportGroupEventsFields_UpdatedAt_Read>;
+  update?: Maybe<SupportGroupEventsFields_UpdatedAt_Update>;
+};
+
+export type SupportGroupEventsFields_UpdatedAt_Create = {
+  __typename?: 'SupportGroupEventsFields_updatedAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields_UpdatedAt_Delete = {
+  __typename?: 'SupportGroupEventsFields_updatedAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields_UpdatedAt_Read = {
+  __typename?: 'SupportGroupEventsFields_updatedAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields_UpdatedAt_Update = {
+  __typename?: 'SupportGroupEventsFields_updatedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsReadAccess = {
+  __typename?: 'SupportGroupEventsReadAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type SupportGroupEventsReadDocAccess = {
+  __typename?: 'SupportGroupEventsReadDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type SupportGroupEventsUpdateAccess = {
+  __typename?: 'SupportGroupEventsUpdateAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type SupportGroupEventsUpdateDocAccess = {
+  __typename?: 'SupportGroupEventsUpdateDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type SupportGroup_Events = {
+  __typename?: 'SupportGroup_Events';
+  docs: Array<SupportGroupEvent>;
+  hasNextPage: Scalars['Boolean']['output'];
+  totalDocs?: Maybe<Scalars['Int']['output']>;
+};
+
+export type SupportGroup__SupportGroups_SupportGroups_Order_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type SupportGroup_City_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  equals?: InputMaybe<Scalars['JSON']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  not_equals?: InputMaybe<Scalars['JSON']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+};
+
+export type SupportGroup_CreatedAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type SupportGroup_Id_Operator = {
+  equals?: InputMaybe<Scalars['Int']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['Int']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['Int']['input']>;
+  less_than?: InputMaybe<Scalars['Int']['input']>;
+  less_than_equal?: InputMaybe<Scalars['Int']['input']>;
+  not_equals?: InputMaybe<Scalars['Int']['input']>;
+};
+
+export type SupportGroup_Location_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  equals?: InputMaybe<Scalars['JSON']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  not_equals?: InputMaybe<Scalars['JSON']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+};
+
+export type SupportGroup_Name_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type SupportGroup_UpdatedAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type SupportGroup_Where = {
+  AND?: InputMaybe<Array<InputMaybe<SupportGroup_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<SupportGroup_Where_Or>>>;
+  _supportGroups_supportGroups_order?: InputMaybe<SupportGroup__SupportGroups_SupportGroups_Order_Operator>;
+  city?: InputMaybe<SupportGroup_City_Operator>;
+  createdAt?: InputMaybe<SupportGroup_CreatedAt_Operator>;
+  id?: InputMaybe<SupportGroup_Id_Operator>;
+  location?: InputMaybe<SupportGroup_Location_Operator>;
+  name?: InputMaybe<SupportGroup_Name_Operator>;
+  updatedAt?: InputMaybe<SupportGroup_UpdatedAt_Operator>;
+};
+
+export type SupportGroup_Where_And = {
+  AND?: InputMaybe<Array<InputMaybe<SupportGroup_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<SupportGroup_Where_Or>>>;
+  _supportGroups_supportGroups_order?: InputMaybe<SupportGroup__SupportGroups_SupportGroups_Order_Operator>;
+  city?: InputMaybe<SupportGroup_City_Operator>;
+  createdAt?: InputMaybe<SupportGroup_CreatedAt_Operator>;
+  id?: InputMaybe<SupportGroup_Id_Operator>;
+  location?: InputMaybe<SupportGroup_Location_Operator>;
+  name?: InputMaybe<SupportGroup_Name_Operator>;
+  updatedAt?: InputMaybe<SupportGroup_UpdatedAt_Operator>;
+};
+
+export type SupportGroup_Where_Or = {
+  AND?: InputMaybe<Array<InputMaybe<SupportGroup_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<SupportGroup_Where_Or>>>;
+  _supportGroups_supportGroups_order?: InputMaybe<SupportGroup__SupportGroups_SupportGroups_Order_Operator>;
+  city?: InputMaybe<SupportGroup_City_Operator>;
+  createdAt?: InputMaybe<SupportGroup_CreatedAt_Operator>;
+  id?: InputMaybe<SupportGroup_Id_Operator>;
+  location?: InputMaybe<SupportGroup_Location_Operator>;
+  name?: InputMaybe<SupportGroup_Name_Operator>;
+  updatedAt?: InputMaybe<SupportGroup_UpdatedAt_Operator>;
+};
+
+export type SupportGroups = {
+  __typename?: 'SupportGroups';
+  docs: Array<SupportGroup>;
+  hasNextPage: Scalars['Boolean']['output'];
+  hasPrevPage: Scalars['Boolean']['output'];
+  limit: Scalars['Int']['output'];
+  nextPage?: Maybe<Scalars['Int']['output']>;
+  offset?: Maybe<Scalars['Int']['output']>;
+  page: Scalars['Int']['output'];
+  pagingCounter: Scalars['Int']['output'];
+  prevPage?: Maybe<Scalars['Int']['output']>;
+  totalDocs: Scalars['Int']['output'];
+  totalPages: Scalars['Int']['output'];
+};
+
+export type SupportGroupsCreateAccess = {
+  __typename?: 'SupportGroupsCreateAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type SupportGroupsCreateDocAccess = {
+  __typename?: 'SupportGroupsCreateDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type SupportGroupsDeleteAccess = {
+  __typename?: 'SupportGroupsDeleteAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type SupportGroupsDeleteDocAccess = {
+  __typename?: 'SupportGroupsDeleteDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type SupportGroupsDocAccessFields = {
+  __typename?: 'SupportGroupsDocAccessFields';
+  _supportGroups_supportGroups_order?: Maybe<SupportGroupsDocAccessFields__SupportGroups_SupportGroups_Order>;
+  city?: Maybe<SupportGroupsDocAccessFields_City>;
+  createdAt?: Maybe<SupportGroupsDocAccessFields_CreatedAt>;
+  events?: Maybe<SupportGroupsDocAccessFields_Events>;
+  location?: Maybe<SupportGroupsDocAccessFields_Location>;
+  name?: Maybe<SupportGroupsDocAccessFields_Name>;
+  updatedAt?: Maybe<SupportGroupsDocAccessFields_UpdatedAt>;
+};
+
+export type SupportGroupsDocAccessFields__SupportGroups_SupportGroups_Order = {
+  __typename?: 'SupportGroupsDocAccessFields__supportGroups_supportGroups_order';
+  create?: Maybe<SupportGroupsDocAccessFields__SupportGroups_SupportGroups_Order_Create>;
+  delete?: Maybe<SupportGroupsDocAccessFields__SupportGroups_SupportGroups_Order_Delete>;
+  read?: Maybe<SupportGroupsDocAccessFields__SupportGroups_SupportGroups_Order_Read>;
+  update?: Maybe<SupportGroupsDocAccessFields__SupportGroups_SupportGroups_Order_Update>;
+};
+
+export type SupportGroupsDocAccessFields__SupportGroups_SupportGroups_Order_Create = {
+  __typename?: 'SupportGroupsDocAccessFields__supportGroups_supportGroups_order_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsDocAccessFields__SupportGroups_SupportGroups_Order_Delete = {
+  __typename?: 'SupportGroupsDocAccessFields__supportGroups_supportGroups_order_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsDocAccessFields__SupportGroups_SupportGroups_Order_Read = {
+  __typename?: 'SupportGroupsDocAccessFields__supportGroups_supportGroups_order_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsDocAccessFields__SupportGroups_SupportGroups_Order_Update = {
+  __typename?: 'SupportGroupsDocAccessFields__supportGroups_supportGroups_order_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsDocAccessFields_City = {
+  __typename?: 'SupportGroupsDocAccessFields_city';
+  create?: Maybe<SupportGroupsDocAccessFields_City_Create>;
+  delete?: Maybe<SupportGroupsDocAccessFields_City_Delete>;
+  read?: Maybe<SupportGroupsDocAccessFields_City_Read>;
+  update?: Maybe<SupportGroupsDocAccessFields_City_Update>;
+};
+
+export type SupportGroupsDocAccessFields_City_Create = {
+  __typename?: 'SupportGroupsDocAccessFields_city_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsDocAccessFields_City_Delete = {
+  __typename?: 'SupportGroupsDocAccessFields_city_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsDocAccessFields_City_Read = {
+  __typename?: 'SupportGroupsDocAccessFields_city_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsDocAccessFields_City_Update = {
+  __typename?: 'SupportGroupsDocAccessFields_city_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsDocAccessFields_CreatedAt = {
+  __typename?: 'SupportGroupsDocAccessFields_createdAt';
+  create?: Maybe<SupportGroupsDocAccessFields_CreatedAt_Create>;
+  delete?: Maybe<SupportGroupsDocAccessFields_CreatedAt_Delete>;
+  read?: Maybe<SupportGroupsDocAccessFields_CreatedAt_Read>;
+  update?: Maybe<SupportGroupsDocAccessFields_CreatedAt_Update>;
+};
+
+export type SupportGroupsDocAccessFields_CreatedAt_Create = {
+  __typename?: 'SupportGroupsDocAccessFields_createdAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsDocAccessFields_CreatedAt_Delete = {
+  __typename?: 'SupportGroupsDocAccessFields_createdAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsDocAccessFields_CreatedAt_Read = {
+  __typename?: 'SupportGroupsDocAccessFields_createdAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsDocAccessFields_CreatedAt_Update = {
+  __typename?: 'SupportGroupsDocAccessFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsDocAccessFields_Events = {
+  __typename?: 'SupportGroupsDocAccessFields_events';
+  create?: Maybe<SupportGroupsDocAccessFields_Events_Create>;
+  delete?: Maybe<SupportGroupsDocAccessFields_Events_Delete>;
+  read?: Maybe<SupportGroupsDocAccessFields_Events_Read>;
+  update?: Maybe<SupportGroupsDocAccessFields_Events_Update>;
+};
+
+export type SupportGroupsDocAccessFields_Events_Create = {
+  __typename?: 'SupportGroupsDocAccessFields_events_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsDocAccessFields_Events_Delete = {
+  __typename?: 'SupportGroupsDocAccessFields_events_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsDocAccessFields_Events_Read = {
+  __typename?: 'SupportGroupsDocAccessFields_events_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsDocAccessFields_Events_Update = {
+  __typename?: 'SupportGroupsDocAccessFields_events_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsDocAccessFields_Location = {
+  __typename?: 'SupportGroupsDocAccessFields_location';
+  create?: Maybe<SupportGroupsDocAccessFields_Location_Create>;
+  delete?: Maybe<SupportGroupsDocAccessFields_Location_Delete>;
+  read?: Maybe<SupportGroupsDocAccessFields_Location_Read>;
+  update?: Maybe<SupportGroupsDocAccessFields_Location_Update>;
+};
+
+export type SupportGroupsDocAccessFields_Location_Create = {
+  __typename?: 'SupportGroupsDocAccessFields_location_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsDocAccessFields_Location_Delete = {
+  __typename?: 'SupportGroupsDocAccessFields_location_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsDocAccessFields_Location_Read = {
+  __typename?: 'SupportGroupsDocAccessFields_location_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsDocAccessFields_Location_Update = {
+  __typename?: 'SupportGroupsDocAccessFields_location_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsDocAccessFields_Name = {
+  __typename?: 'SupportGroupsDocAccessFields_name';
+  create?: Maybe<SupportGroupsDocAccessFields_Name_Create>;
+  delete?: Maybe<SupportGroupsDocAccessFields_Name_Delete>;
+  read?: Maybe<SupportGroupsDocAccessFields_Name_Read>;
+  update?: Maybe<SupportGroupsDocAccessFields_Name_Update>;
+};
+
+export type SupportGroupsDocAccessFields_Name_Create = {
+  __typename?: 'SupportGroupsDocAccessFields_name_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsDocAccessFields_Name_Delete = {
+  __typename?: 'SupportGroupsDocAccessFields_name_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsDocAccessFields_Name_Read = {
+  __typename?: 'SupportGroupsDocAccessFields_name_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsDocAccessFields_Name_Update = {
+  __typename?: 'SupportGroupsDocAccessFields_name_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsDocAccessFields_UpdatedAt = {
+  __typename?: 'SupportGroupsDocAccessFields_updatedAt';
+  create?: Maybe<SupportGroupsDocAccessFields_UpdatedAt_Create>;
+  delete?: Maybe<SupportGroupsDocAccessFields_UpdatedAt_Delete>;
+  read?: Maybe<SupportGroupsDocAccessFields_UpdatedAt_Read>;
+  update?: Maybe<SupportGroupsDocAccessFields_UpdatedAt_Update>;
+};
+
+export type SupportGroupsDocAccessFields_UpdatedAt_Create = {
+  __typename?: 'SupportGroupsDocAccessFields_updatedAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsDocAccessFields_UpdatedAt_Delete = {
+  __typename?: 'SupportGroupsDocAccessFields_updatedAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsDocAccessFields_UpdatedAt_Read = {
+  __typename?: 'SupportGroupsDocAccessFields_updatedAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsDocAccessFields_UpdatedAt_Update = {
+  __typename?: 'SupportGroupsDocAccessFields_updatedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsFields = {
+  __typename?: 'SupportGroupsFields';
+  _supportGroups_supportGroups_order?: Maybe<SupportGroupsFields__SupportGroups_SupportGroups_Order>;
+  city?: Maybe<SupportGroupsFields_City>;
+  createdAt?: Maybe<SupportGroupsFields_CreatedAt>;
+  events?: Maybe<SupportGroupsFields_Events>;
+  location?: Maybe<SupportGroupsFields_Location>;
+  name?: Maybe<SupportGroupsFields_Name>;
+  updatedAt?: Maybe<SupportGroupsFields_UpdatedAt>;
+};
+
+export type SupportGroupsFields__SupportGroups_SupportGroups_Order = {
+  __typename?: 'SupportGroupsFields__supportGroups_supportGroups_order';
+  create?: Maybe<SupportGroupsFields__SupportGroups_SupportGroups_Order_Create>;
+  delete?: Maybe<SupportGroupsFields__SupportGroups_SupportGroups_Order_Delete>;
+  read?: Maybe<SupportGroupsFields__SupportGroups_SupportGroups_Order_Read>;
+  update?: Maybe<SupportGroupsFields__SupportGroups_SupportGroups_Order_Update>;
+};
+
+export type SupportGroupsFields__SupportGroups_SupportGroups_Order_Create = {
+  __typename?: 'SupportGroupsFields__supportGroups_supportGroups_order_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsFields__SupportGroups_SupportGroups_Order_Delete = {
+  __typename?: 'SupportGroupsFields__supportGroups_supportGroups_order_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsFields__SupportGroups_SupportGroups_Order_Read = {
+  __typename?: 'SupportGroupsFields__supportGroups_supportGroups_order_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsFields__SupportGroups_SupportGroups_Order_Update = {
+  __typename?: 'SupportGroupsFields__supportGroups_supportGroups_order_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsFields_City = {
+  __typename?: 'SupportGroupsFields_city';
+  create?: Maybe<SupportGroupsFields_City_Create>;
+  delete?: Maybe<SupportGroupsFields_City_Delete>;
+  read?: Maybe<SupportGroupsFields_City_Read>;
+  update?: Maybe<SupportGroupsFields_City_Update>;
+};
+
+export type SupportGroupsFields_City_Create = {
+  __typename?: 'SupportGroupsFields_city_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsFields_City_Delete = {
+  __typename?: 'SupportGroupsFields_city_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsFields_City_Read = {
+  __typename?: 'SupportGroupsFields_city_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsFields_City_Update = {
+  __typename?: 'SupportGroupsFields_city_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsFields_CreatedAt = {
+  __typename?: 'SupportGroupsFields_createdAt';
+  create?: Maybe<SupportGroupsFields_CreatedAt_Create>;
+  delete?: Maybe<SupportGroupsFields_CreatedAt_Delete>;
+  read?: Maybe<SupportGroupsFields_CreatedAt_Read>;
+  update?: Maybe<SupportGroupsFields_CreatedAt_Update>;
+};
+
+export type SupportGroupsFields_CreatedAt_Create = {
+  __typename?: 'SupportGroupsFields_createdAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsFields_CreatedAt_Delete = {
+  __typename?: 'SupportGroupsFields_createdAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsFields_CreatedAt_Read = {
+  __typename?: 'SupportGroupsFields_createdAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsFields_CreatedAt_Update = {
+  __typename?: 'SupportGroupsFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsFields_Events = {
+  __typename?: 'SupportGroupsFields_events';
+  create?: Maybe<SupportGroupsFields_Events_Create>;
+  delete?: Maybe<SupportGroupsFields_Events_Delete>;
+  read?: Maybe<SupportGroupsFields_Events_Read>;
+  update?: Maybe<SupportGroupsFields_Events_Update>;
+};
+
+export type SupportGroupsFields_Events_Create = {
+  __typename?: 'SupportGroupsFields_events_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsFields_Events_Delete = {
+  __typename?: 'SupportGroupsFields_events_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsFields_Events_Read = {
+  __typename?: 'SupportGroupsFields_events_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsFields_Events_Update = {
+  __typename?: 'SupportGroupsFields_events_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsFields_Location = {
+  __typename?: 'SupportGroupsFields_location';
+  create?: Maybe<SupportGroupsFields_Location_Create>;
+  delete?: Maybe<SupportGroupsFields_Location_Delete>;
+  read?: Maybe<SupportGroupsFields_Location_Read>;
+  update?: Maybe<SupportGroupsFields_Location_Update>;
+};
+
+export type SupportGroupsFields_Location_Create = {
+  __typename?: 'SupportGroupsFields_location_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsFields_Location_Delete = {
+  __typename?: 'SupportGroupsFields_location_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsFields_Location_Read = {
+  __typename?: 'SupportGroupsFields_location_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsFields_Location_Update = {
+  __typename?: 'SupportGroupsFields_location_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsFields_Name = {
+  __typename?: 'SupportGroupsFields_name';
+  create?: Maybe<SupportGroupsFields_Name_Create>;
+  delete?: Maybe<SupportGroupsFields_Name_Delete>;
+  read?: Maybe<SupportGroupsFields_Name_Read>;
+  update?: Maybe<SupportGroupsFields_Name_Update>;
+};
+
+export type SupportGroupsFields_Name_Create = {
+  __typename?: 'SupportGroupsFields_name_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsFields_Name_Delete = {
+  __typename?: 'SupportGroupsFields_name_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsFields_Name_Read = {
+  __typename?: 'SupportGroupsFields_name_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsFields_Name_Update = {
+  __typename?: 'SupportGroupsFields_name_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsFields_UpdatedAt = {
+  __typename?: 'SupportGroupsFields_updatedAt';
+  create?: Maybe<SupportGroupsFields_UpdatedAt_Create>;
+  delete?: Maybe<SupportGroupsFields_UpdatedAt_Delete>;
+  read?: Maybe<SupportGroupsFields_UpdatedAt_Read>;
+  update?: Maybe<SupportGroupsFields_UpdatedAt_Update>;
+};
+
+export type SupportGroupsFields_UpdatedAt_Create = {
+  __typename?: 'SupportGroupsFields_updatedAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsFields_UpdatedAt_Delete = {
+  __typename?: 'SupportGroupsFields_updatedAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsFields_UpdatedAt_Read = {
+  __typename?: 'SupportGroupsFields_updatedAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsFields_UpdatedAt_Update = {
+  __typename?: 'SupportGroupsFields_updatedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupsReadAccess = {
+  __typename?: 'SupportGroupsReadAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type SupportGroupsReadDocAccess = {
+  __typename?: 'SupportGroupsReadDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type SupportGroupsUpdateAccess = {
+  __typename?: 'SupportGroupsUpdateAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type SupportGroupsUpdateDocAccess = {
+  __typename?: 'SupportGroupsUpdateDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type TimeStruct = {
+  __typename?: 'TimeStruct';
+  hour?: Maybe<Scalars['Float']['output']>;
+  minute?: Maybe<Scalars['Float']['output']>;
 };
 
 export type Topic = {
@@ -5128,6 +7605,11 @@ export type CountCities = {
   totalDocs?: Maybe<Scalars['Int']['output']>;
 };
 
+export type CountLocations = {
+  __typename?: 'countLocations';
+  totalDocs?: Maybe<Scalars['Int']['output']>;
+};
+
 export type CountPayloadLockedDocuments = {
   __typename?: 'countPayloadLockedDocuments';
   totalDocs?: Maybe<Scalars['Int']['output']>;
@@ -5140,6 +7622,16 @@ export type CountPayloadPreferences = {
 
 export type CountQuotes = {
   __typename?: 'countQuotes';
+  totalDocs?: Maybe<Scalars['Int']['output']>;
+};
+
+export type CountSupportGroupEvents = {
+  __typename?: 'countSupportGroupEvents';
+  totalDocs?: Maybe<Scalars['Int']['output']>;
+};
+
+export type CountSupportGroups = {
+  __typename?: 'countSupportGroups';
   totalDocs?: Maybe<Scalars['Int']['output']>;
 };
 
@@ -5165,6 +7657,24 @@ export type FallbackPublicationsDocAccess = {
   fields?: Maybe<FallbackPublicationsDocAccessFields>;
   read?: Maybe<FallbackPublicationsReadDocAccess>;
   update?: Maybe<FallbackPublicationsUpdateDocAccess>;
+};
+
+export type LocationsAccess = {
+  __typename?: 'locationsAccess';
+  create?: Maybe<LocationsCreateAccess>;
+  delete?: Maybe<LocationsDeleteAccess>;
+  fields?: Maybe<LocationsFields>;
+  read?: Maybe<LocationsReadAccess>;
+  update?: Maybe<LocationsUpdateAccess>;
+};
+
+export type LocationsDocAccess = {
+  __typename?: 'locationsDocAccess';
+  create?: Maybe<LocationsCreateDocAccess>;
+  delete?: Maybe<LocationsDeleteDocAccess>;
+  fields?: Maybe<LocationsDocAccessFields>;
+  read?: Maybe<LocationsReadDocAccess>;
+  update?: Maybe<LocationsUpdateDocAccess>;
 };
 
 export type MutationCardInput = {
@@ -5213,6 +7723,32 @@ export type MutationFallbackPublicationInput = {
   createdAt?: InputMaybe<Scalars['String']['input']>;
   quote?: InputMaybe<Scalars['Int']['input']>;
   topic?: InputMaybe<Scalars['Int']['input']>;
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type MutationLocationInput = {
+  apartmentOrOffice?: InputMaybe<Scalars['String']['input']>;
+  city?: InputMaybe<Scalars['Int']['input']>;
+  comment?: InputMaybe<Scalars['String']['input']>;
+  createdAt?: InputMaybe<Scalars['String']['input']>;
+  entrance?: InputMaybe<Scalars['String']['input']>;
+  floor?: InputMaybe<Scalars['String']['input']>;
+  house: Scalars['String']['input'];
+  intercomCode?: InputMaybe<Scalars['String']['input']>;
+  street: Scalars['String']['input'];
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type MutationLocationUpdateInput = {
+  apartmentOrOffice?: InputMaybe<Scalars['String']['input']>;
+  city?: InputMaybe<Scalars['Int']['input']>;
+  comment?: InputMaybe<Scalars['String']['input']>;
+  createdAt?: InputMaybe<Scalars['String']['input']>;
+  entrance?: InputMaybe<Scalars['String']['input']>;
+  floor?: InputMaybe<Scalars['String']['input']>;
+  house?: InputMaybe<Scalars['String']['input']>;
+  intercomCode?: InputMaybe<Scalars['String']['input']>;
+  street?: InputMaybe<Scalars['String']['input']>;
   updatedAt?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -5274,6 +7810,52 @@ export type MutationQuoteUpdate_AnnualDateInput = {
 export type MutationQuote_AnnualDateInput = {
   day?: InputMaybe<Scalars['Float']['input']>;
   month?: InputMaybe<Scalars['Float']['input']>;
+};
+
+export type MutationSupportGroupEventInput = {
+  createdAt?: InputMaybe<Scalars['String']['input']>;
+  day: Scalars['Float']['input'];
+  duration: Scalars['Float']['input'];
+  start?: InputMaybe<MutationSupportGroupEvent_StartInput>;
+  supportGroup?: InputMaybe<Scalars['Int']['input']>;
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type MutationSupportGroupEventUpdateInput = {
+  createdAt?: InputMaybe<Scalars['String']['input']>;
+  day?: InputMaybe<Scalars['Float']['input']>;
+  duration?: InputMaybe<Scalars['Float']['input']>;
+  start?: InputMaybe<MutationSupportGroupEventUpdate_StartInput>;
+  supportGroup?: InputMaybe<Scalars['Int']['input']>;
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type MutationSupportGroupEventUpdate_StartInput = {
+  hour: Scalars['Float']['input'];
+  minute: Scalars['Float']['input'];
+};
+
+export type MutationSupportGroupEvent_StartInput = {
+  hour: Scalars['Float']['input'];
+  minute: Scalars['Float']['input'];
+};
+
+export type MutationSupportGroupInput = {
+  _supportGroups_supportGroups_order?: InputMaybe<Scalars['String']['input']>;
+  city?: InputMaybe<Scalars['Int']['input']>;
+  createdAt?: InputMaybe<Scalars['String']['input']>;
+  location?: InputMaybe<Scalars['Int']['input']>;
+  name: Scalars['String']['input'];
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type MutationSupportGroupUpdateInput = {
+  _supportGroups_supportGroups_order?: InputMaybe<Scalars['String']['input']>;
+  city?: InputMaybe<Scalars['Int']['input']>;
+  createdAt?: InputMaybe<Scalars['String']['input']>;
+  location?: InputMaybe<Scalars['Int']['input']>;
+  name?: InputMaybe<Scalars['String']['input']>;
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type MutationTopicInput = {
@@ -5394,6 +7976,42 @@ export type QuotesDocAccess = {
   fields?: Maybe<QuotesDocAccessFields>;
   read?: Maybe<QuotesReadDocAccess>;
   update?: Maybe<QuotesUpdateDocAccess>;
+};
+
+export type SupportGroupEventsAccess = {
+  __typename?: 'supportGroupEventsAccess';
+  create?: Maybe<SupportGroupEventsCreateAccess>;
+  delete?: Maybe<SupportGroupEventsDeleteAccess>;
+  fields?: Maybe<SupportGroupEventsFields>;
+  read?: Maybe<SupportGroupEventsReadAccess>;
+  update?: Maybe<SupportGroupEventsUpdateAccess>;
+};
+
+export type SupportGroupEventsDocAccess = {
+  __typename?: 'supportGroupEventsDocAccess';
+  create?: Maybe<SupportGroupEventsCreateDocAccess>;
+  delete?: Maybe<SupportGroupEventsDeleteDocAccess>;
+  fields?: Maybe<SupportGroupEventsDocAccessFields>;
+  read?: Maybe<SupportGroupEventsReadDocAccess>;
+  update?: Maybe<SupportGroupEventsUpdateDocAccess>;
+};
+
+export type SupportGroupsAccess = {
+  __typename?: 'supportGroupsAccess';
+  create?: Maybe<SupportGroupsCreateAccess>;
+  delete?: Maybe<SupportGroupsDeleteAccess>;
+  fields?: Maybe<SupportGroupsFields>;
+  read?: Maybe<SupportGroupsReadAccess>;
+  update?: Maybe<SupportGroupsUpdateAccess>;
+};
+
+export type SupportGroupsDocAccess = {
+  __typename?: 'supportGroupsDocAccess';
+  create?: Maybe<SupportGroupsCreateDocAccess>;
+  delete?: Maybe<SupportGroupsDeleteDocAccess>;
+  fields?: Maybe<SupportGroupsDocAccessFields>;
+  read?: Maybe<SupportGroupsReadDocAccess>;
+  update?: Maybe<SupportGroupsUpdateDocAccess>;
 };
 
 export type TopicsAccess = {

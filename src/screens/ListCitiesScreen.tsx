@@ -117,8 +117,11 @@ const CityTextInput = variance(TextInput)(
   }),
   (theme): TextInputProps => ({
     inputMode: 'text',
-    autoComplete:
-      Platform.OS === 'android' ? 'postal-address-locality' : 'address-line1',
+    autoComplete: Platform.select({
+      ios: 'address-line1',
+      android: 'postal-address-locality',
+      default: 'address-level2',
+    }) as TextInputProps['autoComplete'],
     autoCorrect: true,
     hitSlop,
     keyboardAppearance: theme.isDark ? 'dark' : 'light',

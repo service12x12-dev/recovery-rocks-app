@@ -5,9 +5,9 @@ import {observer} from 'mobx-react-lite';
 import {useCallback, useLayoutEffect, useMemo} from 'react';
 import {Linking} from 'react-native';
 
+import {useRoot} from '../../Root';
 import type {RootStackParamList} from '../../RootStack/RootStackParamList';
 import ListGroupsScreen from '../../screens/ListGroupsScreen/ListGroupsScreen';
-import type {Groups} from '../../screens/ListGroupsScreen/ListGroupsScreen';
 import {useStyles} from '../../styling';
 import useCityGroups from './useCityGroups';
 
@@ -23,7 +23,9 @@ export default observer(function ListGroupsBinding(
   const {cityId: _cityId} = route.params ?? {};
   const cityId = parseInt(_cityId ?? '');
 
-  const {city} = useCityGroups({cityId});
+  const {currentTime} = useRoot();
+
+  const {city, groups} = useCityGroups({now: currentTime.raw, cityId});
 
   const openTelLink = useCallback(async () => {
     const {phoneNumber} = city ?? {};
@@ -72,35 +74,11 @@ export default observer(function ListGroupsBinding(
       phoneNumber={phoneNumber}
       phoneNumberDescription={city?.phoneNumberDescription}
       onPhoneNumberPress={openTelLink}
-      groups={GROUPS}
+      groups={groups}
       compensateHeaderHeight={headerHeight}
     />
   );
 });
-
-const GROUPS = [
-  {
-    id: 1,
-    name: 'Виктория',
-    address: '14-й комплекс, 12а / Шамиля Усманова, 42а',
-    closestDayOfTheWeek: 'Ежедневно',
-    closestTimeOfTheStart: '19:30',
-  },
-  {
-    id: 2,
-    name: 'Куба',
-    address: 'ГЭС, 8/7а , Наб.челнинский 10, 8 этаж, 805 кабинет',
-    closestDayOfTheWeek: 'Понедельник',
-    closestTimeOfTheStart: '20:00',
-  },
-  {
-    id: 3,
-    name: 'Ночная',
-    address: '48/06 Б улица Ш.усманова, подвальное помещение',
-    closestDayOfTheWeek: 'Среда',
-    closestTimeOfTheStart: '21:00',
-  },
-] satisfies Groups;
 
 function formatPhoneNumber(_: string | undefined | null) {
   if (typeof _ !== 'string') {
