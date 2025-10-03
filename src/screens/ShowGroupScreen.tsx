@@ -149,7 +149,9 @@ const ScheduleView = observer(function ScheduleView(props: ScheduleViewProps) {
               {RussianDayOfTheWeek[day]}
             </CellText>
             {[...map.keys()].map(start => (
-              <CellText style={layoutStyles.cell}>{start}</CellText>
+              <CellText key={start} style={layoutStyles.cell}>
+                {start}
+              </CellText>
             ))}
           </View>
         );
