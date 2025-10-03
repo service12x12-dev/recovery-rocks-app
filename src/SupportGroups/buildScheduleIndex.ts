@@ -1,12 +1,8 @@
-import type {Range} from '../util/Range';
+import type {HourOfTheDay, MinuteOfTheHour} from '../Time';
+import type {DayOfTheWeek} from '../util/DayOfTheWeek';
+import createIntegerPart from './createIntegerPart';
 import createStart from './createStart';
-import type {
-  DayOfTheWeek,
-  Duration,
-  HourOfTheDay,
-  MinuteOfTheHour,
-  ScheduleIndex,
-} from './ScheduleIndex';
+import type {Duration, ScheduleIndex} from './ScheduleIndex';
 import type {ScheduleRecords} from './ScheduleRecords';
 
 export default function buildScheduleIndex(
@@ -54,14 +50,6 @@ function compareStrings(a: string, b: string) {
     return 0;
   }
   return 1;
-}
-
-function createIntegerPart<Total extends number>(
-  _: number,
-  total: Total,
-): Range<Total> {
-  const result = Math.floor(_) % total;
-  return (result < 0 ? total + result : result) as Range<Total>;
 }
 
 function createDayOfTheWeek(_: number): DayOfTheWeek {

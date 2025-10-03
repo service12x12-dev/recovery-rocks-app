@@ -905,6 +905,7 @@ export type CitiesDocAccessFields = {
   phoneNumber?: Maybe<CitiesDocAccessFields_PhoneNumber>;
   phoneNumberDescription?: Maybe<CitiesDocAccessFields_PhoneNumberDescription>;
   supportGroups?: Maybe<CitiesDocAccessFields_SupportGroups>;
+  timezone?: Maybe<CitiesDocAccessFields_Timezone>;
   updatedAt?: Maybe<CitiesDocAccessFields_UpdatedAt>;
 };
 
@@ -1048,6 +1049,34 @@ export type CitiesDocAccessFields_SupportGroups_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
+export type CitiesDocAccessFields_Timezone = {
+  __typename?: 'CitiesDocAccessFields_timezone';
+  create?: Maybe<CitiesDocAccessFields_Timezone_Create>;
+  delete?: Maybe<CitiesDocAccessFields_Timezone_Delete>;
+  read?: Maybe<CitiesDocAccessFields_Timezone_Read>;
+  update?: Maybe<CitiesDocAccessFields_Timezone_Update>;
+};
+
+export type CitiesDocAccessFields_Timezone_Create = {
+  __typename?: 'CitiesDocAccessFields_timezone_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesDocAccessFields_Timezone_Delete = {
+  __typename?: 'CitiesDocAccessFields_timezone_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesDocAccessFields_Timezone_Read = {
+  __typename?: 'CitiesDocAccessFields_timezone_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesDocAccessFields_Timezone_Update = {
+  __typename?: 'CitiesDocAccessFields_timezone_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
 export type CitiesDocAccessFields_UpdatedAt = {
   __typename?: 'CitiesDocAccessFields_updatedAt';
   create?: Maybe<CitiesDocAccessFields_UpdatedAt_Create>;
@@ -1083,6 +1112,7 @@ export type CitiesFields = {
   phoneNumber?: Maybe<CitiesFields_PhoneNumber>;
   phoneNumberDescription?: Maybe<CitiesFields_PhoneNumberDescription>;
   supportGroups?: Maybe<CitiesFields_SupportGroups>;
+  timezone?: Maybe<CitiesFields_Timezone>;
   updatedAt?: Maybe<CitiesFields_UpdatedAt>;
 };
 
@@ -1226,6 +1256,34 @@ export type CitiesFields_SupportGroups_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
+export type CitiesFields_Timezone = {
+  __typename?: 'CitiesFields_timezone';
+  create?: Maybe<CitiesFields_Timezone_Create>;
+  delete?: Maybe<CitiesFields_Timezone_Delete>;
+  read?: Maybe<CitiesFields_Timezone_Read>;
+  update?: Maybe<CitiesFields_Timezone_Update>;
+};
+
+export type CitiesFields_Timezone_Create = {
+  __typename?: 'CitiesFields_timezone_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesFields_Timezone_Delete = {
+  __typename?: 'CitiesFields_timezone_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesFields_Timezone_Read = {
+  __typename?: 'CitiesFields_timezone_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesFields_Timezone_Update = {
+  __typename?: 'CitiesFields_timezone_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
 export type CitiesFields_UpdatedAt = {
   __typename?: 'CitiesFields_updatedAt';
   create?: Maybe<CitiesFields_UpdatedAt_Create>;
@@ -1286,6 +1344,7 @@ export type City = {
   phoneNumber: Scalars['String']['output'];
   phoneNumberDescription: Scalars['String']['output'];
   supportGroups?: Maybe<City_SupportGroups>;
+  timezone: Scalars['String']['output'];
   updatedAt?: Maybe<Scalars['DateTime']['output']>;
 };
 
@@ -1356,6 +1415,16 @@ export type City_PhoneNumber_Operator = {
   not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
+export type City_Timezone_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
 export type City_UpdatedAt_Operator = {
   equals?: InputMaybe<Scalars['DateTime']['input']>;
   exists?: InputMaybe<Scalars['Boolean']['input']>;
@@ -1375,6 +1444,7 @@ export type City_Where = {
   name?: InputMaybe<City_Name_Operator>;
   phoneNumber?: InputMaybe<City_PhoneNumber_Operator>;
   phoneNumberDescription?: InputMaybe<City_PhoneNumberDescription_Operator>;
+  timezone?: InputMaybe<City_Timezone_Operator>;
   updatedAt?: InputMaybe<City_UpdatedAt_Operator>;
 };
 
@@ -1386,6 +1456,7 @@ export type City_Where_And = {
   name?: InputMaybe<City_Name_Operator>;
   phoneNumber?: InputMaybe<City_PhoneNumber_Operator>;
   phoneNumberDescription?: InputMaybe<City_PhoneNumberDescription_Operator>;
+  timezone?: InputMaybe<City_Timezone_Operator>;
   updatedAt?: InputMaybe<City_UpdatedAt_Operator>;
 };
 
@@ -1397,6 +1468,7 @@ export type City_Where_Or = {
   name?: InputMaybe<City_Name_Operator>;
   phoneNumber?: InputMaybe<City_PhoneNumber_Operator>;
   phoneNumberDescription?: InputMaybe<City_PhoneNumberDescription_Operator>;
+  timezone?: InputMaybe<City_Timezone_Operator>;
   updatedAt?: InputMaybe<City_UpdatedAt_Operator>;
 };
 
@@ -7708,6 +7780,7 @@ export type MutationCityInput = {
   name: Scalars['String']['input'];
   phoneNumber: Scalars['String']['input'];
   phoneNumberDescription: Scalars['String']['input'];
+  timezone: Scalars['String']['input'];
   updatedAt?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -7716,6 +7789,7 @@ export type MutationCityUpdateInput = {
   name?: InputMaybe<Scalars['String']['input']>;
   phoneNumber?: InputMaybe<Scalars['String']['input']>;
   phoneNumberDescription?: InputMaybe<Scalars['String']['input']>;
+  timezone?: InputMaybe<Scalars['String']['input']>;
   updatedAt?: InputMaybe<Scalars['String']['input']>;
 };
 

@@ -1,4 +1,5 @@
-import type {HourOfTheDay, MinuteOfTheHour, Start} from './ScheduleIndex';
+import type {HourOfTheDay, MinuteOfTheHour} from '../Time';
+import type {Start} from './ScheduleIndex';
 
 export default function createStart(
   hour: HourOfTheDay,

@@ -1,3 +1,5 @@
+// noinspection NonAsciiCharacters
+
 // eslint-disable-next-line import/prefer-default-export
 export enum RussianDayOfTheWeek {
   Воскресенье = 0,

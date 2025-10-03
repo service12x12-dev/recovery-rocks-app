@@ -1,5 +1,6 @@
 import {useHeaderHeight} from '@react-navigation/elements';
 import type {StackScreenProps} from '@react-navigation/stack';
+import chroma from 'chroma-js';
 import {parsePhoneNumberWithError} from 'libphonenumber-js/max';
 import {observer} from 'mobx-react-lite';
 import {useCallback, useLayoutEffect, useMemo} from 'react';
@@ -23,9 +24,19 @@ export default observer(function ListGroupsBinding(
   const {cityId: _cityId} = route.params ?? {};
   const cityId = parseInt(_cityId ?? '');
 
+  const onGroupPress = useCallback(
+    (id: number) => {
+      navigation.navigate('ShowGroup', {id: `${id}`});
+    },
+    [navigation],
+  );
+
   const {currentTime} = useRoot();
 
-  const {city, groups} = useCityGroups({now: currentTime.raw, cityId});
+  const {city, groups, localTime} = useCityGroups({
+    now: currentTime.raw,
+    cityId,
+  });
 
   const openTelLink = useCallback(async () => {
     const {phoneNumber} = city ?? {};
@@ -54,6 +65,12 @@ export default observer(function ListGroupsBinding(
       color: theme.palette.textPrimary,
       fontSize: 20,
       lineHeight: 35,
+      textShadowColor: theme.palette.background,
+      textShadowOffset: {height: 1, width: 0},
+      textShadowRadius: 8,
+    },
+    headerBackgroundContainer: {
+      backgroundColor: chroma(theme.palette.background).alpha(0.8).hex('rgba'),
     },
   }));
 
@@ -66,6 +83,7 @@ export default observer(function ListGroupsBinding(
       headerShown: true,
       headerTitleStyle: styles.headerTitle,
       headerTitleAlign: 'center',
+      headerBackgroundContainerStyle: styles.headerBackgroundContainer,
     });
   }, [city, navigation, styles]);
 
@@ -75,6 +93,8 @@ export default observer(function ListGroupsBinding(
       phoneNumberDescription={city?.phoneNumberDescription}
       onPhoneNumberPress={openTelLink}
       groups={groups}
+      onGroupPress={onGroupPress}
+      localTime={localTime}
       compensateHeaderHeight={headerHeight}
     />
   );

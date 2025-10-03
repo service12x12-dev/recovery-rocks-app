@@ -4,6 +4,7 @@ import type {TextInputProps, TextProps, ViewStyle} from 'react-native';
 import {Platform, StyleSheet, Text, TextInput, View} from 'react-native';
 
 import ContentScrollView from '../components/ContentScrollView';
+import FixedWidthRowView from '../components/FixedWidthRowView';
 import type {_Array, _Object} from '../Paramut';
 import {variance} from '../styling';
 
@@ -48,54 +49,61 @@ export default observer(function ListCitiesScreen(
     <ContentScrollView
       contentContainerStyle={contentContainerStyle}
       topIsCompensated={topIsCompensated}>
-      <View style={layoutStyles.center}>
+      <FixedWidthRowView>
         <CityTextInput
-          style={[layoutStyles.input, layoutStyles.gutter]}
+          style={layoutStyles.input}
           value={cityName}
           onChangeText={onCityNameChange}
           placeholder={placeholder}
         />
-        <View style={[layoutStyles.bottomGap, layoutStyles.gap]}>
-          {cities === undefined ? (
-            <QueryMetaText style={layoutStyles.gutter}>
-              Загрузка...
-            </QueryMetaText>
-          ) : cities === null || cities.length === 0 ? (
-            <QueryMetaText style={layoutStyles.gutter}>
-              Нет городов по такому запросу
-            </QueryMetaText>
-          ) : (
-            cities.map(_ => (
+      </FixedWidthRowView>
+      <View
+        style={[layoutStyles.bottomGap, layoutStyles.grow, layoutStyles.gap]}>
+        {cities === undefined ? (
+          <FixedWidthRowView
+            style={layoutStyles.grow}
+            innerStyle={[layoutStyles.center]}>
+            <QueryMetaText>Загрузка...</QueryMetaText>
+          </FixedWidthRowView>
+        ) : cities === null || cities.length === 0 ? (
+          <FixedWidthRowView
+            style={layoutStyles.grow}
+            innerStyle={[layoutStyles.center]}>
+            <QueryMetaText>Нет городов по такому запросу</QueryMetaText>
+          </FixedWidthRowView>
+        ) : (
+          cities.map(_ => (
+            <FixedWidthRowView>
               <CityItem
                 key={_.id}
                 id={_.id}
                 name={_.name}
                 onCityPress={onCityPress}
               />
-            ))
-          )}
-        </View>
+            </FixedWidthRowView>
+          ))
+        )}
       </View>
     </ContentScrollView>
   );
 });
 
 const layoutStyles = StyleSheet.create({
-  center: {
-    alignSelf: 'center',
-  },
   input: {
     marginVertical: 24,
-  },
-  gutter: {
-    alignSelf: 'stretch',
-    marginHorizontal: 32,
   },
   gap: {
     gap: 8,
   },
   bottomGap: {
     marginBottom: 24,
+  },
+  grow: {
+    flexGrow: 1,
+    flexShrink: 0,
+  },
+  center: {
+    justifyContent: 'center',
   },
 });
 
@@ -140,6 +148,7 @@ const QueryMetaText = variance(Text)(theme => ({
     fontSize: 19,
     lineHeight: 27,
     color: theme.palette.textPrimary,
+    textAlign: 'center',
   },
 }));
 
@@ -154,11 +163,7 @@ const CityItem = observer(function (props: CityItemProps) {
   const onPress = useCallback(() => {
     onCityPress?.(id);
   }, [id, onCityPress]);
-  return (
-    <CityNameText style={layoutStyles.gutter} onPress={onPress}>
-      {name}
-    </CityNameText>
-  );
+  return <CityNameText onPress={onPress}>{name}</CityNameText>;
 });
 
 const CityNameText = variance(Text)(

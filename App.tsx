@@ -26,6 +26,8 @@ import type {
 } from '@react-navigation/native/lib/typescript/src/types';
 import chroma from 'chroma-js';
 import dayjs from 'dayjs';
+import timezone from 'dayjs/plugin/timezone';
+import utc from 'dayjs/plugin/utc';
 
 import 'dayjs/locale/ru';
 
@@ -56,6 +58,8 @@ import RootStack from './src/RootStack/RootStack';
 import type {RootStackParamList} from './src/RootStack/RootStackParamList';
 import {ThemeProvider, useTheme} from './src/styling';
 
+dayjs.extend(utc);
+dayjs.extend(timezone);
 dayjs.locale('ru');
 
 export default function App() {
@@ -147,6 +151,7 @@ const linking: LinkingOptions<RootStackParamList> = {
       ShowMeetingCard: 'card/:id',
       ListCities: 'cities',
       ListGroups: 'groups',
+      ShowGroup: 'group/:id',
     },
   },
 };

@@ -1,4 +1,8 @@
 import type {Opaque} from '../Opaque';
+import type {Range} from '../util/Range';
+
+export type HourOfTheDay = Hour<Range<24>>;
+export type MinuteOfTheHour = Minute<Range<60>>;
 
 export type Millisecond = Opaque<number, MillisecondTag, TimeTag>;
 export type Second = Opaque<number, SecondTag, TimeTag>;

@@ -13,6 +13,7 @@ import ListCitiesBinding from '../bindings/ListCitiesBinding/ListCitiesBinding';
 import ListGroupsBinding from '../bindings/ListGroupsBinding/ListGroupsBinding';
 import {PromptSettingsBinding} from '../bindings/PromptSettingsBinding';
 import PromptSetupBinding from '../bindings/PromptSetupBinding';
+import ShowGroupBinding from '../bindings/ShowGroupBinding/ShowGroupBinding';
 import {ShowMeetingCardBinding} from '../bindings/ShowMeetingCardBinding';
 import {ShowProgressBinding} from '../bindings/ShowProgressBinding';
 import {ShowTopicBinding} from '../bindings/ShowTopicBinding';
@@ -69,6 +70,7 @@ export default function RootStack() {
       />
       <Screen name="ListCities" component={ListCitiesBinding} />
       <Screen name="ListGroups" component={ListGroupsBinding} />
+      <Screen name="ShowGroup" component={ShowGroupBinding} />
     </Navigator>
   );
 }

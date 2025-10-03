@@ -8,6 +8,7 @@ export type RootStackParamList = {
   ShowMeetingCard: {id?: `${number}`} | undefined;
   ListCities: {name?: string} | undefined;
   ListGroups: {cityId?: `${number}`} | undefined;
+  ShowGroup: {id?: `${number}`} | undefined;
 };
 
 export enum ProgressTab {

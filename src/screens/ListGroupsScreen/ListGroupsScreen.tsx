@@ -5,6 +5,7 @@ import {Pressable, StyleSheet, Text, View} from 'react-native';
 
 import PhoneSvg from '../../../assets/phone.svg';
 import ContentScrollView from '../../components/ContentScrollView';
+import FixedWidthRowView from '../../components/FixedWidthRowView';
 import type {_Array, _Object} from '../../Paramut';
 import {useTheme, variance} from '../../styling';
 import GroupListItemView from './GroupListItemView';
@@ -15,6 +16,7 @@ export type ListGroupsScreenProps = {
   onPhoneNumberPress?: () => void;
   groups?: Groups | null;
   onGroupPress?: (id: number) => void;
+  localTime?: string;
   compensateHeaderHeight?: number;
 };
 
@@ -39,6 +41,7 @@ export default observer(function ListGroupsScreen(
     onPhoneNumberPress,
     groups,
     onGroupPress,
+    localTime,
     compensateHeaderHeight,
   } = props;
 
@@ -54,47 +57,46 @@ export default observer(function ListGroupsScreen(
   return (
     <ContentScrollView
       contentContainerStyle={contentContainerStyle}
+      rootStyle={layoutStyles.root}
       topIsCompensated={topIsCompensated}>
-      <View style={layoutStyles.center}>
+      <FixedWidthRowView>
         <Pressable onPress={onPhoneNumberPress}>
           <View style={layoutStyles.phoneNumber}>
             <PhoneSvg
               style={layoutStyles.noShrink}
               color={theme.palette.textPrimary}
             />
-            <PhoneNumberText style={layoutStyles.noShrink}>
-              {phoneNumber}
-            </PhoneNumberText>
-            <PhoneNumberText style={layoutStyles.shrink}>
+            <LabelText style={layoutStyles.noShrink}>{phoneNumber}</LabelText>
+            <LabelText style={layoutStyles.shrink}>
               {phoneNumberDescription}
-            </PhoneNumberText>
+            </LabelText>
           </View>
         </Pressable>
-        <View
-          style={[
-            layoutStyles.marginTop,
-            layoutStyles.gap,
-            layoutStyles.marginHorizontal,
-          ]}>
-          {groups?.map(_ => (
-            <GroupItem key={_.id} item={_} onGroupPress={onGroupPress} />
-          ))}
-        </View>
-      </View>
+      </FixedWidthRowView>
+      {!!localTime && (
+        <FixedWidthRowView>
+          <LabelText>Местное время: {localTime}</LabelText>
+        </FixedWidthRowView>
+      )}
+      <FixedWidthRowView innerStyle={layoutStyles.gap}>
+        {groups?.map(_ => (
+          <GroupItem key={_.id} item={_} onGroupPress={onGroupPress} />
+        ))}
+      </FixedWidthRowView>
     </ContentScrollView>
   );
 });
 
 const layoutStyles = StyleSheet.create({
-  center: {
-    alignSelf: 'center',
+  root: {
+    rowGap: 24,
+    paddingBottom: 24,
   },
   phoneNumber: {
     flexDirection: 'row',
     flexWrap: 'nowrap',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginHorizontal: 34,
     gap: 8,
   },
   noShrink: {
@@ -106,15 +108,9 @@ const layoutStyles = StyleSheet.create({
   gap: {
     gap: 32,
   },
-  marginTop: {
-    marginTop: 24,
-  },
-  marginHorizontal: {
-    marginHorizontal: 24,
-  },
 });
 
-const PhoneNumberText = variance(Text)(
+const LabelText = variance(Text)(
   theme => ({
     root: {
       ...theme.text(),

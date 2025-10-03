@@ -1,13 +1,16 @@
 import {gql, type TypedDocumentNode} from '@apollo/client';
 import {useQuery} from '@apollo/client/react';
+import dayjs from 'dayjs';
 import {useMemo} from 'react';
 
 import {RussianDayOfTheWeek} from '../../i18n/RussianDayOfTheWeek';
 import type {_Array, _Object} from '../../Paramut';
-import buildScheduleIndex from '../../SupportGroups/buildScheduleIndex';
+import createStart from '../../SupportGroups/createStart';
 import getUpcomingEvent from '../../SupportGroups/getUpcomingEvent';
 import type {ScheduleRecords} from '../../SupportGroups/ScheduleRecords';
 import type {Millisecond} from '../../Time';
+import getLocalTimeIfDiffers from '../../util/getLocalTimeIfDiffers';
+import shiftTimeByTimeZone from '../../util/shiftTimeByTimeZone';
 import type {
   GetGroupsByCityIdQuery,
   GetGroupsByCityIdQueryVariables,
@@ -21,6 +24,7 @@ export type UseCityGroupsProps = {
 export type UseCityGroupsResult = {
   city?: City | null;
   groups?: Groups | null;
+  localTime?: string;
 };
 
 export type City<Mut extends boolean = false> = _Object<
@@ -52,15 +56,21 @@ export default function useCityGroups(
     variables: {cityId, sameCityId: cityId},
     fetchPolicy: 'cache-and-network',
   });
+  const city = data?.City;
+  const {timezone} = city ?? {};
   const supportGroupDocs = data?.SupportGroups?.docs;
   const groups = useMemo(
     () =>
       supportGroupDocs?.map<Group>(_ => {
-        const upcomingEvent = getUpcomingEvent(
+        const {day, hour, minute} = shiftTimeByTimeZone(
           now,
-          buildScheduleIndex(
-            (_.events?.docs as ScheduleRecords | undefined) ?? [],
-          ),
+          timezone ?? dayjs.tz.guess(),
+        );
+        const upcomingEvent = getUpcomingEvent(
+          day,
+          hour,
+          minute,
+          (_.events?.docs as ScheduleRecords | undefined) ?? [],
         );
         return {
           id: _.id,
@@ -69,14 +79,23 @@ export default function useCityGroups(
           upcomingEvent: upcomingEvent
             ? {
                 day: RussianDayOfTheWeek[upcomingEvent.day],
-                start: upcomingEvent.start,
+                start: createStart(
+                  upcomingEvent.start.hour,
+                  upcomingEvent.start.minute,
+                ),
               }
             : null,
         };
       }),
-    [now, supportGroupDocs],
+    [now, supportGroupDocs, timezone],
   );
-  return {city: data?.City, groups};
+
+  const localTime = useMemo(
+    () => getLocalTimeIfDiffers(now, timezone),
+    [now, timezone],
+  );
+
+  return {city, groups, localTime};
 }
 
 const GET_GROUPS_BY_CITY_ID: TypedDocumentNode<
@@ -87,6 +106,7 @@ const GET_GROUPS_BY_CITY_ID: TypedDocumentNode<
     City(id: $cityId) {
       id
       name
+      timezone
       phoneNumber
       phoneNumberDescription
     }
