@@ -3,7 +3,8 @@ import {comparer, computed} from 'mobx';
 import {TimeUnit} from '../../components/TimeUnitView';
 import type {CurrentTime} from '../../CurrentTime';
 import toTimestamp from '../../DateRecord/toTimestamp';
-import type {ProfileStorage} from '../../ProfileStorage';
+import type {ObservableAtomicValue} from '../../ObservableAtomicValue';
+import type {ProfileRecord} from '../../Profile';
 import {anniversaries} from '../../RecoveryRocks/anniversaries';
 import computeDailyAchievement from '../../RecoveryRocks/computeDailyAchievement';
 import detectAnniversary from '../../RecoveryRocks/detectAnniversary';
@@ -13,7 +14,7 @@ export default class ShowProgressBindingStateImpl {
   constructor(
     private readonly _root: {
       readonly currentTime: CurrentTime;
-      readonly profileStorage: ProfileStorage;
+      readonly profileStorage: ObservableAtomicValue<ProfileRecord | undefined>;
     },
   ) {}
 

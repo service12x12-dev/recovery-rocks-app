@@ -3,6 +3,7 @@ import type {StackScreenProps} from '@react-navigation/stack';
 import {observer} from 'mobx-react-lite';
 import {useCallback} from 'react';
 
+import {useRoot} from '../../Root';
 import type {RootStackParamList} from '../../RootStack/RootStackParamList';
 import ListCitiesScreen from '../../screens/ListCitiesScreen';
 import useCitiesByName from './useCitiesByName';
@@ -16,8 +17,10 @@ export default observer(function ListCitiesBinding(
   props: ListCitiesBindingProps,
 ) {
   const {route, navigation} = props;
-  const {name} = route.params ?? {};
+  const {name = ''} = route.params ?? {};
   const headerHeight = useHeaderHeight();
+
+  const root = useRoot();
 
   const onCityNameChange = useCallback(
     (name: string) => {
@@ -33,14 +36,16 @@ export default observer(function ListCitiesBinding(
     [navigation],
   );
 
-  const {cities} = useCitiesByName({name});
+  const favoriteIds = root.favoritesStorage.current?.cities.map(_ => _.id);
+  const {search, favorites} = useCitiesByName({name, favoriteIds});
 
   return (
     <ListCitiesScreen
       cityName={name}
       onCityNameChange={onCityNameChange}
       placeholder="Начните вводить город"
-      cities={cities}
+      favorites={name ? null : favorites}
+      search={search}
       onCityPress={listGroups}
       compensateHeaderHeight={headerHeight}
     />

@@ -1,11 +1,13 @@
-import {useHeaderHeight} from '@react-navigation/elements';
+import {PlatformPressable, useHeaderHeight} from '@react-navigation/elements';
 import type {StackScreenProps} from '@react-navigation/stack';
 import chroma from 'chroma-js';
 import {parsePhoneNumberWithError} from 'libphonenumber-js/max';
 import {observer} from 'mobx-react-lite';
 import {useCallback, useLayoutEffect, useMemo} from 'react';
-import {Linking} from 'react-native';
+import {Linking, StyleSheet, View} from 'react-native';
 
+import BookmarkFill from '../../../assets/bookmark_fill.svg';
+import BookmarkOutline from '../../../assets/bookmark_outline.svg';
 import {useRoot} from '../../Root';
 import type {RootStackParamList} from '../../RootStack/RootStackParamList';
 import ListGroupsScreen from '../../screens/ListGroupsScreen/ListGroupsScreen';
@@ -31,10 +33,10 @@ export default observer(function ListGroupsBinding(
     [navigation],
   );
 
-  const {currentTime} = useRoot();
+  const root = useRoot();
 
   const {city, groups, localTime} = useCityGroups({
-    now: currentTime.raw,
+    now: root.currentTime.raw,
     cityId,
   });
 
@@ -74,6 +76,28 @@ export default observer(function ListGroupsBinding(
     },
   }));
 
+  const favoritesRecord = root.favoritesStorage.current;
+  const favoriteSet = useMemo(
+    () =>
+      favoritesRecord
+        ? new Set(favoritesRecord.cities.map(_ => _.id))
+        : undefined,
+    [favoritesRecord],
+  );
+  const isFavorite = favoriteSet?.has(cityId) ?? false;
+  const toggleFavorites = useCallback(() => {
+    root.favoritesStorage.set(record => {
+      if (!record) {
+        return {cities: [{id: cityId}]};
+      }
+      const next = record.cities.filter(_ => _.id !== cityId);
+      if (next.length === record.cities.length) {
+        return {cities: [...next, {id: cityId}]};
+      }
+      return {cities: next};
+    });
+  }, [cityId, root]);
+
   useLayoutEffect(() => {
     if (!city) {
       return;
@@ -84,8 +108,25 @@ export default observer(function ListGroupsBinding(
       headerTitleStyle: styles.headerTitle,
       headerTitleAlign: 'center',
       headerBackgroundContainerStyle: styles.headerBackgroundContainer,
+      headerRight: _props => {
+        const {pressColor, pressOpacity, tintColor} = _props;
+        return (
+          <PlatformPressable
+            onPress={toggleFavorites}
+            pressColor={pressColor}
+            pressOpacity={pressOpacity}>
+            <View style={layoutStyles.headerRightIcon}>
+              {isFavorite ? (
+                <BookmarkFill color={tintColor} />
+              ) : (
+                <BookmarkOutline color={tintColor} />
+              )}
+            </View>
+          </PlatformPressable>
+        );
+      },
     });
-  }, [city, navigation, styles]);
+  }, [city, isFavorite, navigation, styles, toggleFavorites]);
 
   return (
     <ListGroupsScreen
@@ -98,6 +139,12 @@ export default observer(function ListGroupsBinding(
       compensateHeaderHeight={headerHeight}
     />
   );
+});
+
+const layoutStyles = StyleSheet.create({
+  headerRightIcon: {
+    marginHorizontal: 24,
+  },
 });
 
 function formatPhoneNumber(_: string | undefined | null) {

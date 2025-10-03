@@ -4,15 +4,17 @@ import {AppearanceStateImpl} from '../AppearanceState';
 import {AppVisibilityImpl} from '../AppVisibility';
 import {AppVisibilityStateImpl} from '../AppVisibilityState';
 import {CurrentTimeImpl} from '../CurrentTime';
+import type {FavoritesRecord} from '../Favorites';
 import JsonParserImpl from '../Json/JsonParserImpl';
 import JsonStringifierImpl from '../Json/JsonStringifierImpl';
 import type {JsonKeyValueMap} from '../JsonKeyValueMap';
 import {JsonKeyValueStorageImpl} from '../JsonKeyValueStorage';
 import KeyValueStorageImpl from '../KeyValueStorage/KeyValueStorageImpl';
-import {ProfileStorageImpl} from '../ProfileStorage';
+import type {ProfileRecord} from '../Profile';
+import SingleValueStorageImpl from '../SingleValueStorage/SingleValueStorageImpl';
 import {StaticConfigurationProviderImpl} from '../StaticConfigurationProvider';
+import {defaultThemeRecord, type ThemeRecord} from '../ThemeRecord';
 import ThemeStateImpl from '../ThemeState/ThemeStateImpl';
-import {ThemeStorageImpl} from '../ThemeStorage';
 import {TimeImpl} from '../Time';
 import {TimeStateImpl} from '../TimeState';
 import type {Root} from './Root';
@@ -31,10 +33,21 @@ export default class RootImpl implements Root, Disposable {
     this.keyValueStorage,
     {prefix: 'local'},
   );
-  readonly profileStorage = new ProfileStorageImpl(this, 'profile');
+  readonly profileStorage = SingleValueStorageImpl.create<
+    'profile',
+    ProfileRecord
+  >(this, 'profile');
   readonly appearance = new AppearanceImpl();
   readonly appearanceState = new AppearanceStateImpl(this);
-  readonly themeStorage = new ThemeStorageImpl(this, 'theme');
+  readonly themeStorage = SingleValueStorageImpl.create<'theme', ThemeRecord>(
+    this,
+    'theme',
+    defaultThemeRecord,
+  );
+  readonly favoritesStorage = SingleValueStorageImpl.create<
+    'favorites',
+    FavoritesRecord
+  >(this, 'favorites');
   readonly themeState = new ThemeStateImpl(this);
   readonly staticConfigurationProvider = new StaticConfigurationProviderImpl();
   readonly apolloClientProvider = new ApolloClientProviderImpl(this);

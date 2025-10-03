@@ -3,19 +3,19 @@ import {computed} from 'mobx';
 import {ColorScheme} from '../Appearance';
 import type {AppearanceState} from '../AppearanceState';
 import {createDictionary} from '../Dictionary';
+import type {ObservableAtomicValue} from '../ObservableAtomicValue';
 import type {Theme} from '../styling';
 import classicTheme from '../styling/Theme/classicTheme';
 import darkTheme from '../styling/Theme/darkTheme';
 import lightTheme from '../styling/Theme/lightTheme';
-import {ThemeKind} from '../ThemeRecord';
-import type {ThemeStorage} from '../ThemeStorage';
+import {ThemeKind, type ThemeRecord} from '../ThemeRecord';
 import type {ThemeState} from './ThemeState';
 
 export default class ThemeStateImpl implements ThemeState {
   constructor(
     private readonly _root: {
       readonly appearanceState: AppearanceState;
-      readonly themeStorage: ThemeStorage;
+      readonly themeStorage: ObservableAtomicValue<ThemeRecord | undefined>;
     },
   ) {}
 

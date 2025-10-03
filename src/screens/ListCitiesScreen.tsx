@@ -1,18 +1,32 @@
 import {observer} from 'mobx-react-lite';
 import {useCallback, useMemo} from 'react';
-import type {TextInputProps, TextProps, ViewStyle} from 'react-native';
-import {Platform, StyleSheet, Text, TextInput, View} from 'react-native';
+import type {
+  TextInputProps,
+  TextProps,
+  ViewProps,
+  ViewStyle,
+} from 'react-native';
+import {
+  Platform,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 
+import BookmarkFillSvg from '../../assets/bookmark_fill.svg';
 import ContentScrollView from '../components/ContentScrollView';
 import FixedWidthRowView from '../components/FixedWidthRowView';
 import type {_Array, _Object} from '../Paramut';
-import {variance} from '../styling';
+import {useTheme, variance} from '../styling';
 
 export type ListCitiesScreenProps = {
   cityName?: string;
   onCityNameChange?: (_: string) => void;
   placeholder?: string;
-  cities?: Cities | null;
+  favorites?: Cities | null;
+  search?: Cities | null;
   onCityPress?: (id: number) => void;
   compensateHeaderHeight?: number;
 };
@@ -34,7 +48,8 @@ export default observer(function ListCitiesScreen(
     placeholder,
     cityName,
     onCityNameChange,
-    cities,
+    favorites,
+    search,
     onCityPress,
     compensateHeaderHeight,
   } = props;
@@ -59,29 +74,47 @@ export default observer(function ListCitiesScreen(
       </FixedWidthRowView>
       <View
         style={[layoutStyles.bottomGap, layoutStyles.grow, layoutStyles.gap]}>
-        {cities === undefined ? (
+        {favorites === undefined || search == undefined ? (
           <FixedWidthRowView
             style={layoutStyles.grow}
             innerStyle={[layoutStyles.center]}>
             <QueryMetaText>Загрузка...</QueryMetaText>
           </FixedWidthRowView>
-        ) : cities === null || cities.length === 0 ? (
-          <FixedWidthRowView
-            style={layoutStyles.grow}
-            innerStyle={[layoutStyles.center]}>
-            <QueryMetaText>Нет городов по такому запросу</QueryMetaText>
-          </FixedWidthRowView>
         ) : (
-          cities.map(_ => (
-            <FixedWidthRowView>
-              <CityItem
-                key={_.id}
-                id={_.id}
-                name={_.name}
-                onCityPress={onCityPress}
-              />
-            </FixedWidthRowView>
-          ))
+          <>
+            {hasItems(favorites) &&
+              favorites.map(_ => (
+                <FixedWidthRowView key={_.id}>
+                  <FavoriteCityItemView
+                    cityId={_.id}
+                    name={_.name}
+                    onCityPress={onCityPress}
+                  />
+                </FixedWidthRowView>
+              ))}
+            {hasItems(favorites) && hasItems(search) && (
+              <FixedWidthRowView style={layoutStyles.divider}>
+                <Divider />
+              </FixedWidthRowView>
+            )}
+            {hasItems(search)
+              ? search.map(_ => (
+                  <FixedWidthRowView key={_.id}>
+                    <CityItemView
+                      cityId={_.id}
+                      name={_.name}
+                      onCityPress={onCityPress}
+                    />
+                  </FixedWidthRowView>
+                ))
+              : !hasItems(favorites) && (
+                  <FixedWidthRowView
+                    style={layoutStyles.grow}
+                    innerStyle={[layoutStyles.center]}>
+                    <QueryMetaText>Нет городов по такому запросу</QueryMetaText>
+                  </FixedWidthRowView>
+                )}
+          </>
         )}
       </View>
     </ContentScrollView>
@@ -104,6 +137,20 @@ const layoutStyles = StyleSheet.create({
   },
   center: {
     justifyContent: 'center',
+  },
+  divider: {
+    marginVertical: 16,
+  },
+  item: {
+    flexDirection: 'row',
+  },
+  itemText: {
+    flexGrow: 1,
+    flexShrink: 1,
+  },
+  itemIcon: {
+    flexGrow: 0,
+    flexShrink: 0,
   },
 });
 
@@ -152,18 +199,43 @@ const QueryMetaText = variance(Text)(theme => ({
   },
 }));
 
-export type CityItemProps = {
-  id: number;
+export type CityItemViewProps = {
+  cityId: number;
   name: string;
   onCityPress?: (id: number) => void;
-};
+} & ViewProps;
 
-const CityItem = observer(function (props: CityItemProps) {
-  const {id, name, onCityPress} = props;
+const CityItemView = observer(function (props: CityItemViewProps) {
+  const {cityId, name, onCityPress, ...rest} = props;
+
   const onPress = useCallback(() => {
-    onCityPress?.(id);
-  }, [id, onCityPress]);
-  return <CityNameText onPress={onPress}>{name}</CityNameText>;
+    onCityPress?.(cityId);
+  }, [cityId, onCityPress]);
+
+  return (
+    <CityNameText onPress={onPress} {...rest}>
+      {name}
+    </CityNameText>
+  );
+});
+
+const FavoriteCityItemView = observer(function (props: CityItemViewProps) {
+  const {cityId, name, onCityPress, style, ...rest} = props;
+
+  const onPress = useCallback(() => {
+    onCityPress?.(cityId);
+  }, [cityId, onCityPress]);
+
+  const theme = useTheme();
+
+  return (
+    <Pressable onPress={onPress} style={[layoutStyles.item, style]} {...rest}>
+      <CityNameText style={layoutStyles.itemText}>{name}</CityNameText>
+      <View style={layoutStyles.itemIcon}>
+        <BookmarkFillSvg color={theme.palette.textPrimary} />
+      </View>
+    </Pressable>
+  );
 });
 
 const CityNameText = variance(Text)(
@@ -181,3 +253,15 @@ const CityNameText = variance(Text)(
     role: 'link',
   }),
 );
+
+const Divider = variance(View)(theme => ({
+  root: {
+    alignSelf: 'stretch',
+    height: 1,
+    backgroundColor: theme.palette.textSecondary,
+  },
+}));
+
+function hasItems<T>(_: readonly T[] | null): _ is readonly [T, ...T[]] {
+  return _ !== null && _.length > 0;
+}

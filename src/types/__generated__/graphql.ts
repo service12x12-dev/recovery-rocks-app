@@ -901,6 +901,7 @@ export type CitiesDeleteDocAccess = {
 export type CitiesDocAccessFields = {
   __typename?: 'CitiesDocAccessFields';
   createdAt?: Maybe<CitiesDocAccessFields_CreatedAt>;
+  idString?: Maybe<CitiesDocAccessFields_IdString>;
   name?: Maybe<CitiesDocAccessFields_Name>;
   phoneNumber?: Maybe<CitiesDocAccessFields_PhoneNumber>;
   phoneNumberDescription?: Maybe<CitiesDocAccessFields_PhoneNumberDescription>;
@@ -934,6 +935,34 @@ export type CitiesDocAccessFields_CreatedAt_Read = {
 
 export type CitiesDocAccessFields_CreatedAt_Update = {
   __typename?: 'CitiesDocAccessFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesDocAccessFields_IdString = {
+  __typename?: 'CitiesDocAccessFields_idString';
+  create?: Maybe<CitiesDocAccessFields_IdString_Create>;
+  delete?: Maybe<CitiesDocAccessFields_IdString_Delete>;
+  read?: Maybe<CitiesDocAccessFields_IdString_Read>;
+  update?: Maybe<CitiesDocAccessFields_IdString_Update>;
+};
+
+export type CitiesDocAccessFields_IdString_Create = {
+  __typename?: 'CitiesDocAccessFields_idString_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesDocAccessFields_IdString_Delete = {
+  __typename?: 'CitiesDocAccessFields_idString_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesDocAccessFields_IdString_Read = {
+  __typename?: 'CitiesDocAccessFields_idString_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesDocAccessFields_IdString_Update = {
+  __typename?: 'CitiesDocAccessFields_idString_Update';
   permission: Scalars['Boolean']['output'];
 };
 
@@ -1108,6 +1137,7 @@ export type CitiesDocAccessFields_UpdatedAt_Update = {
 export type CitiesFields = {
   __typename?: 'CitiesFields';
   createdAt?: Maybe<CitiesFields_CreatedAt>;
+  idString?: Maybe<CitiesFields_IdString>;
   name?: Maybe<CitiesFields_Name>;
   phoneNumber?: Maybe<CitiesFields_PhoneNumber>;
   phoneNumberDescription?: Maybe<CitiesFields_PhoneNumberDescription>;
@@ -1141,6 +1171,34 @@ export type CitiesFields_CreatedAt_Read = {
 
 export type CitiesFields_CreatedAt_Update = {
   __typename?: 'CitiesFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesFields_IdString = {
+  __typename?: 'CitiesFields_idString';
+  create?: Maybe<CitiesFields_IdString_Create>;
+  delete?: Maybe<CitiesFields_IdString_Delete>;
+  read?: Maybe<CitiesFields_IdString_Read>;
+  update?: Maybe<CitiesFields_IdString_Update>;
+};
+
+export type CitiesFields_IdString_Create = {
+  __typename?: 'CitiesFields_idString_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesFields_IdString_Delete = {
+  __typename?: 'CitiesFields_idString_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesFields_IdString_Read = {
+  __typename?: 'CitiesFields_idString_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CitiesFields_IdString_Update = {
+  __typename?: 'CitiesFields_idString_Update';
   permission: Scalars['Boolean']['output'];
 };
 
@@ -1340,6 +1398,7 @@ export type City = {
   __typename?: 'City';
   createdAt?: Maybe<Scalars['DateTime']['output']>;
   id: Scalars['Int']['output'];
+  idString: Scalars['String']['output'];
   name: Scalars['String']['output'];
   phoneNumber: Scalars['String']['output'];
   phoneNumberDescription: Scalars['String']['output'];
@@ -1373,6 +1432,16 @@ export type City_CreatedAt_Operator = {
   less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
   like?: InputMaybe<Scalars['DateTime']['input']>;
   not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type City_IdString_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
 export type City_Id_Operator = {
@@ -1441,6 +1510,7 @@ export type City_Where = {
   OR?: InputMaybe<Array<InputMaybe<City_Where_Or>>>;
   createdAt?: InputMaybe<City_CreatedAt_Operator>;
   id?: InputMaybe<City_Id_Operator>;
+  idString?: InputMaybe<City_IdString_Operator>;
   name?: InputMaybe<City_Name_Operator>;
   phoneNumber?: InputMaybe<City_PhoneNumber_Operator>;
   phoneNumberDescription?: InputMaybe<City_PhoneNumberDescription_Operator>;
@@ -1453,6 +1523,7 @@ export type City_Where_And = {
   OR?: InputMaybe<Array<InputMaybe<City_Where_Or>>>;
   createdAt?: InputMaybe<City_CreatedAt_Operator>;
   id?: InputMaybe<City_Id_Operator>;
+  idString?: InputMaybe<City_IdString_Operator>;
   name?: InputMaybe<City_Name_Operator>;
   phoneNumber?: InputMaybe<City_PhoneNumber_Operator>;
   phoneNumberDescription?: InputMaybe<City_PhoneNumberDescription_Operator>;
@@ -1465,6 +1536,7 @@ export type City_Where_Or = {
   OR?: InputMaybe<Array<InputMaybe<City_Where_Or>>>;
   createdAt?: InputMaybe<City_CreatedAt_Operator>;
   id?: InputMaybe<City_Id_Operator>;
+  idString?: InputMaybe<City_IdString_Operator>;
   name?: InputMaybe<City_Name_Operator>;
   phoneNumber?: InputMaybe<City_PhoneNumber_Operator>;
   phoneNumberDescription?: InputMaybe<City_PhoneNumberDescription_Operator>;
@@ -7777,6 +7849,7 @@ export type MutationCardUpdateInput = {
 
 export type MutationCityInput = {
   createdAt?: InputMaybe<Scalars['String']['input']>;
+  idString: Scalars['String']['input'];
   name: Scalars['String']['input'];
   phoneNumber: Scalars['String']['input'];
   phoneNumberDescription: Scalars['String']['input'];
@@ -7786,6 +7859,7 @@ export type MutationCityInput = {
 
 export type MutationCityUpdateInput = {
   createdAt?: InputMaybe<Scalars['String']['input']>;
+  idString?: InputMaybe<Scalars['String']['input']>;
   name?: InputMaybe<Scalars['String']['input']>;
   phoneNumber?: InputMaybe<Scalars['String']['input']>;
   phoneNumberDescription?: InputMaybe<Scalars['String']['input']>;
