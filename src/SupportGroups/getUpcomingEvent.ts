@@ -20,7 +20,6 @@ export default function getUpcomingEvent(
   minute: number,
   records: ScheduleRecords,
 ): UpcomingEvent | undefined {
-  console.log('day', day, 'hour', hour, 'minute', minute);
   const current = createMinuteOfTheWeek(day, hour, minute);
   let minWait = Infinity as Minute;
   let upcoming: UpcomingEvent | undefined;
@@ -31,7 +30,6 @@ export default function getUpcomingEvent(
       record.start.minute,
     );
     const end = start + record.duration;
-    console.log('current', current, 'start', start, 'end', end);
     const wait =
       current <= start
         ? subtract(start, current)
