@@ -95,7 +95,7 @@ export default observer(function ShowGroupScreen(props: ShowGroupScreenProps) {
       </FixedWidthRowView>
       {schedule === null ? (
         <FixedWidthRowView>
-          <Subtitle>У этой группе пока нет собраний</Subtitle>
+          <Subtitle>У этой группы пока нет собраний</Subtitle>
         </FixedWidthRowView>
       ) : schedule === undefined ? undefined : (
         <FixedWidthRowView>
