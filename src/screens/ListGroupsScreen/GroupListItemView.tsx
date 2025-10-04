@@ -1,40 +1,57 @@
 import {observer} from 'mobx-react-lite';
-import {StyleSheet, type TextProps} from 'react-native';
-import {Text, View} from 'react-native';
+import type {Insets, TextProps} from 'react-native';
+import {Pressable, StyleSheet, Text, View} from 'react-native';
 
 import CalendarSvg from '../../../assets/calendar.svg';
 import ClockSvg from '../../../assets/clock.svg';
+import NotificationOutlineSvg from '../../../assets/notification_outline.svg';
 import {useTheme, variance} from '../../styling';
 
 export type GroupListItemViewProps = {
   name: string;
   address: string;
   upcomingEvent: {day: string; start: string} | null;
+  showNotificationButton?: boolean;
+  onNotificationsPress?: () => void;
 };
 
 export default observer(function GroupListItemView(
   props: GroupListItemViewProps,
 ) {
-  const {name, address, upcomingEvent} = props;
+  const {
+    name,
+    address,
+    upcomingEvent,
+    onNotificationsPress,
+    showNotificationButton,
+  } = props;
   const theme = useTheme();
   return (
     <GroupRootView>
-      <GroupNameText>{name}</GroupNameText>
+      <View style={layoutStyles.row}>
+        <GroupNameText style={layoutStyles.shrink}>{name}</GroupNameText>
+        {showNotificationButton && (
+          <Pressable
+            style={layoutStyles.noShrink}
+            onPress={onNotificationsPress}
+            hitSlop={HIT_SLOP}>
+            <NotificationOutlineSvg color={theme.palette.textPrimary} />
+          </Pressable>
+        )}
+      </View>
       <GroupAddressText>{address}</GroupAddressText>
       <View style={[layoutStyles.row, layoutStyles.marginTop]}>
-        <CalendarSvg
-          style={layoutStyles.noShrink}
-          color={theme.palette.textPrimary}
-        />
+        <View style={layoutStyles.noShrink}>
+          <CalendarSvg color={theme.palette.textPrimary} />
+        </View>
         {upcomingEvent ? (
           <>
             <GroupTimeText style={layoutStyles.shrink}>
               {upcomingEvent.day}
             </GroupTimeText>
-            <ClockSvg
-              style={layoutStyles.noShrink}
-              color={theme.palette.textPrimary}
-            />
+            <View style={layoutStyles.noShrink}>
+              <ClockSvg color={theme.palette.textPrimary} />
+            </View>
             <GroupTimeText style={layoutStyles.noShrink}>
               {upcomingEvent.start}
             </GroupTimeText>
@@ -48,6 +65,8 @@ export default observer(function GroupListItemView(
     </GroupRootView>
   );
 });
+
+const HIT_SLOP = {top: 16, left: 16, bottom: 16, right: 16} satisfies Insets;
 
 const layoutStyles = StyleSheet.create({
   row: {

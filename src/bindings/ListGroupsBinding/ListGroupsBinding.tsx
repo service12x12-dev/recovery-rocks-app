@@ -12,6 +12,7 @@ import {useRoot} from '../../Root';
 import type {RootStackParamList} from '../../RootStack/RootStackParamList';
 import ListGroupsScreen from '../../screens/ListGroupsScreen/ListGroupsScreen';
 import {useStyles} from '../../styling';
+import {exportSupportGroupSchedule} from '../../SupportGroupScheduleExport';
 import useCityGroups from './useCityGroups';
 
 export type ListGroupsBindingProps = StackScreenProps<
@@ -35,10 +36,23 @@ export default observer(function ListGroupsBinding(
 
   const root = useRoot();
 
+  const now = root.currentTime.raw;
+
   const {city, groups, localTime} = useCityGroups({
-    now: root.currentTime.raw,
+    now,
     cityId,
   });
+
+  const onGroupNotificationsPress = useCallback(
+    async (id: number) => {
+      const group = groups?.find(_ => _.id === id);
+      if (!city || !group) {
+        return;
+      }
+      await exportSupportGroupSchedule(root, now, city, group);
+    },
+    [city, groups, now, root],
+  );
 
   const openTelLink = useCallback(async () => {
     const {phoneNumber} = city ?? {};
@@ -103,7 +117,7 @@ export default observer(function ListGroupsBinding(
       return;
     }
     navigation.setOptions({
-      headerTitle: city.name ?? '',
+      headerTitle: city.name,
       headerShown: true,
       headerTitleStyle: styles.headerTitle,
       headerTitleAlign: 'center',
@@ -135,6 +149,7 @@ export default observer(function ListGroupsBinding(
       onPhoneNumberPress={openTelLink}
       groups={groups}
       onGroupPress={onGroupPress}
+      onGroupNotificationsPress={onGroupNotificationsPress}
       localTime={localTime}
       compensateHeaderHeight={headerHeight}
     />

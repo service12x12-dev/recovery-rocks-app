@@ -52,6 +52,7 @@ import {
 } from 'react-native-safe-area-context';
 
 import app from './app.config';
+import {PRODUCTION_WEB_PREFIX} from './src/LocationSchema';
 import {useRoot} from './src/Root';
 import RootProvider from './src/Root/RootProvider';
 import RootStack from './src/RootStack/RootStack';
@@ -138,6 +139,7 @@ const linking: LinkingOptions<RootStackParamList> = {
   enabled: true,
   prefixes: [
     createURL('/'),
+    PRODUCTION_WEB_PREFIX,
     `${app.scheme}://`,
     ...(__DEV__ ? ['http://localhost:3000', 'http://localhost:19006'] : []),
   ],

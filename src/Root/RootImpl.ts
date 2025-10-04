@@ -11,6 +11,7 @@ import type {JsonKeyValueMap} from '../JsonKeyValueMap';
 import {JsonKeyValueStorageImpl} from '../JsonKeyValueStorage';
 import KeyValueStorageImpl from '../KeyValueStorage/KeyValueStorageImpl';
 import type {ProfileRecord} from '../Profile';
+import ScheduleExporterImpl from '../ScheduleExporter/ScheduleExporterImpl';
 import SingleValueStorageImpl from '../SingleValueStorage/SingleValueStorageImpl';
 import {StaticConfigurationProviderImpl} from '../StaticConfigurationProvider';
 import {defaultThemeRecord, type ThemeRecord} from '../ThemeRecord';
@@ -51,6 +52,7 @@ export default class RootImpl implements Root, Disposable {
   readonly themeState = new ThemeStateImpl(this);
   readonly staticConfigurationProvider = new StaticConfigurationProviderImpl();
   readonly apolloClientProvider = new ApolloClientProviderImpl(this);
+  readonly scheduleExporter = new ScheduleExporterImpl();
 
   [Symbol.dispose]() {
     for (const prop in this) {

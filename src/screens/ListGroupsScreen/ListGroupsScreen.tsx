@@ -16,6 +16,7 @@ export type ListGroupsScreenProps = {
   onPhoneNumberPress?: () => void;
   groups?: Groups | null;
   onGroupPress?: (id: number) => void;
+  onGroupNotificationsPress?: (id: number) => void;
   localTime?: string;
   compensateHeaderHeight?: number;
 };
@@ -41,6 +42,7 @@ export default observer(function ListGroupsScreen(
     onPhoneNumberPress,
     groups,
     onGroupPress,
+    onGroupNotificationsPress,
     localTime,
     compensateHeaderHeight,
   } = props;
@@ -80,7 +82,13 @@ export default observer(function ListGroupsScreen(
       )}
       <FixedWidthRowView innerStyle={layoutStyles.gap}>
         {groups?.map(_ => (
-          <GroupItem key={_.id} item={_} onGroupPress={onGroupPress} />
+          <GroupItem
+            key={_.id}
+            item={_}
+            onGroupPress={onGroupPress}
+            showNotificationButton={!!_.upcomingEvent}
+            onGroupNotificationsPress={onGroupNotificationsPress}
+          />
         ))}
       </FixedWidthRowView>
     </ContentScrollView>
@@ -128,19 +136,34 @@ const LabelText = variance(Text)(
 type GroupItemProps = {
   item: Group;
   onGroupPress?: (id: number) => void;
+  showNotificationButton?: boolean;
+  onGroupNotificationsPress?: (id: number) => void;
 };
 
 const GroupItem = observer(function GroupItem(props: GroupItemProps) {
-  const {item, onGroupPress} = props;
+  const {
+    item,
+    onGroupPress,
+    showNotificationButton,
+    onGroupNotificationsPress,
+  } = props;
+
   const onPress = useCallback(() => {
     onGroupPress?.(item.id);
   }, [item, onGroupPress]);
+
+  const onNotificationsPress = useCallback(() => {
+    onGroupNotificationsPress?.(item.id);
+  }, [item, onGroupNotificationsPress]);
+
   return (
     <Pressable onPress={onPress}>
       <GroupListItemView
         name={item.name}
         address={item.address}
         upcomingEvent={item.upcomingEvent}
+        showNotificationButton={showNotificationButton}
+        onNotificationsPress={onNotificationsPress}
       />
     </Pressable>
   );

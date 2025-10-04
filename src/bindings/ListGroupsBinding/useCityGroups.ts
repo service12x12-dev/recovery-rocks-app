@@ -29,7 +29,8 @@ export type UseCityGroupsResult = {
 
 export type City<Mut extends boolean = false> = _Object<
   {
-    name?: string;
+    name: string;
+    timezone: string;
     phoneNumber?: string;
     phoneNumberDescription?: string;
   },
@@ -43,7 +44,38 @@ export type Group<Mut extends boolean = false> = _Object<
     id: number;
     name: string;
     address: string;
+    location: {street: string; house: string};
     upcomingEvent: {day: string; start: string} | null;
+    events: Meetings<Mut>;
+  },
+  Mut
+>;
+
+export type Meetings<Mut extends boolean = false> = _Array<Meeting<Mut>, Mut>;
+
+export type Meeting<Mut extends boolean = false> = _Object<
+  {
+    id: number;
+    /**
+     * @example 0
+     */
+    sequence: number;
+    /**
+     * @example "2025-10-03T22:06:33.915Z"
+     */
+    updatedAt: string;
+    /**
+     * @example 6 // Saturday
+     */
+    day: number;
+    start: _Object<
+      {
+        hour: number;
+        minute: number;
+      },
+      Mut
+    >;
+    duration: number;
   },
   Mut
 >;
@@ -61,7 +93,7 @@ export default function useCityGroups(
   const supportGroupDocs = data?.SupportGroups?.docs;
   const groups = useMemo(
     () =>
-      supportGroupDocs?.map<Group>(_ => {
+      supportGroupDocs?.map(_ => {
         const {day, hour, minute} = shiftTimeByTimeZone(
           now,
           timezone ?? dayjs.tz.guess(),
@@ -76,6 +108,7 @@ export default function useCityGroups(
           id: _.id,
           name: _.name,
           address: shortAddress(_.location),
+          location: _.location,
           upcomingEvent: upcomingEvent
             ? {
                 day: RussianDayOfTheWeek[upcomingEvent.day],
@@ -85,7 +118,16 @@ export default function useCityGroups(
                 ),
               }
             : null,
-        };
+          events:
+            _.events?.docs.map(
+              _ =>
+                ({
+                  ..._,
+                  updatedAt: _.updatedAt as string,
+                  start: _.start as {hour: number; minute: number},
+                }) satisfies Meeting,
+            ) ?? [],
+        } satisfies Group;
       }),
     [now, supportGroupDocs, timezone],
   );
@@ -127,12 +169,14 @@ const GET_GROUPS_BY_CITY_ID: TypedDocumentNode<
         events(limit: 0) {
           docs {
             id
+            sequence
             day
             start {
               hour
               minute
             }
             duration
+            updatedAt
           }
         }
         _supportGroups_supportGroups_order

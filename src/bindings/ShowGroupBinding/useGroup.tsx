@@ -2,7 +2,7 @@ import {gql, type TypedDocumentNode} from '@apollo/client';
 import {useQuery} from '@apollo/client/react';
 import {useMemo} from 'react';
 
-import type {_Object} from '../../Paramut';
+import type {_Array, _Object} from '../../Paramut';
 import buildScheduleIndex from '../../SupportGroups/buildScheduleIndex';
 import type {ScheduleIndex} from '../../SupportGroups/ScheduleIndex';
 import type {ScheduleRecords} from '../../SupportGroups/ScheduleRecords';
@@ -16,12 +16,22 @@ type UseGroupProps = {
 };
 
 type UseGroupResult = {
-  group?: Group | null;
+  group: Group | null | undefined;
+  city: City | null | undefined;
   localTime?: string;
 };
 
+export type City<Mut extends boolean = false> = _Object<
+  {
+    name: string;
+    timezone: string;
+  },
+  Mut
+>;
+
 export type Group<Mut extends boolean = false> = _Object<
   {
+    id: number;
     name: string;
     street: string;
     house: string;
@@ -31,6 +41,36 @@ export type Group<Mut extends boolean = false> = _Object<
     floor: string | null;
     apartmentOrOffice: string | null;
     schedule: ScheduleIndex | null;
+    events: Meetings<Mut>;
+  },
+  Mut
+>;
+
+export type Meetings<Mut extends boolean = false> = _Array<Meeting<Mut>, Mut>;
+
+export type Meeting<Mut extends boolean = false> = _Object<
+  {
+    id: number;
+    /**
+     * @example 0
+     */
+    sequence: number;
+    /**
+     * @example "2025-10-03T22:06:33.915Z"
+     */
+    updatedAt: string;
+    /**
+     * @example 6 // Saturday
+     */
+    day: number;
+    start: _Object<
+      {
+        hour: number;
+        minute: number;
+      },
+      Mut
+    >;
+    duration: number;
   },
   Mut
 >;
@@ -42,7 +82,8 @@ export default function useGroup(props: UseGroupProps): UseGroupResult {
     variables: {id},
   });
 
-  const {timezone} = data?.SupportGroup?.location.city ?? {};
+  const city = data?.SupportGroup?.location.city;
+  const {timezone} = city ?? {};
   const serverGroup = data?.SupportGroup;
   const group = useMemo<Group | undefined | null>(() => {
     if (!serverGroup) {
@@ -50,6 +91,7 @@ export default function useGroup(props: UseGroupProps): UseGroupResult {
     }
     const events = serverGroup.events?.docs;
     return {
+      id: serverGroup.id,
       name: serverGroup.name,
       street: serverGroup.location.street,
       house: serverGroup.location.house,
@@ -62,7 +104,16 @@ export default function useGroup(props: UseGroupProps): UseGroupResult {
         events && events.length > 0
           ? buildScheduleIndex(events as ScheduleRecords)
           : null,
-    };
+      events:
+        serverGroup.events?.docs.map(
+          _ =>
+            ({
+              ..._,
+              updatedAt: _.updatedAt as string,
+              start: _.start as {hour: number; minute: number},
+            }) satisfies Meeting,
+        ) ?? [],
+    } satisfies Group;
   }, [serverGroup]);
 
   const localTime = useMemo(
@@ -70,7 +121,7 @@ export default function useGroup(props: UseGroupProps): UseGroupResult {
     [now, timezone],
   );
 
-  return {group, localTime};
+  return {city, group, localTime};
 }
 
 const GET_GROUP: TypedDocumentNode<GetGroupQuery, GetGroupQueryVariables> = gql`
@@ -82,6 +133,7 @@ const GET_GROUP: TypedDocumentNode<GetGroupQuery, GetGroupQueryVariables> = gql`
         id
         city {
           id
+          name
           timezone
         }
         street
@@ -95,12 +147,14 @@ const GET_GROUP: TypedDocumentNode<GetGroupQuery, GetGroupQueryVariables> = gql`
       events(limit: 0) {
         docs {
           id
+          sequence
           day
           start {
             hour
             minute
           }
           duration
+          updatedAt
         }
       }
     }

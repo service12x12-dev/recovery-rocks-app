@@ -1398,7 +1398,7 @@ export type City = {
   __typename?: 'City';
   createdAt?: Maybe<Scalars['DateTime']['output']>;
   id: Scalars['Int']['output'];
-  idString: Scalars['String']['output'];
+  idString?: Maybe<Scalars['String']['output']>;
   name: Scalars['String']['output'];
   phoneNumber: Scalars['String']['output'];
   phoneNumberDescription: Scalars['String']['output'];
@@ -1438,6 +1438,7 @@ export type City_IdString_Operator = {
   all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   contains?: InputMaybe<Scalars['String']['input']>;
   equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
   in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   like?: InputMaybe<Scalars['String']['input']>;
   not_equals?: InputMaybe<Scalars['String']['input']>;
@@ -5196,6 +5197,7 @@ export type SupportGroupEvent = {
   day: Scalars['Float']['output'];
   duration: Scalars['Float']['output'];
   id: Scalars['Int']['output'];
+  sequence: Scalars['Float']['output'];
   start?: Maybe<TimeStruct>;
   supportGroup: SupportGroup;
   updatedAt?: Maybe<Scalars['DateTime']['output']>;
@@ -5238,6 +5240,15 @@ export type SupportGroupEvent_Id_Operator = {
   less_than?: InputMaybe<Scalars['Int']['input']>;
   less_than_equal?: InputMaybe<Scalars['Int']['input']>;
   not_equals?: InputMaybe<Scalars['Int']['input']>;
+};
+
+export type SupportGroupEvent_Sequence_Operator = {
+  equals?: InputMaybe<Scalars['Float']['input']>;
+  greater_than?: InputMaybe<Scalars['Float']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['Float']['input']>;
+  less_than?: InputMaybe<Scalars['Float']['input']>;
+  less_than_equal?: InputMaybe<Scalars['Float']['input']>;
+  not_equals?: InputMaybe<Scalars['Float']['input']>;
 };
 
 export type SupportGroupEvent_Start__Hour_Operator = {
@@ -5284,6 +5295,7 @@ export type SupportGroupEvent_Where = {
   day?: InputMaybe<SupportGroupEvent_Day_Operator>;
   duration?: InputMaybe<SupportGroupEvent_Duration_Operator>;
   id?: InputMaybe<SupportGroupEvent_Id_Operator>;
+  sequence?: InputMaybe<SupportGroupEvent_Sequence_Operator>;
   start__hour?: InputMaybe<SupportGroupEvent_Start__Hour_Operator>;
   start__minute?: InputMaybe<SupportGroupEvent_Start__Minute_Operator>;
   supportGroup?: InputMaybe<SupportGroupEvent_SupportGroup_Operator>;
@@ -5297,6 +5309,7 @@ export type SupportGroupEvent_Where_And = {
   day?: InputMaybe<SupportGroupEvent_Day_Operator>;
   duration?: InputMaybe<SupportGroupEvent_Duration_Operator>;
   id?: InputMaybe<SupportGroupEvent_Id_Operator>;
+  sequence?: InputMaybe<SupportGroupEvent_Sequence_Operator>;
   start__hour?: InputMaybe<SupportGroupEvent_Start__Hour_Operator>;
   start__minute?: InputMaybe<SupportGroupEvent_Start__Minute_Operator>;
   supportGroup?: InputMaybe<SupportGroupEvent_SupportGroup_Operator>;
@@ -5310,6 +5323,7 @@ export type SupportGroupEvent_Where_Or = {
   day?: InputMaybe<SupportGroupEvent_Day_Operator>;
   duration?: InputMaybe<SupportGroupEvent_Duration_Operator>;
   id?: InputMaybe<SupportGroupEvent_Id_Operator>;
+  sequence?: InputMaybe<SupportGroupEvent_Sequence_Operator>;
   start__hour?: InputMaybe<SupportGroupEvent_Start__Hour_Operator>;
   start__minute?: InputMaybe<SupportGroupEvent_Start__Minute_Operator>;
   supportGroup?: InputMaybe<SupportGroupEvent_SupportGroup_Operator>;
@@ -5360,6 +5374,7 @@ export type SupportGroupEventsDocAccessFields = {
   createdAt?: Maybe<SupportGroupEventsDocAccessFields_CreatedAt>;
   day?: Maybe<SupportGroupEventsDocAccessFields_Day>;
   duration?: Maybe<SupportGroupEventsDocAccessFields_Duration>;
+  sequence?: Maybe<SupportGroupEventsDocAccessFields_Sequence>;
   start?: Maybe<SupportGroupEventsDocAccessFields_Start>;
   supportGroup?: Maybe<SupportGroupEventsDocAccessFields_SupportGroup>;
   updatedAt?: Maybe<SupportGroupEventsDocAccessFields_UpdatedAt>;
@@ -5446,6 +5461,34 @@ export type SupportGroupEventsDocAccessFields_Duration_Read = {
 
 export type SupportGroupEventsDocAccessFields_Duration_Update = {
   __typename?: 'SupportGroupEventsDocAccessFields_duration_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsDocAccessFields_Sequence = {
+  __typename?: 'SupportGroupEventsDocAccessFields_sequence';
+  create?: Maybe<SupportGroupEventsDocAccessFields_Sequence_Create>;
+  delete?: Maybe<SupportGroupEventsDocAccessFields_Sequence_Delete>;
+  read?: Maybe<SupportGroupEventsDocAccessFields_Sequence_Read>;
+  update?: Maybe<SupportGroupEventsDocAccessFields_Sequence_Update>;
+};
+
+export type SupportGroupEventsDocAccessFields_Sequence_Create = {
+  __typename?: 'SupportGroupEventsDocAccessFields_sequence_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsDocAccessFields_Sequence_Delete = {
+  __typename?: 'SupportGroupEventsDocAccessFields_sequence_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsDocAccessFields_Sequence_Read = {
+  __typename?: 'SupportGroupEventsDocAccessFields_sequence_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsDocAccessFields_Sequence_Update = {
+  __typename?: 'SupportGroupEventsDocAccessFields_sequence_Update';
   permission: Scalars['Boolean']['output'];
 };
 
@@ -5601,6 +5644,7 @@ export type SupportGroupEventsFields = {
   createdAt?: Maybe<SupportGroupEventsFields_CreatedAt>;
   day?: Maybe<SupportGroupEventsFields_Day>;
   duration?: Maybe<SupportGroupEventsFields_Duration>;
+  sequence?: Maybe<SupportGroupEventsFields_Sequence>;
   start?: Maybe<SupportGroupEventsFields_Start>;
   supportGroup?: Maybe<SupportGroupEventsFields_SupportGroup>;
   updatedAt?: Maybe<SupportGroupEventsFields_UpdatedAt>;
@@ -5687,6 +5731,34 @@ export type SupportGroupEventsFields_Duration_Read = {
 
 export type SupportGroupEventsFields_Duration_Update = {
   __typename?: 'SupportGroupEventsFields_duration_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields_Sequence = {
+  __typename?: 'SupportGroupEventsFields_sequence';
+  create?: Maybe<SupportGroupEventsFields_Sequence_Create>;
+  delete?: Maybe<SupportGroupEventsFields_Sequence_Delete>;
+  read?: Maybe<SupportGroupEventsFields_Sequence_Read>;
+  update?: Maybe<SupportGroupEventsFields_Sequence_Update>;
+};
+
+export type SupportGroupEventsFields_Sequence_Create = {
+  __typename?: 'SupportGroupEventsFields_sequence_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields_Sequence_Delete = {
+  __typename?: 'SupportGroupEventsFields_sequence_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields_Sequence_Read = {
+  __typename?: 'SupportGroupEventsFields_sequence_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SupportGroupEventsFields_Sequence_Update = {
+  __typename?: 'SupportGroupEventsFields_sequence_Update';
   permission: Scalars['Boolean']['output'];
 };
 
@@ -7849,7 +7921,7 @@ export type MutationCardUpdateInput = {
 
 export type MutationCityInput = {
   createdAt?: InputMaybe<Scalars['String']['input']>;
-  idString: Scalars['String']['input'];
+  idString?: InputMaybe<Scalars['String']['input']>;
   name: Scalars['String']['input'];
   phoneNumber: Scalars['String']['input'];
   phoneNumberDescription: Scalars['String']['input'];
@@ -7964,6 +8036,7 @@ export type MutationSupportGroupEventInput = {
   createdAt?: InputMaybe<Scalars['String']['input']>;
   day: Scalars['Float']['input'];
   duration: Scalars['Float']['input'];
+  sequence: Scalars['Float']['input'];
   start?: InputMaybe<MutationSupportGroupEvent_StartInput>;
   supportGroup?: InputMaybe<Scalars['Int']['input']>;
   updatedAt?: InputMaybe<Scalars['String']['input']>;
@@ -7973,6 +8046,7 @@ export type MutationSupportGroupEventUpdateInput = {
   createdAt?: InputMaybe<Scalars['String']['input']>;
   day?: InputMaybe<Scalars['Float']['input']>;
   duration?: InputMaybe<Scalars['Float']['input']>;
+  sequence?: InputMaybe<Scalars['Float']['input']>;
   start?: InputMaybe<MutationSupportGroupEventUpdate_StartInput>;
   supportGroup?: InputMaybe<Scalars['Int']['input']>;
   updatedAt?: InputMaybe<Scalars['String']['input']>;
