@@ -53,10 +53,12 @@ export default observer(function ShowGroupScreen(props: ShowGroupScreenProps) {
       rootStyle={layoutStyles.root}
       topIsCompensated={topIsCompensated}>
       <FixedWidthRowView innerStyle={layoutStyles.addressBlock}>
-        <AddressText onPress={onAddressPress}>
-          <AddressText title>Адрес и дом: </AddressText>
-          {street} {house}
-        </AddressText>
+        {(street === undefined || house === undefined) && (
+          <AddressText onPress={onAddressPress}>
+            <AddressText title>Адрес и дом: </AddressText>
+            {street} {house}
+          </AddressText>
+        )}
         {!!comment && (
           <AddressText>
             <AddressText title>Комментарий: </AddressText>
