@@ -55,7 +55,7 @@ export default observer(function ShowGroupScreen(props: ShowGroupScreenProps) {
       <FixedWidthRowView innerStyle={layoutStyles.addressBlock}>
         {(street === undefined || house === undefined) && (
           <AddressText onPress={onAddressPress}>
-            <AddressText title>Адрес и дом: </AddressText>
+            <AddressText title>Улица и дом: </AddressText>
             {street} {house}
           </AddressText>
         )}
