@@ -44,8 +44,8 @@ const ShowProgressStableBinding = observer(function ShowProgressStableBinding(
 
   const [getTabKey, setTabKey] = useTabKey(navigation, routeKey, provider);
 
-  const showTopic = useCallback(() => {
-    navigation.navigate('ShowTopic');
+  const showDaily = useCallback(() => {
+    navigation.navigate('ShowDaily');
   }, [navigation]);
 
   const promptSetup = useCallback(() => {
@@ -75,7 +75,7 @@ const ShowProgressStableBinding = observer(function ShowProgressStableBinding(
   return (
     <ShowProgressScreen
       today={state.today}
-      onTodayPress={showTopic}
+      onTodayPress={showDaily}
       announcement={announcement}
       getTabKey={getTabKey}
       setTabKey={setTabKey}
@@ -84,7 +84,7 @@ const ShowProgressStableBinding = observer(function ShowProgressStableBinding(
       anniversaryAchievement={state.anniversaryAchievement}
       congratulation="Сегодня юбилей!"
       quote={body}
-      onQuotePress={showTopic}
+      onQuotePress={showDaily}
       onGroupsPress={listCities}
       compensateHeaderHeight={headerHeight}
     />

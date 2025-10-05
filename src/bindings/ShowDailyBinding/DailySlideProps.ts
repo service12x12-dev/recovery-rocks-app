@@ -1,6 +1,6 @@
 import type {Day, Millisecond} from '../../Time';
 
-export type TopicSlideProps = {
+export type DailySlideProps = {
   shift: Day;
   now: Millisecond;
 };

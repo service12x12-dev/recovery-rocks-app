@@ -1,12 +1,13 @@
+import {Ionicons} from '@expo/vector-icons';
 import {observer} from 'mobx-react-lite';
 import {useMemo} from 'react';
-import type {ViewStyle} from 'react-native';
-import {StyleSheet, Text, View} from 'react-native';
+import type {Insets, ViewStyle} from 'react-native';
+import {Pressable, StyleSheet, Text, View} from 'react-native';
 
 import ContentScrollView from '../components/ContentScrollView';
 import FixedWidthRowView from '../components/FixedWidthRowView';
 import {RussianDayOfTheWeek} from '../i18n/RussianDayOfTheWeek';
-import {variance} from '../styling';
+import {useTheme, variance} from '../styling';
 import type {ScheduleIndex} from '../SupportGroups/ScheduleIndex';
 import {DayOfTheWeek} from '../util/DayOfTheWeek';
 
@@ -39,6 +40,8 @@ export default observer(function ShowGroupScreen(props: ShowGroupScreenProps) {
     compensateHeaderHeight,
   } = props;
 
+  const theme = useTheme();
+
   const contentContainerStyle: ViewStyle = useMemo(
     () => ({
       paddingTop: compensateHeaderHeight ?? 0,
@@ -53,11 +56,22 @@ export default observer(function ShowGroupScreen(props: ShowGroupScreenProps) {
       rootStyle={layoutStyles.root}
       topIsCompensated={topIsCompensated}>
       <FixedWidthRowView innerStyle={layoutStyles.addressBlock}>
-        {(street === undefined || house === undefined) && (
-          <AddressText onPress={onAddressPress}>
-            <AddressText title>Улица и дом: </AddressText>
-            {street} {house}
-          </AddressText>
+        {street !== undefined && house !== undefined && (
+          <Pressable
+            style={layoutStyles.row}
+            hitSlop={HIT_SLOP}
+            onPress={onAddressPress}>
+            <AddressText style={layoutStyles.shrink}>
+              <AddressText title>Улица и дом: </AddressText>
+              {street} {house}
+            </AddressText>
+            <Ionicons
+              style={layoutStyles.noShrink}
+              name="copy-outline"
+              size={24}
+              color={theme.palette.textPrimary}
+            />
+          </Pressable>
         )}
         {!!comment && (
           <AddressText>
@@ -108,6 +122,8 @@ export default observer(function ShowGroupScreen(props: ShowGroupScreenProps) {
     </ContentScrollView>
   );
 });
+
+const HIT_SLOP = {top: 16, left: 16, bottom: 16, right: 16} satisfies Insets;
 
 const AddressText = variance(Text)(theme => ({
   root: {
@@ -197,6 +213,20 @@ const layoutStyles = StyleSheet.create({
   },
   cell: {
     flexShrink: 0,
+  },
+  row: {
+    flexDirection: 'row',
+    flexWrap: 'nowrap',
+    alignItems: 'center',
+    gap: 8,
+  },
+  noShrink: {
+    flexShrink: 0,
+    flexGrow: 0,
+  },
+  shrink: {
+    flexShrink: 1,
+    flexGrow: 1,
   },
 });
 

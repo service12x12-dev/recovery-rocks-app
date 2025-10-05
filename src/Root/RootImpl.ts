@@ -10,6 +10,7 @@ import JsonStringifierImpl from '../Json/JsonStringifierImpl';
 import type {JsonKeyValueMap} from '../JsonKeyValueMap';
 import {JsonKeyValueStorageImpl} from '../JsonKeyValueStorage';
 import KeyValueStorageImpl from '../KeyValueStorage/KeyValueStorageImpl';
+import {LocatorSharingStateImpl} from '../LocatorSharingState';
 import type {ProfileRecord} from '../Profile';
 import ScheduleExporterImpl from '../ScheduleExporter/ScheduleExporterImpl';
 import SingleValueStorageImpl from '../SingleValueStorage/SingleValueStorageImpl';
@@ -53,19 +54,28 @@ export default class RootImpl implements Root, Disposable {
   readonly staticConfigurationProvider = new StaticConfigurationProviderImpl();
   readonly apolloClientProvider = new ApolloClientProviderImpl(this);
   readonly scheduleExporter = new ScheduleExporterImpl();
+  readonly locatorSharingState = new LocatorSharingStateImpl();
 
   [Symbol.dispose]() {
+    const stack = new DisposableStack();
     for (const prop in this) {
       if (!Object.prototype.hasOwnProperty.call(this, prop)) {
         continue;
       }
       const instance = this[prop];
-      if (typeof instance === 'object' && instance !== null) {
-        const dispose = Reflect.get(instance, Symbol.dispose, instance);
-        if (typeof dispose === 'function') {
-          dispose.call(instance);
-        }
+      if (
+        typeof instance === 'object' &&
+        instance !== null &&
+        isDisposable(instance)
+      ) {
+        stack.use(instance);
       }
     }
+    stack.dispose();
   }
+}
+
+function isDisposable(_: object): _ is Disposable {
+  const dispose: unknown = Reflect.get(_, Symbol.dispose, _);
+  return typeof dispose === 'function';
 }

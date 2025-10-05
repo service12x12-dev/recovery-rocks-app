@@ -4,7 +4,8 @@ export type RootStackParamList = {
   PromptSetup: undefined;
   ShowProgress: {tab?: ProgressTab} | undefined;
   PromptSettings: undefined;
-  ShowTopic: {shift?: `${Day}`} | undefined;
+  ShowDaily: {shift?: `${Day}`} | undefined;
+  ShowInsight: {quoteId?: `${number}`; topicId?: `${number}`} | undefined;
   ShowMeetingCard: {id?: `${number}`} | undefined;
   ListCities: {name?: string} | undefined;
   ListGroups: {cityId?: `${number}`} | undefined;

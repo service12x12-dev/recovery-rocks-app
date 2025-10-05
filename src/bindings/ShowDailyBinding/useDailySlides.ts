@@ -5,19 +5,19 @@ import {expr, type OptionalGetter, use} from '../../mobx-toolbox';
 import type {Day, Millisecond} from '../../Time';
 import add from '../../util/add';
 import clamp from '../../util/clamp';
-import type {TopicSlideProps} from './TopicSlideProps';
+import type {DailySlideProps} from './DailySlideProps';
 
-export type TopicSlide = {
+export type DailySlide = {
   key: `${Day}`;
-  props: TopicSlideProps;
+  props: DailySlideProps;
 };
 
-export default function useTopicSlides(
+export default function useDailySlides(
   now: Millisecond,
   getShift: OptionalGetter<Day>,
   setShift: (_: Day) => void,
 ): readonly [
-  slides: readonly TopicSlide[],
+  slides: readonly DailySlide[],
   getIndex: () => number,
   setIndex: (_: number) => void,
 ] {
@@ -52,7 +52,7 @@ export default function useTopicSlides(
   return [slides, getIndex, setIndex];
 }
 
-function createSlide(now: Millisecond, shift: Day, delta: number): TopicSlide {
+function createSlide(now: Millisecond, shift: Day, delta: number): DailySlide {
   const nextShift = add(shift, delta);
   const $shiftedTime = dayjs(now).startOf('day').add(nextShift, 'day');
   const shiftedTime = $shiftedTime.valueOf() as Millisecond;

@@ -7,15 +7,15 @@ import ContentScrollView from '../components/ContentScrollView';
 import DatePillText from '../components/DatePillText';
 import {variance} from '../styling';
 
-export type ShowTopicScreenProps = {
-  today: string;
+export type ShowInsightScreenProps = {
+  today: string | null;
   compensateHeaderHeight?: number;
   quoteBody: string;
   quoteSource: string;
   topicBody: string;
 };
 
-export default function ShowTopicScreen(props: ShowTopicScreenProps) {
+export default function ShowInsightScreen(props: ShowInsightScreenProps) {
   const {today, compensateHeaderHeight, quoteBody, quoteSource, topicBody} =
     props;
   const contentContainerStyle: ViewStyle = useMemo(
@@ -31,7 +31,9 @@ export default function ShowTopicScreen(props: ShowTopicScreenProps) {
       contentContainerStyle={contentContainerStyle}
       topIsCompensated={topIsCompensated}>
       <BackgroundView />
-      <DatePillText style={layoutStyles.center}>{today}</DatePillText>
+      {today !== null && (
+        <DatePillText style={layoutStyles.center}>{today}</DatePillText>
+      )}
       <View style={layoutStyles.delimiter} />
       <QuoteBodyText style={layoutStyles.quoteBody}>{quoteBody}</QuoteBodyText>
       <QuoteSourceText style={layoutStyles.quoteSource}>

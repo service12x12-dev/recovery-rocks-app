@@ -13,10 +13,11 @@ import ListCitiesBinding from '../bindings/ListCitiesBinding/ListCitiesBinding';
 import ListGroupsBinding from '../bindings/ListGroupsBinding/ListGroupsBinding';
 import {PromptSettingsBinding} from '../bindings/PromptSettingsBinding';
 import PromptSetupBinding from '../bindings/PromptSetupBinding';
+import {ShowDailyBinding} from '../bindings/ShowDailyBinding';
 import ShowGroupBinding from '../bindings/ShowGroupBinding/ShowGroupBinding';
+import {ShowInsightBinding} from '../bindings/ShowInsightBinding';
 import {ShowMeetingCardBinding} from '../bindings/ShowMeetingCardBinding';
 import {ShowProgressBinding} from '../bindings/ShowProgressBinding';
-import {ShowTopicBinding} from '../bindings/ShowTopicBinding';
 import type {RootStackParamList} from './RootStackParamList';
 
 export default function RootStack() {
@@ -58,11 +59,8 @@ export default function RootStack() {
         component={PromptSettingsBinding}
         options={promptSettingsOptions}
       />
-      <Screen
-        name="ShowTopic"
-        component={ShowTopicBinding}
-        options={showTopicOptions}
-      />
+      <Screen name="ShowDaily" component={ShowDailyBinding} />
+      <Screen name="ShowInsight" component={ShowInsightBinding} />
       <Screen
         name="ShowMeetingCard"
         component={ShowMeetingCardBinding}
@@ -89,15 +87,6 @@ function showProgressOptions(
   return {
     ...withSettingsButton(props),
     title: 'Прогресс',
-  };
-}
-
-function showTopicOptions(
-  props: StackScreenProps<RootStackParamList, 'ShowTopic'>,
-): StackNavigationOptions {
-  return {
-    ...withSettingsButton(props),
-    title: 'Тема для размышлений',
   };
 }
 

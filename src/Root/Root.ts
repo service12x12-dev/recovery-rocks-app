@@ -1,6 +1,7 @@
 import type {ApolloClientProvider} from '../ApolloClientProvider';
 import type {CurrentTime} from '../CurrentTime';
 import type {FavoritesRecord} from '../Favorites';
+import type {LocatorSharingState} from '../LocatorSharingState';
 import type {ObservableAtomicValue} from '../ObservableAtomicValue';
 import type {ProfileRecord} from '../Profile';
 import type {ScheduleExporter} from '../ScheduleExporter/ScheduleExporter';
@@ -17,4 +18,5 @@ export interface Root {
   readonly themeState: ThemeState;
   readonly apolloClientProvider: ApolloClientProvider;
   readonly scheduleExporter: ScheduleExporter;
+  readonly locatorSharingState: LocatorSharingState;
 }

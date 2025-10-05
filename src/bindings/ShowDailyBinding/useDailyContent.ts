@@ -1,4 +1,5 @@
-import {gql, NetworkStatus, type TypedDocumentNode} from '@apollo/client';
+import type {TypedDocumentNode} from '@apollo/client';
+import {gql, NetworkStatus} from '@apollo/client';
 import {useQuery} from '@apollo/client/react';
 
 import useProgressVariables from '../../hooks/useProgressVariables';
@@ -19,9 +20,11 @@ export type UseDailyContentOptions = {
 
 export type DailyContent<Mut extends boolean = false> = _Object<
   {
-    quoteBody?: string | null;
-    quoteSource?: string | null;
-    topicBody?: string | null;
+    quoteId: number | null | undefined;
+    quoteBody: string | null | undefined;
+    quoteSource: string | null | undefined;
+    topicId: number | null | undefined;
+    topicBody: string | null | undefined;
   },
   Mut
 >;
@@ -62,18 +65,20 @@ export default function useDailyContent(
     !remoteQuote &&
     result.networkStatus !== NetworkStatus.loading &&
     result.networkStatus !== NetworkStatus.setVariables
-      ? staticFallbackQuote
+      ? {id: null, ...staticFallbackQuote}
       : remoteQuote;
 
   const topic =
     !remoteTopic &&
     result.networkStatus !== NetworkStatus.loading &&
     result.networkStatus !== NetworkStatus.setVariables
-      ? staticFallbackTopic
+      ? {id: null, ...staticFallbackTopic}
       : remoteTopic;
 
   return {
+    quoteId: quote?.id,
     quoteBody: quote?.body,
+    topicId: topic?.id,
     quoteSource: quote?.source,
     topicBody: topic?.body,
   };
