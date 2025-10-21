@@ -124,5 +124,5 @@
     "babel-preset-expo@npm:~11.0.15": "patch:babel-preset-expo@npm%3A11.0.15#~/.yarn/patches/babel-preset-expo-npm-11.0.15-fa1aaada1e.patch",
     "@types/chroma-js@npm:^2.4.0": "patch:@types/chroma-js@npm%3A2.4.5#~/.yarn/patches/@types-chroma-js-npm-2.4.5-31811b3251.patch"
   },
-  "packageManager": "yarn@4.9.4"
+  "packageManager": "yarn@4.10.3"
 }
