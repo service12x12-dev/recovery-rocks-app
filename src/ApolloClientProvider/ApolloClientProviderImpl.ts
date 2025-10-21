@@ -32,7 +32,7 @@ export default class ApolloClientProviderImpl
       cache,
       assumeImmutableResults: true,
       devtools: {
-        name: 'RecoveryRocksMain',
+        name: 'TwelveXTwelvePressMain',
         enabled: __DEV__ && Platform.OS === 'web',
       },
     });

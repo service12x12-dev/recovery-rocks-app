@@ -2,7 +2,7 @@ import {useCallback, useMemo} from 'react';
 
 import type {OptionalGetter} from '../../mobx-toolbox';
 import {expr, use} from '../../mobx-toolbox';
-import type {DailyAchievement} from '../../RecoveryRocks/computeDailyAchievement';
+import type {DailyAchievement} from '../../TwelveXTwelvePress/computeDailyAchievement';
 import clamp from '../../util/clamp';
 import type {DailyAchievementProps} from './DailyAchievementBinding';
 import type {ProgressTabKey} from './DailyAchievementTabViewProps';

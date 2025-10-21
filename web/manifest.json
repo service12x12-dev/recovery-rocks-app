@@ -3,8 +3,8 @@
   "background_color": "#132255",
   "display": "standalone",
   "lang": "ru",
-  "name": "Recovery Rocks",
-  "short_name": "Recovery Rocks",
+  "name": "12x12.press",
+  "short_name": "12x12.press",
   "start_url": "/?utm_source=web_app_manifest",
   "icons": [
     {

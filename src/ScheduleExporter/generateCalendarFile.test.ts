@@ -37,21 +37,21 @@ describe('generateCalendarFile', () => {
         timezone: 'Europe/Moscow',
         schedule: records,
         address: 'Красная Площадь, Москва, Россия',
-        supportGroupUrl: 'https://app.12x12.press/group/7',
+        supportGroupUrl: 'https://12x12.press/group/7',
         supportGroupName: 'Помощь рядом',
         supportGroupId: 7,
         notifyBeforeInSeconds: 60 * 60, // an hour
-        domain: 'app.12x12.press',
-        projectName: 'Recovery Rocks',
+        domain: '12x12.press',
+        projectName: '12x12.press',
         language: 'RU',
       }),
     ).toMatchInlineSnapshot(`
 "BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Recovery Rocks//app.12x12.press//RU
-URL:https://app.12x12.press/group/7
+PRODID:-//12x12.press//12x12.press//RU
+URL:https://12x12.press/group/7
 BEGIN:VEVENT
-UID:supportGroupMeeting_0@app.12x12.press
+UID:supportGroupMeeting_0@12x12.press
 SEQUENCE:0
 DTSTAMP:20251003T220633Z
 DTSTART;TZID=Europe/Moscow:20251004T200000
@@ -69,7 +69,7 @@ X-MICROSOFT-CDO-BUSYSTATUS:BUSY
 CLASS:CONFIDENTIAL
 END:VEVENT
 BEGIN:VEVENT
-UID:supportGroupMeeting_1@app.12x12.press
+UID:supportGroupMeeting_1@12x12.press
 SEQUENCE:0
 DTSTAMP:20251003T220633Z
 DTSTART;TZID=Europe/Moscow:20251004T090000

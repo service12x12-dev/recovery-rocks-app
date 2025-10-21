@@ -1,7 +1,7 @@
 import type {ViewProps} from 'react-native';
 
 import type {OptionalGetter} from '../../mobx-toolbox';
-import type {DailyAchievement} from '../../RecoveryRocks/computeDailyAchievement';
+import type {DailyAchievement} from '../../TwelveXTwelvePress/computeDailyAchievement';
 
 export type DailyAchievementTabViewProps = {
   getTabKey?: OptionalGetter<ProgressTabKey>;

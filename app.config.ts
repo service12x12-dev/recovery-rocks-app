@@ -1,9 +1,9 @@
 import type {ExpoConfig} from 'expo/config';
 
 export default {
-  name: 'Recovery Rocks',
-  slug: 'RecoveryRocks',
-  scheme: 'recoveryrocks',
+  name: '12x12.press',
+  slug: 'TwelveXTwelvePress',
+  scheme: 'press.12x12',
   version: '1.0.0',
   // https://github.com/expo/expo-cli/issues/2441
   icon: './web/rr-logo.png',

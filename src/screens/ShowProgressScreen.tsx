@@ -18,9 +18,9 @@ import SkeletonBaseView from '../components/SkeletonBaseView';
 import type {TimeUnit} from '../components/TimeUnitView';
 import type {OptionalGetter} from '../mobx-toolbox';
 import {expr, use} from '../mobx-toolbox';
-import type {DailyAchievement} from '../RecoveryRocks/computeDailyAchievement';
 import {fillSpace, textSkeleton} from '../styles';
 import {useTheme, variance} from '../styling';
+import type {DailyAchievement} from '../TwelveXTwelvePress/computeDailyAchievement';
 
 export type {ProgressTabKey} from '../components/DailyAchievementTabView';
 

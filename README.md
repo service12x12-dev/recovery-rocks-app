@@ -1,4 +1,4 @@
-# RecoveryRocks Android, iOS & Web App
+# 12x12.press Android, iOS & Web App
 
 ## Промышленная сборка веб-приложения
 

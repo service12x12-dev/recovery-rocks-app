@@ -5,10 +5,10 @@ import type {CurrentTime} from '../../CurrentTime';
 import toTimestamp from '../../DateRecord/toTimestamp';
 import type {ObservableAtomicValue} from '../../ObservableAtomicValue';
 import type {ProfileRecord} from '../../Profile';
-import {anniversaries} from '../../RecoveryRocks/anniversaries';
-import computeDailyAchievement from '../../RecoveryRocks/computeDailyAchievement';
-import detectAnniversary from '../../RecoveryRocks/detectAnniversary';
 import type {AnniversaryAchievement} from '../../screens/ShowProgressScreen';
+import {anniversaries} from '../../TwelveXTwelvePress/anniversaries';
+import computeDailyAchievement from '../../TwelveXTwelvePress/computeDailyAchievement';
+import detectAnniversary from '../../TwelveXTwelvePress/detectAnniversary';
 
 export default class ShowProgressBindingStateImpl {
   constructor(

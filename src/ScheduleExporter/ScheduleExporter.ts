@@ -15,11 +15,11 @@ export type ScheduleExporterExportParams = {
   supportGroupId: number;
   notifyBeforeInSeconds: number;
   /**
-   * @example "Recovery Rocks"
+   * @example "Twelve X Twelve Press"
    */
   projectName: string;
   /**
-   * @example "app.12x12.press"
+   * @example "12x12.press"
    */
   domain: string;
   /**

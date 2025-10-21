@@ -97,7 +97,7 @@ export default function PromptSettingsScreen(props: PromptSettingsScreenProps) {
       />
       <View style={layoutStyles.grow1} />
       <AppVersionText style={layoutStyles.indent}>
-        RecoveryRocks {platformName} version {appVersion}
+        12x12.press {platformName} version {appVersion}
       </AppVersionText>
       <View style={layoutStyles.grow1} />
     </ContentScrollView>
